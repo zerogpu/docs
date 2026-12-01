@@ -43,160 +43,17 @@ If you prefer a visual walkthrough, check out the accompanying video guide below
 
 ## 📥 Copy the Workflow
 
-Want to skip the build? Here's the finished workflow from the video, exported from n8n. It includes the blue note from the canvas in the video and a yellow note with a sample email to paste. Click the copy icon in the top-right corner of the block, open a new workflow in n8n, click an empty spot on the canvas, and paste (**Cmd + V** on a Mac, **Ctrl + V** elsewhere). To keep it as a file instead, save it as `n8n-support-inbox-copilot.json` and use **Import from File** in the workflow's **...** menu.
+Want to skip the build? The finished workflow from the video, exported from n8n, is in its own file. It includes the blue note from the canvas in the video and a yellow note with a sample email to paste.
 
-```json n8n-support-inbox-copilot.json
-{
-  "name": "ZeroGPU Tools: Support inbox copilot",
-  "nodes": [
-    {
-      "parameters": {
-        "content": "## 🧰 Support inbox copilot\n**Problem:** A support lead has to read every escalation, check it's safe, work out which team owns it, strip personal data before forwarding, and summarise it.\n\n**Solution:** An **AI Agent** with four **ZeroGPU Tools** attached - *Moderate Text*, *Classify by Schema*, *Redact PII* and *Summarize Text*. The agent decides when to call each one; the small ZeroGPU models do the heavy lifting fast and cheap.\n\n**Try it:** click **Open chat** and paste a customer email (use the sample in the yellow note below, or write your own).",
-        "height": 440,
-        "width": 540,
-        "color": 5
-      },
-      "name": "About this demo",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [-656, -48]
-    },
-    {
-      "parameters": {
-        "content": "## ✉️ Sample message to paste\nHi, this is Jessica Miller (jessica.miller@gmail.com, +1 (415) 555-0142). I was charged twice for my Pro plan - once on 3 Nov and again today. I've emailed twice with no answer and I'm really frustrated. Please refund the duplicate charge to my card ending 4242 as soon as possible.",
-        "height": 260,
-        "width": 540
-      },
-      "name": "Sample message to paste",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [-656, 432]
-    },
-    {
-      "parameters": {
-        "options": {}
-      },
-      "name": "Paste a customer message",
-      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
-      "typeVersion": 1.1,
-      "position": [0, 0]
-    },
-    {
-      "parameters": {
-        "options": {
-          "systemMessage": "You help a support lead triage customer messages. For every customer message the user pastes:\n1. Call Redact_PII on the original message.\n2. Then call Moderate_Text, Classify_Team and Summarize_Message, passing each of them the REDACTED text from step 1, never the original.\n\nThen reply in exactly this Markdown format and nothing else. Put each field on its own line, with an empty line between fields. Use real line breaks - never write the characters \"\\n\".\n\n**Safety:** Safe, or Flagged with the flagged categories and scores\n\n**Team:** the team from Classify_Team\n\n**Summary:** the one-line summary\n\n**Safe to forward:**\n> the redacted message"
-        }
-      },
-      "name": "AI Agent",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [288, 0]
-    },
-    {
-      "parameters": {
-        "options": {}
-      },
-      "name": "ZeroGPU Chat Model",
-      "type": "@zerogpu/n8n-nodes-zerogpu.zeroGpuChatModel",
-      "typeVersion": 1,
-      "position": [-32, 256]
-    },
-    {
-      "parameters": {
-        "contextWindowLength": 8
-      },
-      "name": "Simple Memory",
-      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
-      "typeVersion": 1.3,
-      "position": [160, 256]
-    },
-    {
-      "parameters": {
-        "resource": "moderation",
-        "text": "={{ $fromAI('text', 'The text to process', 'string') }}",
-        "requestOptions": {}
-      },
-      "name": "Moderate Text",
-      "type": "@zerogpu/n8n-nodes-zerogpu.zeroGpuTool",
-      "typeVersion": 1,
-      "position": [336, 256],
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000
-    },
-    {
-      "parameters": {
-        "operation": "classifyBySchema",
-        "text": "={{ $fromAI('text', 'The text to process', 'string') }}",
-        "schema": "{\n  \"team\": [\"billing\", \"technical issue\", \"account access\", \"shipping\", \"feedback\"]\n}",
-        "options": {},
-        "requestOptions": {}
-      },
-      "name": "Classify Team",
-      "type": "@zerogpu/n8n-nodes-zerogpu.zeroGpuTool",
-      "typeVersion": 1,
-      "position": [528, 256],
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000
-    },
-    {
-      "parameters": {
-        "resource": "extraction",
-        "operation": "redactPii",
-        "text": "={{ $fromAI('text', 'The text to process', 'string') }}",
-        "options": {},
-        "requestOptions": {}
-      },
-      "name": "Redact PII",
-      "type": "@zerogpu/n8n-nodes-zerogpu.zeroGpuTool",
-      "typeVersion": 1,
-      "position": [720, 256],
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000
-    },
-    {
-      "parameters": {
-        "resource": "summarization",
-        "text": "={{ $fromAI('text', 'The text to process', 'string') }}",
-        "requestOptions": {}
-      },
-      "name": "Summarize Message",
-      "type": "@zerogpu/n8n-nodes-zerogpu.zeroGpuTool",
-      "typeVersion": 1,
-      "position": [896, 256],
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000
-    }
-  ],
-  "connections": {
-    "Paste a customer message": {
-      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
-    },
-    "ZeroGPU Chat Model": {
-      "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]]
-    },
-    "Simple Memory": {
-      "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]]
-    },
-    "Moderate Text": {
-      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
-    },
-    "Classify Team": {
-      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
-    },
-    "Redact PII": {
-      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
-    },
-    "Summarize Message": {
-      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
-    }
-  },
-  "settings": { "executionOrder": "v1" }
-}
-```
+<Card title="n8n-support-inbox-copilot.json" icon="file-code" href="https://raw.githubusercontent.com/zerogpu/docs/main/cookbook/workflows/n8n-support-inbox-copilot.json">
+  Open the workflow as raw JSON on its own page.
+</Card>
+
+Bring it into n8n in any of three ways:
+
+- **Paste it.** Open the link, select everything and copy it (**Cmd + A**, then **Cmd + C** on a Mac, or **Ctrl + A**, then **Ctrl + C** elsewhere). Then click an empty spot on a new workflow's canvas and paste.
+- **Import from URL.** In a new workflow, open the **...** menu at the top right, choose **Import from URL**, and paste the link.
+- **Import from File.** Save the page as `n8n-support-inbox-copilot.json`, then choose **Import from File** in the same menu.
 
 Before you run it, install the ZeroGPU nodes and create your credential, as described in the next two sections. Then double-click each of the five ZeroGPU nodes (**ZeroGPU Chat Model**, **Moderate Text**, **Classify Team**, **Redact PII**, and **Summarize Message**) and select your credential. The export leaves credentials out, so no API key travels with it. It also has no `model` field on the ZeroGPU nodes, because n8n leaves default values out of exported workflows, so every ZeroGPU node runs on its operation's default model, the ones listed in Step 7. To see how every node is set up and why, follow **Building the Support Inbox Copilot with n8n** below.
 

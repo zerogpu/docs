@@ -43,91 +43,17 @@ If you prefer a visual walkthrough, check out the accompanying video guide below
 
 ## 📥 Copy the Workflow
 
-Want to skip the build? Here's the finished workflow from the video, exported from n8n. It includes the blue note from the canvas in the video. Click the copy icon in the top-right corner of the block, open a new workflow in n8n, click an empty spot on the canvas, and paste (**Cmd + V** on a Mac, **Ctrl + V** elsewhere). To keep it as a file instead, save it as `n8n-shopbot-order-support.json` and use **Import from File** in the workflow's **...** menu.
+Want to skip the build? The finished workflow from the video, exported from n8n, is in its own file. It includes the blue note from the canvas in the video.
 
-```json n8n-shopbot-order-support.json
-{
-  "name": "ZeroGPU Chat Model: ShopBot order-support chatbot",
-  "nodes": [
-    {
-      "parameters": {
-        "content": "## 🛍️ ShopBot - order-support chatbot\n**Problem:** Online stores get flooded with *\"Where is my order?\"* messages that tie up human agents.\n\n**Solution:** An n8n **AI Agent** whose brain is the **ZeroGPU Chat Model** (`deepseek-v4.1-flash`). It chats naturally, remembers the conversation and calls an order-lookup tool on its own.\n\n**Try it:** click **Open chat** and ask:\n- *Where is my order NW-10421?*\n- *And NW-10422?*\n- *Can I return the earbuds if I don't like them?*",
-        "height": 440,
-        "width": 540,
-        "color": 5
-      },
-      "name": "About this demo",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [-624, -160]
-    },
-    {
-      "parameters": {
-        "options": {}
-      },
-      "name": "Customer chat",
-      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
-      "typeVersion": 1.1,
-      "position": [0, 0]
-    },
-    {
-      "parameters": {
-        "options": {
-          "systemMessage": "You are ShopBot, the friendly support assistant for Northwind Store. Whenever a customer mentions an order number (format NW-#####), call the lookup_order tool and answer from its result. Store policies: free returns within 30 days of delivery, refunds reach the original payment method in 5-7 business days, standard shipping takes 3-5 business days. Keep answers short, warm and specific."
-        }
-      },
-      "name": "AI Agent",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 3.1,
-      "position": [256, 0]
-    },
-    {
-      "parameters": {
-        "options": {}
-      },
-      "name": "ZeroGPU Chat Model",
-      "type": "@zerogpu/n8n-nodes-zerogpu.zeroGpuChatModel",
-      "typeVersion": 1,
-      "position": [128, 240]
-    },
-    {
-      "parameters": {
-        "contextWindowLength": 8
-      },
-      "name": "Simple Memory",
-      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
-      "typeVersion": 1.3,
-      "position": [288, 240]
-    },
-    {
-      "parameters": {
-        "name": "lookup_order",
-        "description": "Look up the live status of a Northwind Store order. Input: the order number, like NW-10421.",
-        "jsCode": "const orders = {\n  'NW-10421': { status: 'Shipped', item: 'Wireless earbuds', carrier: 'BlueDart', eta: '27 Nov 2026' },\n  'NW-10422': { status: 'Processing', item: 'Running shoes (UK 9)', eta: 'Ships in 1-2 days' },\n  'NW-10423': { status: 'Delivered', item: 'Coffee grinder', deliveredOn: '20 Nov 2026' },\n};\nconst id = (String(query).match(/NW-\\d{5}/i) || [''])[0].toUpperCase();\nreturn orders[id] ? JSON.stringify({ order: id, ...orders[id] }) : `No order found for \"${query}\". Order numbers look like NW-10421.`;"
-      },
-      "name": "Order lookup",
-      "type": "@n8n/n8n-nodes-langchain.toolCode",
-      "typeVersion": 1.1,
-      "position": [448, 240]
-    }
-  ],
-  "connections": {
-    "Customer chat": {
-      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
-    },
-    "ZeroGPU Chat Model": {
-      "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]]
-    },
-    "Simple Memory": {
-      "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]]
-    },
-    "Order lookup": {
-      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
-    }
-  },
-  "settings": { "executionOrder": "v1" }
-}
-```
+<Card title="n8n-shopbot-order-support.json" icon="file-code" href="https://raw.githubusercontent.com/zerogpu/docs/main/cookbook/workflows/n8n-shopbot-order-support.json">
+  Open the workflow as raw JSON on its own page.
+</Card>
+
+Bring it into n8n in any of three ways:
+
+- **Paste it.** Open the link, select everything and copy it (**Cmd + A**, then **Cmd + C** on a Mac, or **Ctrl + A**, then **Ctrl + C** elsewhere). Then click an empty spot on a new workflow's canvas and paste.
+- **Import from URL.** In a new workflow, open the **...** menu at the top right, choose **Import from URL**, and paste the link.
+- **Import from File.** Save the page as `n8n-shopbot-order-support.json`, then choose **Import from File** in the same menu.
 
 Before you run it, install the ZeroGPU nodes and create your credential, as described in the next two sections. Then double-click **ZeroGPU Chat Model** and select your credential. The export leaves credentials out, so no API key travels with it. It also has no `model` field on the ZeroGPU nodes, because n8n leaves default values out of exported workflows, so the ZeroGPU Chat Model runs on its default, `deepseek-v4.1-flash`. To see how every node is set up and why, follow **Building ShopBot with n8n** below.
 

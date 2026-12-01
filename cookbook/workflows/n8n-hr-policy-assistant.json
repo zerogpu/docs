@@ -1,0 +1,149 @@
+{
+  "name": "ZeroGPU Embeddings: HR policy assistant (RAG)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🧑‍💼 HR policy assistant (RAG)\n**Problem:** HR teams answer the same policy questions every day - leave, expenses, remote work - and the answers are buried in a handbook.\n\n**Solution:** **ZeroGPU Embeddings** (`all-minilm-l6-v2`) turns the handbook into vectors in a vector store. An AI Agent searches it and answers only from the policy text.\n\n**Try it:**\n1. Click **Execute workflow** to load the handbook (step 1).\n2. Click **Open chat** and ask:\n- *How many unused PTO days can I roll over to next year?*\n- *What's the per diem for meals when I travel for work?*\n- *Can I work remotely from Hawaii for a month?*",
+        "height": 500,
+        "width": 560,
+        "color": 5
+      },
+      "name": "About this demo",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-720, 208]
+    },
+    {
+      "parameters": {},
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\"Paid time off (PTO): every employee at Northwind Labs gets 15 days of paid time off per year, accrued at 1.25 days per month. Up to 5 unused PTO days can be rolled over into the next year and must be used by March 31.\",\"Sick leave: employees get 10 days of paid sick leave per year. A doctor's note is required for absences longer than 3 consecutive workdays.\",\"Remote work: Northwind Labs is hybrid. Teams are in the office Tuesday through Thursday. Employees can work fully remote from anywhere in the US for up to 4 weeks per year with their manager's approval.\",\"Travel and expenses: submit expense reports within 30 days through the Expenses app. Meals are reimbursed up to a $75 per diem while traveling for work. Book economy class flights unless the flight is longer than 6 hours.\",\"Parental leave: the birthing parent gets 16 weeks of fully paid leave and the other parent gets 8 weeks of fully paid leave, to be taken within the first year.\",\"Equipment: laptops are refreshed every 3 years. New hires get a one-time $500 home-office stipend for a chair, desk or monitor.\",\"Holidays: Northwind Labs observes 11 paid US holidays a year, including Independence Day and Thanksgiving, and the office is closed from December 25 to January 1.\"].map(text => ({ json: { text } }));"
+      },
+      "name": "Employee handbook",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": { "__rl": true, "mode": "id", "value": "northwind_hr_policies" },
+        "clearStore": true
+      },
+      "name": "Store handbook in vector store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {},
+      "name": "ZeroGPU Embeddings",
+      "type": "@zerogpu/n8n-nodes-zerogpu.zeroGpuEmbeddings",
+      "typeVersion": 1,
+      "position": [448, 224]
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "options": {}
+      },
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [608, 224]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "Employee question",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 480]
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are the Northwind Labs HR assistant. Always search the HR handbook tool before answering, and answer only from what it returns, quoting the exact numbers. If the handbook does not cover the question, say so and suggest contacting hr@northwindlabs.com."
+        }
+      },
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [288, 480]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "ZeroGPU Chat Model",
+      "type": "@zerogpu/n8n-nodes-zerogpu.zeroGpuChatModel",
+      "typeVersion": 1,
+      "position": [128, 720]
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 8
+      },
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [288, 720]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search the Northwind Labs employee handbook for HR policies: PTO, sick leave, remote work, travel and expenses, parental leave, equipment and holidays.",
+        "memoryKey": { "__rl": true, "mode": "id", "value": "northwind_hr_policies" },
+        "topK": 3
+      },
+      "name": "HR handbook",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [464, 720]
+    },
+    {
+      "parameters": {},
+      "name": "ZeroGPU Embeddings (search)",
+      "type": "@zerogpu/n8n-nodes-zerogpu.zeroGpuEmbeddings",
+      "typeVersion": 1,
+      "position": [464, 944]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [[{ "node": "Employee handbook", "type": "main", "index": 0 }]]
+    },
+    "Employee handbook": {
+      "main": [[{ "node": "Store handbook in vector store", "type": "main", "index": 0 }]]
+    },
+    "ZeroGPU Embeddings": {
+      "ai_embedding": [[{ "node": "Store handbook in vector store", "type": "ai_embedding", "index": 0 }]]
+    },
+    "Default Data Loader": {
+      "ai_document": [[{ "node": "Store handbook in vector store", "type": "ai_document", "index": 0 }]]
+    },
+    "Employee question": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "ZeroGPU Chat Model": {
+      "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "Simple Memory": {
+      "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]]
+    },
+    "HR handbook": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    },
+    "ZeroGPU Embeddings (search)": {
+      "ai_embedding": [[{ "node": "HR handbook", "type": "ai_embedding", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
