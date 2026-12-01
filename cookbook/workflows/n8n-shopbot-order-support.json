@@ -1,0 +1,81 @@
+{
+  "name": "ZeroGPU Chat Model: ShopBot order-support chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🛍️ ShopBot - order-support chatbot\n**Problem:** Online stores get flooded with *\"Where is my order?\"* messages that tie up human agents.\n\n**Solution:** An n8n **AI Agent** whose brain is the **ZeroGPU Chat Model** (`deepseek-v4.1-flash`). It chats naturally, remembers the conversation and calls an order-lookup tool on its own.\n\n**Try it:** click **Open chat** and ask:\n- *Where is my order NW-10421?*\n- *And NW-10422?*\n- *Can I return the earbuds if I don't like them?*",
+        "height": 440,
+        "width": 540,
+        "color": 5
+      },
+      "name": "About this demo",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-624, -160]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "Customer chat",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are ShopBot, the friendly support assistant for Northwind Store. Whenever a customer mentions an order number (format NW-#####), call the lookup_order tool and answer from its result. Store policies: free returns within 30 days of delivery, refunds reach the original payment method in 5-7 business days, standard shipping takes 3-5 business days. Keep answers short, warm and specific."
+        }
+      },
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [256, 0]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "ZeroGPU Chat Model",
+      "type": "@zerogpu/n8n-nodes-zerogpu.zeroGpuChatModel",
+      "typeVersion": 1,
+      "position": [128, 240]
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 8
+      },
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [288, 240]
+    },
+    {
+      "parameters": {
+        "name": "lookup_order",
+        "description": "Look up the live status of a Northwind Store order. Input: the order number, like NW-10421.",
+        "jsCode": "const orders = {\n  'NW-10421': { status: 'Shipped', item: 'Wireless earbuds', carrier: 'BlueDart', eta: '27 Nov 2026' },\n  'NW-10422': { status: 'Processing', item: 'Running shoes (UK 9)', eta: 'Ships in 1-2 days' },\n  'NW-10423': { status: 'Delivered', item: 'Coffee grinder', deliveredOn: '20 Nov 2026' },\n};\nconst id = (String(query).match(/NW-\\d{5}/i) || [''])[0].toUpperCase();\nreturn orders[id] ? JSON.stringify({ order: id, ...orders[id] }) : `No order found for \"${query}\". Order numbers look like NW-10421.`;"
+      },
+      "name": "Order lookup",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [448, 240]
+    }
+  ],
+  "connections": {
+    "Customer chat": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "ZeroGPU Chat Model": {
+      "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "Simple Memory": {
+      "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]]
+    },
+    "Order lookup": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
