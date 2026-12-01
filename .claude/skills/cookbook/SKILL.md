@@ -63,6 +63,8 @@ Follow this section order exactly. Sections marked *optional* are only included 
 ---
 title: "<emoji> <Descriptive Title>"
 description: "<One-sentence summary of what this cookbook does. Required. No leading emoji, one line, under 300 characters, ASCII hyphens only. Feeds the auto-generated llms.txt entry and SEO metadata.>"
+integration: <slug>   # integration cookbooks only: the integrations/<slug>.mdx this cookbook is built on
+tag: "<Integration title>"   # integration cookbooks only: the `title` of integrations/<slug>.mdx, shown as a badge in the sidebar
 ---
 
 You can also check this cookbook in colab [here](<colab-url>).   <!-- optional -->
@@ -241,7 +243,7 @@ These are the things that make a page read like a ZeroGPU cookbook rather than g
 
 ## After writing
 
-1. Save to `cookbook/<slug>.mdx` (kebab-case slug derived from the title). Confirm the frontmatter has both `title` and a non-empty `description`.
+1. Save to `cookbook/<slug>.mdx` (kebab-case slug derived from the title). Confirm the frontmatter has both `title` and a non-empty `description`. For a cookbook built on one integration, also add `integration: <slug>` and `tag: "<title of integrations/<slug>.mdx>"` (for example `integration: n8n` and `tag: "n8n"`), so the Cookbook sidebar shows which integration it belongs to. General cookbooks leave both out.
 2. Add the new slug to the Cookbook group in `docs.json` (under the `"tab": "Cookbook"` entry, around line 175). Place it next to thematically related entries.
 3. Add a `<Card>` to the `<Columns cols={2}>` grid in `cookbook/index.mdx`:
    ```mdx
