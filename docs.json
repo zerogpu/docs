@@ -213,6 +213,7 @@
                   "integrations/mastra",
                   "integrations/mcp",
                   "integrations/models-dev",
+                  "integrations/n8n",
                   "integrations/openclaw",
                   "integrations/opencode",
                   "integrations/vercel-ai-sdk"
@@ -259,7 +260,10 @@
                   "cookbook/vercel-ai-sdk-voice-note-triage",
                   "cookbook/opencode-store-search",
                   "cookbook/kilo-movie-watchlist",
-                  "cookbook/mastra-trail-guide"
+                  "cookbook/mastra-trail-guide",
+                  "cookbook/n8n-shopbot-order-support",
+                  "cookbook/n8n-support-inbox-copilot",
+                  "cookbook/n8n-hr-policy-assistant"
                 ]
               }
             ]
