@@ -4,9 +4,9 @@
   "name": "ZeroGPU",
   "description": "ZeroGPU is the compute efficiency layer for AI inference. It runs repeatable, high-volume tasks - classification, extraction, PII redaction, moderation, summarization, routing - on specialized small and nano language models across an edge-powered network, faster and cheaper than centralized GPUs, through one OpenAI-compatible API. Edge Providers connect Android, Chrome, Telegram, desktop and server devices to the network and earn from the inference they serve.",
   "colors": {
-    "primary": "#15803D",
-    "light": "#4ADE80",
-    "dark": "#16A34A"
+    "primary": "#2743D8",
+    "light": "#B060C1",
+    "dark": "#E34B2A"
   },
   "appearance": {
     "default": "light",
@@ -14,19 +14,20 @@
   },
   "background": {
     "color": {
-      "light": "#F1F4F2"
+      "light": "#F6F1E7",
+      "dark": "#161412"
     }
   },
   "fonts": {
     "heading": {
-      "family": "Geist",
-      "weight": 500
+      "family": "Unbounded",
+      "weight": 600
     },
     "body": {
-      "family": "Geist"
+      "family": "Bricolage Grotesque"
     }
   },
-  "favicon": "/assets/favicon.ico",
+  "favicon": "/assets/favicon.svg",
   "contextual": {
     "options": [
       "copy",
@@ -318,8 +319,8 @@
     ]
   },
   "logo": {
-    "light": "/assets/zerogpu-docs-logo-light.png",
-    "dark": "/assets/zerogpu-docs-logo-dark.png"
+    "light": "/assets/herogpu-lockup-day.png",
+    "dark": "/assets/herogpu-lockup-night.png"
   },
   "navbar": {
     "links": [
