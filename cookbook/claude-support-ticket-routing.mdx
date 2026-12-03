@@ -1,7 +1,7 @@
 ---
-title: "🎫 Route Support Tickets with Claude and ZeroGPU's Thinking Model"
-sidebarTitle: "Route Support Tickets with Claude and ZeroGPU's Thinking Model"
-description: "Use the ZeroGPU Skill in Claude to triage incoming support tickets. Claude builds an exact /v1/responses call to the LFM2.5-1.2B-Thinking model, which returns a team and priority for routing."
+title: "🎫 Route Support Tickets with Claude and herogpu's Thinking Model"
+sidebarTitle: "Route Support Tickets with Claude and herogpu's Thinking Model"
+description: "Use the herogpu Skill in Claude to triage incoming support tickets. Claude builds an exact /v1/responses call to the LFM2.5-1.2B-Thinking model, which returns a team and priority for routing."
 integration: claude-skill
 tag: "Claude Skill"
 ---
@@ -9,19 +9,19 @@ tag: "Claude Skill"
 import { AgentRecipe } from "/snippets/agent-recipe.jsx";
 
 <AgentRecipe
-  goal="Triage support tickets with the ZeroGPU Skill: build a /v1/responses call to LFM2.5-1.2B-Thinking that returns a team and priority for each ticket."
-  stack="The ZeroGPU Claude Skill, calling POST /v1/responses."
+  goal="Triage support tickets with the herogpu Skill: build a /v1/responses call to LFM2.5-1.2B-Thinking that returns a team and priority for each ticket."
+  stack="The herogpu Claude Skill, calling POST /v1/responses."
   verify="Route three sample tickets and show me the team and priority for each."
 />
 
-This guide shows how to use Claude as a support-ticket router with the ZeroGPU Skill. The Skill defines how Claude calls ZeroGPU: when a ticket comes in, Claude builds an exact `curl` request to the `/v1/responses` endpoint, sends it to the `LFM2.5-1.2B-Thinking` model, and reports the routing decision the model returns. Claude does not decide the team or priority itself; the label comes from the API. The result is a triage step that runs on each incoming ticket and produces a consistent team and priority.
+This guide shows how to use Claude as a support-ticket router with the herogpu Skill. The Skill defines how Claude calls herogpu: when a ticket comes in, Claude builds an exact `curl` request to the `/v1/responses` endpoint, sends it to the `LFM2.5-1.2B-Thinking` model, and reports the routing decision the model returns. Claude does not decide the team or priority itself; the label comes from the API. The result is a triage step that runs on each incoming ticket and produces a consistent team and priority.
 
 For the full reference, see the [LFM2.5-1.2B-Thinking model card](/api-reference/models/lfm2-5-1-2b-thinking).
 
 In this guide, you'll explore:
 
-- **Claude with the ZeroGPU Skill**: Claude follows the `SKILL.md` contract for ZeroGPU. It reads the skill, requires an API key before doing anything, builds the exact `/v1/responses` request for the right model, and reports the response. It does not fabricate or simulate model outputs.
-- **ZeroGPU**: An OpenAI-compatible inference provider that serves small, purpose-built language models over a serverless, auto-scaling API. It targets high-volume, narrow tasks and does not require you to provision or manage GPU infrastructure.
+- **Claude with the herogpu Skill**: Claude follows the `SKILL.md` contract for herogpu. It reads the skill, requires an API key before doing anything, builds the exact `/v1/responses` request for the right model, and reports the response. It does not fabricate or simulate model outputs.
+- **Herogpu**: An OpenAI-compatible inference provider that serves small, purpose-built language models over a serverless, auto-scaling API. It targets high-volume, narrow tasks and does not require you to provision or manage GPU infrastructure.
 - **LFM2.5-1.2B-Thinking**: Liquid AI's 1.2B-parameter reasoning model. It reasons step by step internally before producing a final answer and is small enough to run on edge hardware.
 
 This setup demonstrates automated ticket triage and can be adapted to other scenarios that require classifying short text into fixed categories.
@@ -36,38 +36,38 @@ Support inboxes receive more tickets than agents can read in order. Each ticket 
 
 The goal is a routing step that reads each ticket, returns a team and a priority, and runs on every ticket without provisioning GPU infrastructure.
 
-## ⚡ Why ZeroGPU
+## ⚡ Why herogpu
 
 Triage is a high-volume, narrow classification task. The `LFM2.5-1.2B-Thinking` model is a 1.2B-parameter reasoning model that runs on edge hardware, which keeps per-ticket cost and latency low and removes the need to manage your own servers.
 
-It is a reasoning model, so it works through the ticket internally before committing to a decision, which suits cases where the team and priority depend on context (impact, urgency, number of accounts affected). ZeroGPU serves it over an OpenAI-compatible, serverless API, so the same `/v1/responses` call handles one ticket or many.
+It is a reasoning model, so it works through the ticket internally before committing to a decision, which suits cases where the team and priority depend on context (impact, urgency, number of accounts affected). Herogpu serves it over an OpenAI-compatible, serverless API, so the same `/v1/responses` call handles one ticket or many.
 
 ## 🔑 Setting Up Your API Key
 
-The ZeroGPU Skill requires an API key before it builds any request. If the key is not available, Claude asks you for it and waits. Per the Skill contract, it does not proceed, does not build a `curl` request, and does not generate or describe any model output until you supply the key.
+The herogpu Skill requires an API key before it builds any request. If the key is not available, Claude asks you for it and waits. Per the Skill contract, it does not proceed, does not build a `curl` request, and does not generate or describe any model output until you supply the key.
 
-You can go to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard) to get an API key. The key starts with `zgpu-api-`.
+You can go to the [herogpu dashboard](https://platform.herogpu.com/dashboard) to get an API key. The key starts with `zgpu-api-`.
 
 Export the key so Claude can reference it in the request:
 
 ```bash
-export ZEROGPU_API_KEY="zgpu-api-..."
+export HEROGPU_API_KEY="zgpu-api-..."
 ```
 
-Requests authenticate with the `x-api-key` header, and all calls go to the `/v1/responses` endpoint at `https://api.zerogpu.ai/v1`.
+Requests authenticate with the `x-api-key` header, and all calls go to the `/v1/responses` endpoint at `https://api.herogpu.com/v1`.
 
 ## 🧠 The Workflow: How Claude Routes a Ticket
 
 With the Skill loaded, routing a ticket follows a fixed sequence:
 
-1. **Read the Skill.** Claude loads the ZeroGPU `SKILL.md` and selects `LFM2.5-1.2B-Thinking` for the triage task.
-2. **Check authentication.** If `ZEROGPU_API_KEY` is not set, Claude prompts you for the key and waits. It does not proceed or produce any model output until the key is provided.
+1. **Read the Skill.** Claude loads the herogpu `SKILL.md` and selects `LFM2.5-1.2B-Thinking` for the triage task.
+2. **Check authentication.** If `HEROGPU_API_KEY` is not set, Claude prompts you for the key and waits. It does not proceed or produce any model output until the key is provided.
 3. **Build the request.** Claude assembles a `curl` call to `/v1/responses`: the ticket text goes in `input`, and the routing rubric goes in `instructions`.
 4. **Send it and report the result.** Claude runs the request and reports the routing decision returned by the API. It does not substitute its own label.
 
 ### Example prompt
 
-You give Claude a ticket and ask it to route the ticket through ZeroGPU:
+You give Claude a ticket and ask it to route the ticket through herogpu:
 
 ```text
 Route this support ticket with ZeroGPU's thinking model. Assign a team
@@ -83,9 +83,9 @@ already and one is threatening to churn."
 Claude builds and runs this request. The `instructions` field encodes the routing rubric so the model returns a single, parseable decision line:
 
 ```bash
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -d '{
     "model": "LFM2.5-1.2B-Thinking",
     "input": "Customers on our Pro plan report that exported PDF invoices are missing line items since this morning'\''s release. Three accounts have emailed already and one is threatening to churn.",
@@ -109,12 +109,12 @@ Wired into your inbox, the same `/v1/responses` call runs on every incoming tick
 
 ## 🌟 Highlights
 
-This guide has walked you through using Claude and the ZeroGPU Skill to triage support tickets with the `LFM2.5-1.2B-Thinking` model, where Claude builds the exact `/v1/responses` call and the API returns the team-and-priority decision. You can adapt this example to other scenarios that require classifying short text into fixed categories.
+This guide has walked you through using Claude and the herogpu Skill to triage support tickets with the `LFM2.5-1.2B-Thinking` model, where Claude builds the exact `/v1/responses` call and the API returns the team-and-priority decision. You can adapt this example to other scenarios that require classifying short text into fixed categories.
 
 Key tools utilized in this guide include:
 
-- **Claude with the ZeroGPU Skill**: Claude follows the `SKILL.md` contract for ZeroGPU. It reads the skill, requires an API key before doing anything, builds the exact `/v1/responses` request for the right model, and reports the response. It does not fabricate or simulate model outputs.
-- **ZeroGPU**: An OpenAI-compatible inference provider that serves small, purpose-built language models over a serverless, auto-scaling API. It targets high-volume, narrow tasks and does not require you to provision or manage GPU infrastructure.
+- **Claude with the herogpu Skill**: Claude follows the `SKILL.md` contract for herogpu. It reads the skill, requires an API key before doing anything, builds the exact `/v1/responses` request for the right model, and reports the response. It does not fabricate or simulate model outputs.
+- **Herogpu**: An OpenAI-compatible inference provider that serves small, purpose-built language models over a serverless, auto-scaling API. It targets high-volume, narrow tasks and does not require you to provision or manage GPU infrastructure.
 - **LFM2.5-1.2B-Thinking**: Liquid AI's 1.2B-parameter reasoning model. It reasons step by step internally before producing a final answer and is small enough to run on edge hardware.
 
 This setup can be adapted to other scenarios that require classifying short text into fixed categories.

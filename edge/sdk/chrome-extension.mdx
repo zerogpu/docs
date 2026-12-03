@@ -1,12 +1,12 @@
 ---
 title: "Chrome Extension"
 icon: "chrome"
-description: "Contribute compute from the browsers running your Chrome extension with the ZeroGPU browser SDK."
+description: "Contribute compute from the browsers running your Chrome extension with the herogpu browser SDK."
 ---
 
 ## Overview
 
-The ZeroGPU browser SDK turns the browsers running your Chrome extension into on-device inference nodes on the ZeroGPU network. It runs in a background offscreen document: it downloads a small model, registers the device, and serves inference tasks locally in a Web Worker.
+The herogpu browser SDK turns the browsers running your Chrome extension into on-device inference nodes on the herogpu network. It runs in a background offscreen document: it downloads a small model, registers the device, and serves inference tasks locally in a Web Worker.
 
 Manifest V3 doesn't allow remotely hosted code, so the SDK is installed from npm and vendored into your extension with the `zerogpu` CLI.
 
@@ -16,7 +16,7 @@ Building a website instead? See [Browser](/edge/sdk/browser). Building a Telegra
 
 - A Manifest V3 Chrome extension.
 - Node.js and npm at build time only. Nothing from `node_modules` ships in your extension.
-- An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.zerogpu.ai).
+- An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.herogpu.com).
 
 ## Download
 
@@ -32,7 +32,7 @@ npm install @zerogpu/browser-extension-sdk
 npx zerogpu init
 ```
 
-`npx zerogpu init` copies the SDK runtime into `vendor/zerogpu/`, creates `offscreen.html`, `offscreen.js`, and `background.js` (it never overwrites your files), and adds what the SDK needs to `manifest.json`: the `offscreen` and `storage` permissions, a CSP entry allowing `'wasm-unsafe-eval'`, a host permission (`<all_urls>`) for model downloads, and an `externally_connectable` entry for the ZeroGPU settings page.
+`npx zerogpu init` copies the SDK runtime into `vendor/zerogpu/`, creates `offscreen.html`, `offscreen.js`, and `background.js` (it never overwrites your files), and adds what the SDK needs to `manifest.json`: the `offscreen` and `storage` permissions, a CSP entry allowing `'wasm-unsafe-eval'`, a host permission (`<all_urls>`) for model downloads, and an `externally_connectable` entry for the herogpu settings page.
 
 <Warning>
   **Heads up:** this setup adds a broad host permission (`<all_urls>`) to your manifest. The SDK requires it. When people install your extension, Chrome will note that it can access data on all websites. The SDK never reads or changes browsing data.
@@ -66,7 +66,7 @@ initZeroGpuOffscreen({
 
 ### App ID and app name (optional)
 
-Pass the app ID and name from the [Edge Operator Portal](https://edge.zerogpu.ai) so the inference this browser serves is attributed to your extension. Copy the ID from your app's row on **My Apps**.
+Pass the app ID and name from the [Edge Operator Portal](https://edge.herogpu.com) so the inference this browser serves is attributed to your extension. Copy the ID from your app's row on **My Apps**.
 
 ```js offscreen.js
 initZeroGpuOffscreen({
@@ -76,11 +76,11 @@ initZeroGpuOffscreen({
 });
 ```
 
-Both are optional and need `@zerogpu/browser-extension-sdk` 0.5.1 or later. Leaving them unset never affects registration or inference; ZeroGPU then uses the app your SDK key belongs to.
+Both are optional and need `@zerogpu/browser-extension-sdk` 0.5.1 or later. Leaving them unset never affects registration or inference; herogpu then uses the app your SDK key belongs to.
 
 ## Add the opt-out link
 
-Add this to your settings page, usually in the popup, to allow end users to opt out of ZeroGPU at any time:
+Add this to your settings page, usually in the popup, to allow end users to opt out of herogpu at any time:
 
 ```html popup.html
 <a data-zerogpu-settings>Resource sharing</a>
@@ -95,7 +95,7 @@ The SDK authenticates with your **SDK key** (`zgpu-sdk-…`), passed as `edgeOpe
 
 ## Register device
 
-Registration is automatic. When the SDK starts with your SDK key, it checks the device can run a model, downloads one, and connects the device to ZeroGPU. Models are cached, so later starts are faster. To match the device to a model, the SDK shares coarse device information, such as platform, CPU cores, approximate memory, and battery level.
+Registration is automatic. When the SDK starts with your SDK key, it checks the device can run a model, downloads one, and connects the device to herogpu. Models are cached, so later starts are faster. To match the device to a model, the SDK shares coarse device information, such as platform, CPU cores, approximate memory, and battery level.
 
 ## Start contributing compute
 

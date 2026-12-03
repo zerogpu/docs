@@ -1,6 +1,6 @@
 ---
 title: "Go"
-description: "Integrate ZeroGPU into your Go application."
+description: "Integrate herogpu into your Go application."
 icon: "terminal"
 ---
 
@@ -18,7 +18,7 @@ import (
 )
 
 func main() {
-  url := "https://api.zerogpu.ai/v1/responses"
+  url := "https://api.herogpu.com/v1/responses"
 
   payload := map[string]any{
     "model": "YOUR_MODEL",
@@ -65,7 +65,7 @@ func main() {
 ```go
 import "os"
 
-apiKey := os.Getenv("ZEROGPU_API_KEY")
+apiKey := os.Getenv("HEROGPU_API_KEY")
 
 req.Header.Set("x-api-key", apiKey)
 ```

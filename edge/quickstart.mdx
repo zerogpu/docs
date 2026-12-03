@@ -1,13 +1,13 @@
 ---
 title: "Quickstart"
-description: "Register as an Edge Provider, connect your first device with the ZeroGPU Edge agent or an SDK, and start earning."
+description: "Register as an Edge Provider, connect your first device with the herogpu Edge agent or an SDK, and start earning."
 ---
 
-This guide takes you from a new account to a device serving inference on the ZeroGPU edge network.
+This guide takes you from a new account to a device serving inference on the herogpu edge network.
 
 <Steps>
   <Step title="Register your app or fleet">
-    Sign up at the [Edge Operator Portal](https://edge.zerogpu.ai/auth/sign-up), then choose **Add New App** and pick what you're connecting:
+    Sign up at the [Edge Operator Portal](https://edge.herogpu.com/auth/sign-up), then choose **Add New App** and pick what you're connecting:
 
     <Tabs>
       <Tab title="App">
@@ -39,7 +39,7 @@ This guide takes you from a new account to a device serving inference on the Zer
     Accept the terms and select **Submit for approval**. Your app or fleet shows as **Pending Review** on **My Apps**; review usually takes 24–48 hours. Once it's **Approved**, open it in the portal to copy its **SDK key**.
 
     <Note>
-      The SDK key (`zgpu-sdk-…`) is for Edge Providers: it lets your devices join the network, and ZeroGPU Edge calls it the *operator key*. It is different from the API key (`zgpu-api-…`) used to *call* the ZeroGPU API. Don't mix them up.
+      The SDK key (`zgpu-sdk-…`) is for Edge Providers: it lets your devices join the network, and herogpu Edge calls it the *operator key*. It is different from the API key (`zgpu-api-…`) used to *call* the herogpu API. Don't mix them up.
     </Note>
   </Step>
 
@@ -175,13 +175,13 @@ This guide takes you from a new account to a device serving inference on the Zer
     - **Android and macOS desktop apps:** call `start()`.
     - **Browsers, Telegram Mini Apps, and Chrome extensions:** the SDK starts as soon as it's initialized with your key.
     - **Server:** the worker starts with the container or process.
-    - **Agent:** ZeroGPU Edge starts as a background service and starts again at every boot.
+    - **Agent:** herogpu Edge starts as a background service and starts again at every boot.
 
     From then on the device serves inference tasks from the network. You never feed it tasks or poll it.
   </Step>
 
   <Step title="Confirm the device is online and earning">
-    Check **My Apps** and **Analytics** in the [Edge Operator Portal](https://edge.zerogpu.ai). Apps and fleets serving traffic show as **Active/Earning**. [Verify devices](/edge/verify) covers every platform's checks, and [Earnings and payouts](/edge/earnings) explains what you're paid.
+    Check **My Apps** and **Analytics** in the [Edge Operator Portal](https://edge.herogpu.com). Apps and fleets serving traffic show as **Active/Earning**. [Verify devices](/edge/verify) covers every platform's checks, and [Earnings and payouts](/edge/earnings) explains what you're paid.
 
     A connected device only receives work when the network needs it, so it may sit ready for a while before its first task.
   </Step>

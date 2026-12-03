@@ -14,8 +14,8 @@
 
 # ─────────────────────────────  FILL THESE IN  ─────────────────────────────
 
-# required — from zerogpu.ai, starts with zgpu-api-
-ZEROGPU_API_KEY=""          # required - from platform.zerogpu.ai, starts with zgpu-api-
+# required — from herogpu.com, starts with zgpu-api-
+HEROGPU_API_KEY=""          # required - from platform.herogpu.com, starts with zgpu-api-
 # optional — real-time web search
 DAPPIER_API_KEY=""          # optional - real-time web search, from dappier.com
 # optional — your personal Zapier MCP URL
@@ -39,9 +39,9 @@ step "Preflight"
 command -v hermes >/dev/null 2>&1 || die "hermes not found on PATH"
 ok "hermes $(hermes --version </dev/null 2>/dev/null | head -1)"
 
-[ -n "$ZEROGPU_API_KEY" ] || die "ZEROGPU_API_KEY is empty — edit this file and set it"
-case "$ZEROGPU_API_KEY" in
-  zgpu-*) ok "ZeroGPU key present (${ZEROGPU_API_KEY:0:9}...)" ;;
+[ -n "$HEROGPU_API_KEY" ] || die "HEROGPU_API_KEY is empty — edit this file and set it"
+case "$HEROGPU_API_KEY" in
+  zgpu-*) ok "ZeroGPU key present (${HEROGPU_API_KEY:0:9}...)" ;;
   *)      warn "key does not start with 'zgpu-' — continuing, but check it" ;;
 esac
 
@@ -51,10 +51,10 @@ ok "config: $CONFIG_PATH"
 # ── model provider ─────────────────────────────────────────────────────────
 step "Model provider → ZeroGPU"
 
-hermes config set ZEROGPU_API_KEY "$ZEROGPU_API_KEY" </dev/null >/dev/null || die "could not store key"
+hermes config set HEROGPU_API_KEY "$HEROGPU_API_KEY" </dev/null >/dev/null || die "could not store key"
 hermes config set providers.ZeroGPU.name 'ZeroGPU'              </dev/null >/dev/null || die "provider.name"
-hermes config set providers.ZeroGPU.api 'https://api.zerogpu.ai/v1' </dev/null >/dev/null || die "provider.api"
-hermes config set providers.ZeroGPU.key_env 'ZEROGPU_API_KEY'   </dev/null >/dev/null || die "provider.key_env"
+hermes config set providers.ZeroGPU.api 'https://api.herogpu.com/v1' </dev/null >/dev/null || die "provider.api"
+hermes config set providers.ZeroGPU.key_env 'HEROGPU_API_KEY'   </dev/null >/dev/null || die "provider.key_env"
 hermes config set providers.ZeroGPU.transport 'chat_completions' </dev/null >/dev/null || die "provider.transport"
 hermes config set providers.ZeroGPU.default_model "$ZEROGPU_MODEL" </dev/null >/dev/null || die "provider.default_model"
 hermes config set providers.ZeroGPU.context_length 1048576      </dev/null >/dev/null || die "provider.context_length"
@@ -92,7 +92,7 @@ add_mcp() {
 
 step "MCP servers"
 
-add_mcp zerogpu "https://mcp.zerogpu.ai/mcp?apiKey=${ZEROGPU_API_KEY}"
+add_mcp zerogpu "https://mcp.zerogpu.ai/mcp?apiKey=${HEROGPU_API_KEY}"
 
 if [ -n "$DAPPIER_API_KEY" ]; then
   add_mcp dappier "https://mcp.dappier.com/mcp?apiKey=${DAPPIER_API_KEY}"
@@ -122,7 +122,7 @@ REPLY_TEXT="$(hermes --accept-hooks -z 'Reply with exactly: ZEROGPU BRAIN OK' </
 case "$REPLY_TEXT" in
   *ZEROGPU\ BRAIN\ OK*) ok "model provider is live on ZeroGPU" ;;
   *401*|*403*|*[Uu]nauthorized*|*[Ii]nvalid*key*|*[Ii]nvalid\ credentials*)
-      warn "auth rejected by api.zerogpu.ai"
+      warn "auth rejected by api.herogpu.com"
       echo "        ZeroGPU accepts x-api-key or Authorization: Bearer; check the API key Hermes is configured with."
       echo "        The MCP tools above still work — only the agent's own model is affected." ;;
   *)  warn "unexpected reply:"; echo "$REPLY_TEXT" | head -5 | sed 's/^/        /' ;;

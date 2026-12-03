@@ -1,17 +1,17 @@
 ---
 title: "Telegram Mini Apps"
 icon: "telegram"
-description: "Connect your Telegram Mini App to ZeroGPU and contribute device compute to the edge network with one script tag."
+description: "Connect your Telegram Mini App to herogpu and contribute device compute to the edge network with one script tag."
 ---
 
 ## Overview
 
-Telegram Mini Apps run on the ZeroGPU browser SDK: one script tag in your Mini App's HTML turns the devices opening it into inference nodes on the ZeroGPU network. The SDK detects the Telegram WebApp environment automatically and adapts to it.
+Telegram Mini Apps run on the herogpu browser SDK: one script tag in your Mini App's HTML turns the devices opening it into inference nodes on the herogpu network. The SDK detects the Telegram WebApp environment automatically and adapts to it.
 
 ## Requirements
 
 - A Telegram Mini App (a web app opened inside Telegram).
-- An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.zerogpu.ai). When you add your app, select **Telegram Mini App** as an app type and use your `t.me` link as the website.
+- An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.herogpu.com). When you add your app, select **Telegram Mini App** as an app type and use your `t.me` link as the website.
 - The same browser requirements as the [Browser SDK](/edge/sdk/browser#requirements): WebAssembly, IndexedDB, and Web Workers, all available in Telegram's in-app browser.
 
 ## Download
@@ -45,7 +45,7 @@ For manual init, use `ZeroGpuSdk.initZeroGpuSdk({ edgeOperatorKey })` exactly as
 
 ### App ID and app name (optional)
 
-Pass the app ID and name from the [Edge Operator Portal](https://edge.zerogpu.ai) so the inference these devices serve is attributed to your Mini App. Copy the ID from your app's row on **My Apps**, and pass your bot username as the native ID:
+Pass the app ID and name from the [Edge Operator Portal](https://edge.herogpu.com) so the inference these devices serve is attributed to your Mini App. Copy the ID from your app's row on **My Apps**, and pass your bot username as the native ID:
 
 ```html
 <script
@@ -58,7 +58,7 @@ Pass the app ID and name from the [Edge Operator Portal](https://edge.zerogpu.ai
 ></script>
 ```
 
-All three are optional: leaving them unset never affects registration or inference, and ZeroGPU then uses the app your SDK key belongs to.
+All three are optional: leaving them unset never affects registration or inference, and herogpu then uses the app your SDK key belongs to.
 
 ## Authentication
 
@@ -70,7 +70,7 @@ Registration is automatic. Inside Telegram, the SDK:
 
 - Detects that it's running inside Telegram.
 - Uses the Telegram user ID as `appUserId`, so you don't need to pass it.
-- Downloads and caches a model, then connects the device to ZeroGPU.
+- Downloads and caches a model, then connects the device to herogpu.
 
 ## Start contributing compute
 

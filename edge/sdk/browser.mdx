@@ -1,12 +1,12 @@
 ---
 title: "Browser"
 icon: "globe"
-description: "Contribute compute from the browsers visiting your website with the ZeroGPU browser SDK."
+description: "Contribute compute from the browsers visiting your website with the herogpu browser SDK."
 ---
 
 ## Overview
 
-The ZeroGPU browser SDK turns the browsers running your website or web app into on-device inference nodes on the ZeroGPU network. It downloads a small model, registers the device, and serves inference tasks locally, in a Web Worker so your page's main thread stays responsive.
+The herogpu browser SDK turns the browsers running your website or web app into on-device inference nodes on the herogpu network. It downloads a small model, registers the device, and serves inference tasks locally, in a Web Worker so your page's main thread stays responsive.
 
 Add it with the always-latest loader script from `js-sdk.zerogpu.ai`, or install the npm package if you bundle your own JavaScript.
 
@@ -15,7 +15,7 @@ Building a Chrome extension instead? See [Chrome Extension](/edge/sdk/chrome-ext
 ## Requirements
 
 - A modern desktop or mobile browser with WebAssembly, IndexedDB (for the model cache), and Web Workers.
-- An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.zerogpu.ai).
+- An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.herogpu.com).
 - **Websites with a strict Content Security Policy:** allow `blob:` workers, or host the worker yourself and set `overrides.inference.workerUrl`.
 
 ## Download
@@ -84,7 +84,7 @@ const zerogpu = await initZeroGpuSdk({
 
 ### App ID and app name (optional)
 
-Pass the app ID and name from the [Edge Operator Portal](https://edge.zerogpu.ai) so the inference this browser serves is attributed to your app. Copy the ID from your app's row on **My Apps**.
+Pass the app ID and name from the [Edge Operator Portal](https://edge.herogpu.com) so the inference this browser serves is attributed to your app. Copy the ID from your app's row on **My Apps**.
 
 ```html
 <script
@@ -96,7 +96,7 @@ Pass the app ID and name from the [Edge Operator Portal](https://edge.zerogpu.ai
 ></script>
 ```
 
-With `initZeroGpuSdk`, pass `appId` and `appName` instead. Both are optional: leaving them unset never affects registration or inference, and ZeroGPU then uses the app your SDK key belongs to.
+With `initZeroGpuSdk`, pass `appId` and `appName` instead. Both are optional: leaving them unset never affects registration or inference, and herogpu then uses the app your SDK key belongs to.
 | `overrides.telemetry.enableConsoleLogs` | Log SDK activity to the console (redacted). Script tag: `enableConsoleLogs="true"`. |
 | `overrides.inference.workerUrl` | Same-origin worker URL for pages whose CSP forbids `blob:` workers. |
 
@@ -106,7 +106,7 @@ The SDK authenticates with your **SDK key** (`zgpu-sdk-…`), passed as `edgeOpe
 
 ## Register device
 
-Registration is automatic. When the SDK starts with your SDK key, it checks the device can run a model, downloads one, and connects the device to ZeroGPU. Models are cached, so later starts are faster. To match the device to a model, the SDK shares coarse device information, such as platform, CPU cores, approximate memory, and battery level.
+Registration is automatic. When the SDK starts with your SDK key, it checks the device can run a model, downloads one, and connects the device to herogpu. Models are cached, so later starts are faster. To match the device to a model, the SDK shares coarse device information, such as platform, CPU cores, approximate memory, and battery level.
 
 ## Start contributing compute
 
