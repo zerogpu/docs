@@ -164,7 +164,7 @@ There is no exemption list. A model the API does not return is not a ZeroGPU mod
 | `pricing.cached_input_per_1m_tokens` | **Cached input /1M** column and pill, when positive — see the note below the table. |
 | `pricing.favicon_url` | `src` of the 22×22 table icon and the 32×32 card icon. |
 | `pricing.description` | Raw marketing copy. The source for a **new** blurb, rewritten in the repo's voice — never grounds for rewording an existing blurb. |
-| `pricing.model_doc_url`, `terms_url`, `privacy_service` | The `**References:**` line. When `model_doc_url` points back at `docs.zerogpu.ai`, link the upstream model card from `terms_url`'s host instead; when there is no upstream page, omit the `[Model docs]` link and keep the other two. |
+| `pricing.model_doc_url`, `terms_url`, `privacy_service` | The `**References:**` line. When `model_doc_url` points back at `docs.herogpu.com`, link the upstream model card from `terms_url`'s host instead; when there is no upstream page, omit the `[Model docs]` link and keep the other two. |
 | `pricing.sample_responses_body` / `sample_chat_completions_body` | Request bodies for the task page and the playground. A null sample means the dashboard stores none for that surface — **not** that the endpoint is unsupported (see [Endpoint support](#endpoint-support)). |
 | `modelUsecases` | Present on the GLiNER models: `usecase` → `{url, description, usecase_display_name, sample_*_body}`. Each key becomes a `###` sub-section on `docs/pii.mdx`. |
 | `parameters`, `modelVersion`, `quantized`/`quantization` | Facts for the prose ("205M parameters", "served as an FP8 build"). |

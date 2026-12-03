@@ -1,14 +1,14 @@
 ---
 title: "Supported Platforms and Downloads"
 sidebarTitle: "Platforms & downloads"
-description: "Every platform ZeroGPU Edge supports, whether it's a downloadable agent or an SDK integration, and where to get it."
+description: "Every platform herogpu Edge supports, whether it's a downloadable agent or an SDK integration, and where to get it."
 ---
 
-ZeroGPU Edge runs on seven platforms. On Windows, macOS and Linux machines you manage, you install a **downloadable agent**. Everywhere else, you build an **SDK integration** into an app you ship.
+Herogpu Edge runs on seven platforms. On Windows, macOS and Linux machines you manage, you install a **downloadable agent**. Everywhere else, you build an **SDK integration** into an app you ship.
 
 ## Downloadable agent
 
-ZeroGPU Edge is a background service with a small status app. Install it on each machine with your fleet's SDK key. It needs no code, no app and no signed-in user.
+Herogpu Edge is a background service with a small status app. Install it on each machine with your fleet's SDK key. It needs no code, no app and no signed-in user.
 
 **All agent downloads are at [apps.zerogpu.ai/edge](https://apps.zerogpu.ai/edge).** The page offers the right installer for the computer you're on, lists every file with its SHA-256 checksum, and always shows the current release.
 
@@ -22,7 +22,7 @@ Versioned files are at `https://apps.zerogpu.ai/edge/releases/<version>/`, with 
 
 ## SDK integrations
 
-ZeroGPU on GitHub: [github.com/zerogpu](https://github.com/zerogpu).
+Herogpu on GitHub: [github.com/zerogpu](https://github.com/zerogpu).
 
 | Platform | Package | Install | Guide |
 |---|---|---|---|
@@ -34,14 +34,14 @@ ZeroGPU on GitHub: [github.com/zerogpu](https://github.com/zerogpu).
 | **Server / npm** | [`@zerogpu/worker`](https://www.npmjs.com/package/@zerogpu/worker), [`zerogpu/worker`](https://hub.docker.com/r/zerogpu/worker) | npm or Docker | [Server / npm](/edge/sdk/server) |
 
 <Note>
-  Have a Mac or Linux server you just want to connect, not an app to ship? Use the [downloadable agent](#downloadable-agent). The SDKs are for building ZeroGPU into your own software.
+  Have a Mac or Linux server you just want to connect, not an app to ship? Use the [downloadable agent](#downloadable-agent). The SDKs are for building herogpu into your own software.
 </Note>
 
 ## App ID and app name (optional)
 
-Every app you register in the [Edge Operator Portal](https://edge.zerogpu.ai) gets an **app ID** (a UUID). Copy it from the app's row on **My Apps**; IDs are shown once an app is approved. The same ID identifies the app in the [Reporting API](/edge/reporting-api).
+Every app you register in the [Edge Operator Portal](https://edge.herogpu.com) gets an **app ID** (a UUID). Copy it from the app's row on **My Apps**; IDs are shown once an app is approved. The same ID identifies the app in the [Reporting API](/edge/reporting-api).
 
-The SDKs can send the app ID and your app's name when a device registers, so the inference the device serves is attributed to that app. Both are optional. If a device doesn't send them, ZeroGPU uses the app your SDK key belongs to and that app's name from the portal.
+The SDKs can send the app ID and your app's name when a device registers, so the inference the device serves is attributed to that app. Both are optional. If a device doesn't send them, herogpu uses the app your SDK key belongs to and that app's name from the portal.
 
 | Platform | App ID (optional) | App name (optional) | Native ID (optional) |
 |---|---|---|---|
@@ -52,7 +52,7 @@ The SDKs can send the app ID and your app's name when a device registers, so the
 
 ## Which key to use
 
-Every platform uses the SDK key (`zgpu-sdk-…`) of an approved app or GPU fleet from the [Edge Operator Portal](https://edge.zerogpu.ai). The agent calls it the *operator key*. It's different from the API key (`zgpu-api-…`) that ZeroGPU [Inference](/docs/quickstart) customers use to call the API.
+Every platform uses the SDK key (`zgpu-sdk-…`) of an approved app or GPU fleet from the [Edge Operator Portal](https://edge.herogpu.com). The agent calls it the *operator key*. It's different from the API key (`zgpu-api-…`) that herogpu [Inference](/docs/quickstart) customers use to call the API.
 
 | You're connecting | Register in the portal as |
 |---|---|

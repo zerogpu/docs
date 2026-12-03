@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://api.zerogpu.ai/v1",
+      "url": "https://api.herogpu.com/v1",
       "description": "Production"
     }
   ],
@@ -244,7 +244,7 @@
       "BearerAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "OpenAI-compatible: send your ZeroGPU API key as `Authorization: Bearer <key>`."
+        "description": "OpenAI-compatible: send your herogpu API key as `Authorization: Bearer <key>`."
       }
     },
     "schemas": {

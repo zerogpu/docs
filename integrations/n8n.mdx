@@ -4,26 +4,26 @@ description: "Install the official ZeroGPU community nodes in n8n to run AI Agen
 icon: "circle-nodes"
 ---
 
-n8n is a fair-code workflow automation platform that you can self-host or use as a managed cloud service. You build workflows on a visual canvas by connecting nodes, choose from hundreds of built-in integrations, and drop into JavaScript or Python whenever a step needs custom logic. Its AI nodes, built on LangChain, let you put AI Agents, chains, conversation memory, vector stores, and tools into any workflow, and community nodes let anyone add new services to that canvas. ZeroGPU ships an official community node package, [`@zerogpu/n8n-nodes-zerogpu`](https://github.com/zerogpu/n8n-nodes-zerogpu), that adds a chat model for AI Agents, an embeddings model for vector stores, and a ZeroGPU node that runs ZeroGPU's task models as a workflow step or as an agent tool.
+n8n is a fair-code workflow automation platform that you can self-host or use as a managed cloud service. You build workflows on a visual canvas by connecting nodes, choose from hundreds of built-in integrations, and drop into JavaScript or Python whenever a step needs custom logic. Its AI nodes, built on LangChain, let you put AI Agents, chains, conversation memory, vector stores, and tools into any workflow, and community nodes let anyone add new services to that canvas. Herogpu ships an official community node package, [`@zerogpu/n8n-nodes-zerogpu`](https://github.com/zerogpu/n8n-nodes-zerogpu), that adds a chat model for AI Agents, an embeddings model for vector stores, and a ZeroGPU node that runs herogpu's task models as a workflow step or as an agent tool.
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
-This guide covers the ZeroGPU nodes for n8n, for anyone building automations or AI agents in n8n who wants fast, low-cost models behind them. You'll install the package, create a ZeroGPU API credential, and run your first AI Agent on ZeroGPU, then work through everything the package exposes: the credential, the ZeroGPU Chat Model, ZeroGPU Embeddings, all 15 operations of the ZeroGPU node across audio, classification, documents, embeddings, extraction, moderation, and summarization, and the ZeroGPU Tool for AI Agents. Everything here matches version 0.4.0 of the package. By the end you'll have chatbots, triage flows, and RAG assistants running on ZeroGPU for fractions of a cent per run.
+This guide covers the ZeroGPU nodes for n8n, for anyone building automations or AI agents in n8n who wants fast, low-cost models behind them. You'll install the package, create a ZeroGPU API credential, and run your first AI Agent on herogpu, then work through everything the package exposes: the credential, the ZeroGPU Chat Model, ZeroGPU Embeddings, all 15 operations of the ZeroGPU node across audio, classification, documents, embeddings, extraction, moderation, and summarization, and the ZeroGPU Tool for AI Agents. Everything here matches version 0.4.0 of the package. By the end you'll have chatbots, triage flows, and RAG assistants running on herogpu for fractions of a cent per run.
 
 ## Cookbook
 
-For a chatbot built on the ZeroGPU Chat Model, see [Build an Order-Support Chatbot with n8n and ZeroGPU](/cookbook/n8n-shopbot-order-support). An AI Agent on DeepSeek V4.1 Flash answers "Where is my order?" questions, decides on its own when to call an order-lookup tool, and remembers the conversation, with each reply in 1 to 4 seconds and a whole conversation for about a tenth of a cent.
+For a chatbot built on the ZeroGPU Chat Model, see [Build an Order-Support Chatbot with n8n and herogpu](/cookbook/n8n-shopbot-order-support). An AI Agent on DeepSeek V4.1 Flash answers "Where is my order?" questions, decides on its own when to call an order-lookup tool, and remembers the conversation, with each reply in 1 to 4 seconds and a whole conversation for about a tenth of a cent.
 
-For an agent with ZeroGPU tools, see [Triage a Support Inbox with n8n and ZeroGPU Tools](/cookbook/n8n-support-inbox-copilot). The agent calls four ZeroGPU Tools (Redact PII, Moderate Text, Classify by Schema, and Summarize Text) and turns a raw customer email into a triage card with a safety verdict, a team, a summary, and a copy that's safe to forward, in about 10 seconds for about a fifth of a cent.
+For an agent with herogpu tools, see [Triage a Support Inbox with n8n and ZeroGPU Tools](/cookbook/n8n-support-inbox-copilot). The agent calls four ZeroGPU Tools (Redact PII, Moderate Text, Classify by Schema, and Summarize Text) and turns a raw customer email into a triage card with a safety verdict, a team, a summary, and a copy that's safe to forward, in about 10 seconds for about a fifth of a cent.
 
 For retrieval-augmented generation with ZeroGPU Embeddings, see [Build an HR Policy Assistant with n8n and ZeroGPU Embeddings](/cookbook/n8n-hr-policy-assistant). It embeds a seven-section employee handbook into a vector store in about 2 seconds, then answers policy questions with the exact numbers from the handbook, and says so when the handbook doesn't cover a question. Check them out to see every node in the package working end to end.
 
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	ZeroGPU's small models.
+	Herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -44,24 +44,24 @@ For retrieval-augmented generation with ZeroGPU Embeddings, see [Build an HR Pol
 
 ### Prerequisites
 
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A herogpu [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - A self-hosted n8n 2.x instance where you're the owner or an admin, since only those roles can install community nodes. The package is built against n8n 2.x, and n8n's docs note that unverified community nodes aren't available on n8n Cloud.
 - Node.js 20.19 to 24.x if you run n8n with `npx`, or Docker.
 - A chat model from the [model catalog](/docs/model-catalog). This guide uses `deepseek-v4.1-flash`, the ZeroGPU Chat Model's default, which called tools reliably in every test.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [herogpu dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`). You'll paste it into an n8n credential in a moment.
 
-To check the key before you touch n8n, export it as `ZEROGPU_API_KEY` and call the same endpoint the ZeroGPU Chat Model uses, `https://api.zerogpu.ai/v1`:
+To check the key before you touch n8n, export it as `HEROGPU_API_KEY` and call the same endpoint the ZeroGPU Chat Model uses, `https://api.herogpu.com/v1`:
 
 ```bash
-export ZEROGPU_API_KEY="zgpu-api-..."
+export HEROGPU_API_KEY="zgpu-api-..."
 
-curl -s https://api.zerogpu.ai/v1/chat/completions \
-  -H "Authorization: Bearer $ZEROGPU_API_KEY" \
+curl -s https://api.herogpu.com/v1/chat/completions \
+  -H "Authorization: Bearer $HEROGPU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model": "deepseek-v4.1-flash", "messages": [{"role": "user", "content": "Reply with the word ok"}]}' \
   | jq -r '.choices[0].message.content'
@@ -108,7 +108,7 @@ First, store your key in a credential:
 1. Open **Credentials**, create a new credential, and search for **ZeroGPU API**.
 2. Paste your key into **API Key** and save. n8n checks the key against an endpoint that needs authentication, without running any inference.
 
-Now build a small agent that has to call a tool, so you can see ZeroGPU drive an n8n AI Agent end to end:
+Now build a small agent that has to call a tool, so you can see herogpu drive an n8n AI Agent end to end:
 
 1. Create a workflow and add a **Chat Trigger** (**When chat message received**).
 2. Add an **AI Agent** after it.
@@ -143,49 +143,49 @@ What is 23 times 47?
 23 times 47 is 1,081.
 ```
 
-The **Logs** panel next to the chat lists each step with its time and token count: **AI Agent**, then **ZeroGPU Chat Model**, **Calculator**, and **ZeroGPU Chat Model** again. The model decided to call the tool, read its result, and wrote the answer. Every model call went to `https://api.zerogpu.ai/v1/chat/completions` with your key.
+The **Logs** panel next to the chat lists each step with its time and token count: **AI Agent**, then **ZeroGPU Chat Model**, **Calculator**, and **ZeroGPU Chat Model** again. The model decided to call the tool, read its result, and wrote the answer. Every model call went to `https://api.herogpu.com/v1/chat/completions` with your key.
 
 ## Usage
 
-Every section below follows the same shape: what the node or operation does, which ZeroGPU endpoint and default model it uses, its parameters, a snippet you can paste onto the n8n canvas, and what it returns. Each snippet leaves out the credential, so select your **ZeroGPU API** credential on every ZeroGPU node after pasting. Example outputs are trimmed, and model wording varies from run to run.
+Every section below follows the same shape: what the node or operation does, which herogpu endpoint and default model it uses, its parameters, a snippet you can paste onto the n8n canvas, and what it returns. Each snippet leaves out the credential, so select your **ZeroGPU API** credential on every ZeroGPU node after pasting. Example outputs are trimmed, and model wording varies from run to run.
 
 ### How the package fits into n8n
 
-The package adds one credential and three nodes. n8n also offers the ZeroGPU node as **ZeroGPU Tool** under an AI Agent's **Tool** input, so there are four ways to use ZeroGPU on the canvas:
+The package adds one credential and three nodes. n8n also offers the ZeroGPU node as **ZeroGPU Tool** under an AI Agent's **Tool** input, so there are four ways to use herogpu on the canvas:
 
-| Node | n8n node type | Where it connects | ZeroGPU endpoint | Default model |
+| Node | n8n node type | Where it connects | Herogpu endpoint | Default model |
 |---|---|---|---|---|
 | ZeroGPU Chat Model | `@zerogpu/n8n-nodes-zerogpu.zeroGpuChatModel` | **Chat Model** input of an AI Agent, Basic LLM Chain, or other AI node | `POST /v1/chat/completions` | `deepseek-v4.1-flash` |
 | ZeroGPU Embeddings | `@zerogpu/n8n-nodes-zerogpu.zeroGpuEmbeddings` | **Embedding** input of a vector store | `POST /v1/embeddings` | `all-minilm-l6-v2` |
-| ZeroGPU | `@zerogpu/n8n-nodes-zerogpu.zeroGpu` | Any step in a workflow | `/v1/chat/completions`, `/v1/moderations`, `/v1/embeddings`, `/v1/audio/*` | Set per operation |
-| ZeroGPU Tool | `@zerogpu/n8n-nodes-zerogpu.zeroGpuTool` | **Tool** input of an AI Agent | Same as ZeroGPU | Set per operation |
+| Herogpu | `@zerogpu/n8n-nodes-zerogpu.zeroGpu` | Any step in a workflow | `/v1/chat/completions`, `/v1/moderations`, `/v1/embeddings`, `/v1/audio/*` | Set per operation |
+| ZeroGPU Tool | `@zerogpu/n8n-nodes-zerogpu.zeroGpuTool` | **Tool** input of an AI Agent | Same as herogpu | Set per operation |
 
-Every model list in these nodes loads live from ZeroGPU's public model catalog, `https://api-dashboard.zerogpu.ai/api/models`, filtered to the models that can run the node or operation. New ZeroGPU models show up without a package update. Loading the list sends no credentials. To use a model that isn't listed, switch **Model** to an expression and enter its ID; model IDs are case-sensitive.
+Every model list in these nodes loads live from herogpu's public model catalog, `https://api-dashboard.zerogpu.ai/api/models`, filtered to the models that can run the node or operation. New herogpu models show up without a package update. Loading the list sends no credentials. To use a model that isn't listed, switch **Model** to an expression and enter its ID; model IDs are case-sensitive.
 
 One detail matters when you share workflows: n8n leaves any setting that still has its default value out of an exported workflow. A ZeroGPU Chat Model that you never changed exports with no model at all and runs on the package's default, `deepseek-v4.1-flash`. Pick the model explicitly if a workflow must stay on one model across package updates.
 
 ### ZeroGPU API credential
 
-Stores your ZeroGPU key for every node in the package.
+Stores your herogpu key for every node in the package.
 
 | Field | Required | Default | Description |
 |---|---|---|---|
-| API Key | Yes | none | Your `zgpu-api-...` key, from the **API Keys** page of the [dashboard](https://platform.zerogpu.ai/dashboard). Stored encrypted and shown masked. |
+| API Key | Yes | none | Your `zgpu-api-...` key, from the **API Keys** page of the [dashboard](https://platform.herogpu.com/dashboard). Stored encrypted and shown masked. |
 
-The nodes send the key in the `x-api-key` header to `https://api.zerogpu.ai/v1`. When you save, n8n tests the key with `GET /v1/files`, which needs authentication, because the public model list would accept any key. The test runs no inference and costs nothing. Create one credential per ZeroGPU key; to separate usage by team or project, create a key per team in the dashboard and a credential for each.
+The nodes send the key in the `x-api-key` header to `https://api.herogpu.com/v1`. When you save, n8n tests the key with `GET /v1/files`, which needs authentication, because the public model list would accept any key. The test runs no inference and costs nothing. Create one credential per herogpu key; to separate usage by team or project, create a key per team in the dashboard and a credential for each.
 
 ### ZeroGPU Chat Model
 
-Connects a ZeroGPU language model to n8n's AI nodes: the AI Agent, Basic LLM Chain, and the other chains and agents that take a **Chat Model**. It calls `POST /v1/chat/completions` through n8n's OpenAI-compatible model layer, so tool calling and structured output parsers work the way they do with any other chat model.
+Connects a herogpu language model to n8n's AI nodes: the AI Agent, Basic LLM Chain, and the other chains and agents that take a **Chat Model**. It calls `POST /v1/chat/completions` through n8n's OpenAI-compatible model layer, so tool calling and structured output parsers work the way they do with any other chat model.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
-| Model | Yes | `deepseek-v4.1-flash` | The chat model. The list shows ZeroGPU's text generation and summarization models, by display name. |
+| Model | Yes | `deepseek-v4.1-flash` | The chat model. The list shows herogpu's text generation and summarization models, by display name. |
 | Options > Maximum Tokens | No | not sent | Limit on the response length. Shows `1024` when you add it. |
 | Options > Reasoning Effort | No | not sent | Extra High, High, Medium, Low, Minimal, or None, sent as `reasoning_effort`. Shows Medium when you add it. |
 | Options > Sampling Temperature | No | not sent | Randomness from 0 to 2. Shows `0.7` when you add it. |
 
-Each option is sent only if you add it, so a fresh node sends just the model and messages. If you set Maximum Tokens or Reasoning Effort on a model that the catalog says doesn't support it, the node stops before calling ZeroGPU and names the setting. A few models accept a setting and ignore it: Reasoning Effort on `gpt-4.1-mini` and `llama-3.1-8b-instruct-fast`, and Maximum Tokens on `zlm-v1-tool-decisions`. `gpt-6-luna` only accepts its default temperature, so leave Sampling Temperature unset for it.
+Each option is sent only if you add it, so a fresh node sends just the model and messages. If you set Maximum Tokens or Reasoning Effort on a model that the catalog says doesn't support it, the node stops before calling herogpu and names the setting. A few models accept a setting and ignore it: Reasoning Effort on `gpt-4.1-mini` and `llama-3.1-8b-instruct-fast`, and Maximum Tokens on `zlm-v1-tool-decisions`. `gpt-6-luna` only accepts its default temperature, so leave Sampling Temperature unset for it.
 
 An AI Agent sends its tools with every request, so it needs a model that accepts tool calls. Prices are USD per 1M tokens, from the [model catalog](/docs/model-catalog) in December 2026:
 
@@ -229,18 +229,18 @@ Response: the agent's reply appears in the chat, and the agent node outputs it a
 
 ### ZeroGPU Embeddings
 
-Connects a ZeroGPU embedding model to n8n's vector stores, such as the Simple Vector Store, Pinecone, Supabase, Qdrant, and PGVector nodes, for semantic search and RAG. It calls `POST /v1/embeddings`.
+Connects a herogpu embedding model to n8n's vector stores, such as the Simple Vector Store, Pinecone, Supabase, Qdrant, and PGVector nodes, for semantic search and RAG. It calls `POST /v1/embeddings`.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
-| Model | Yes | `all-minilm-l6-v2` | The embedding model. The list shows ZeroGPU's embedding models: `all-minilm-l6-v2` and `bge-small-en-v1.5`. |
+| Model | Yes | `all-minilm-l6-v2` | The embedding model. The list shows herogpu's embedding models: `all-minilm-l6-v2` and `bge-small-en-v1.5`. |
 
 | Model | Price per 1M input tokens | Vector size | Reads up to |
 |---|---:|---:|---:|
 | `all-minilm-l6-v2` | \$0.004 | 384 | 256 tokens per text |
 | `bge-small-en-v1.5` | \$0.004 | 384 | 512 tokens per text |
 
-Use the same model on the vector store that inserts your documents and on the one that searches them; vectors from different models don't match. Both models return 384-dimensional vectors, so create external indexes (Pinecone, Supabase, Qdrant) with 384 dimensions. Text past a model's limit isn't embedded, so split long documents into chunks that fit, for example with the Default Data Loader's simple splitter or a **Recursive Character Text Splitter**. ZeroGPU embeds up to 256 texts per request, and the node splits larger batches for you and puts every vector back in input order.
+Use the same model on the vector store that inserts your documents and on the one that searches them; vectors from different models don't match. Both models return 384-dimensional vectors, so create external indexes (Pinecone, Supabase, Qdrant) with 384 dimensions. Text past a model's limit isn't embedded, so split long documents into chunks that fit, for example with the Default Data Loader's simple splitter or a **Recursive Character Text Splitter**. Herogpu embeds up to 256 texts per request, and the node splits larger batches for you and puts every vector back in input order.
 
 This snippet loads two policies into a Simple Vector Store under the memory key `policies`:
 
@@ -266,7 +266,7 @@ Response: the vector store outputs one item per stored document. Open **ZeroGPU 
 
 ### ZeroGPU node
 
-Runs one of ZeroGPU's task models on each input item. Pick a **Resource** and an **Operation**, and the node shows that operation's fields and model list. Every operation has these parameters in common:
+Runs one of herogpu's task models on each input item. Pick a **Resource** and an **Operation**, and the node shows that operation's fields and model list. Every operation has these parameters in common:
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -303,7 +303,7 @@ Turns English text into spoken audio in a built-in voice, or in a voice cloned f
 { "durationSeconds": 1.76 }
 ```
 
-Response: the audio is in the `data` binary field as `speech.mp3` (open the node's output and click **View** to play it), and `durationSeconds` is the length ZeroGPU billed, from the `x-audio-duration-seconds` header.
+Response: the audio is in the `data` binary field as `speech.mp3` (open the node's output and click **View** to play it), and `durationSeconds` is the length herogpu billed, from the `x-audio-duration-seconds` header.
 
 #### Transcribe Audio
 
@@ -337,7 +337,7 @@ This snippet generates a clip and transcribes it back, so it runs without a file
 { "text": "Hello from ZeroGPU." }
 ```
 
-Response: the transcript is under `text`. With the `text`, `srt`, or `vtt` formats, the node also puts the plain transcript or subtitles under `text`; `verbose_json` returns ZeroGPU's full object.
+Response: the transcript is under `text`. With the `text`, `srt`, or `vtt` formats, the node also puts the plain transcript or subtitles under `text`; `verbose_json` returns herogpu's full object.
 
 #### Translate Audio
 
@@ -482,7 +482,7 @@ Reads a PDF, scanned document, or image at a public URL and returns its text as 
 }
 ```
 
-Replace the URL with a document that ZeroGPU can download. Response: the document's text as Markdown under `markdown`. Chain it into [Extract JSON](#extract-json) or [Summarize Text](#summarize-text) on `{{ $json.markdown }}`.
+Replace the URL with a document that herogpu can download. Response: the document's text as Markdown under `markdown`. Chain it into [Extract JSON](#extract-json) or [Summarize Text](#summarize-text) on `{{ $json.markdown }}`.
 
 #### Embed Text
 
@@ -511,7 +511,7 @@ Turns text into a vector for semantic search, clustering, and deduplication, as 
 }
 ```
 
-Response: ZeroGPU's embeddings object, as from the [Embeddings API](/docs/embeddings). The vector is at `data[0].embedding` (384 numbers, truncated here).
+Response: herogpu's embeddings object, as from the [Embeddings API](/docs/embeddings). The vector is at `data[0].embedding` (384 numbers, truncated here).
 
 #### Detect PII
 
@@ -592,7 +592,7 @@ Response: one record per group under `data`, ready for a Google Sheets, Airtable
 
 #### Redact PII
 
-Replaces personal data in text with tags like `[EMAIL]`. Calls `POST /v1/chat/completions` with `metadata.usecase` set to `ner`, then the node does the replacing: ZeroGPU returns the values it found, grouped by label, and the node swaps every occurrence of each value for a tag made from its label in upper case, such as `[PHONE_NUMBER]`. Default model: `gliner2.5-base-v1`. Models in the list: `gliner2.5-base-v1` and `gliner2.5-multi-v1`.
+Replaces personal data in text with tags like `[EMAIL]`. Calls `POST /v1/chat/completions` with `metadata.usecase` set to `ner`, then the node does the replacing: herogpu returns the values it found, grouped by label, and the node swaps every occurrence of each value for a tag made from its label in upper case, such as `[PHONE_NUMBER]`. Default model: `gliner2.5-base-v1`. Models in the list: `gliner2.5-base-v1` and `gliner2.5-multi-v1`.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -660,7 +660,7 @@ Response: OpenAI's moderation format with all 13 categories (trimmed here). Bran
 
 #### Summarize Text
 
-Condenses text into a short summary. Calls `POST /v1/chat/completions` with a fixed instruction to summarize faithfully and concisely. Default model: `llama-3.1-8b-instruct-fast` (\$0.15 input, \$0.28 output per 1M tokens, 128K context). Models in the list: ZeroGPU's summarization models, `llama-3.1-8b-instruct-fast`, `llama-3.2-3b-instruct-fast`, and `gpt-oss-20b`.
+Condenses text into a short summary. Calls `POST /v1/chat/completions` with a fixed instruction to summarize faithfully and concisely. Default model: `llama-3.1-8b-instruct-fast` (\$0.15 input, \$0.28 output per 1M tokens, 128K context). Models in the list: herogpu's summarization models, `llama-3.1-8b-instruct-fast`, `llama-3.2-3b-instruct-fast`, and `gpt-oss-20b`.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -684,7 +684,7 @@ Response: the summary under `summary`.
 
 ### ZeroGPU Tool
 
-Gives an AI Agent a ZeroGPU operation as a tool that the model can decide to call. It's the ZeroGPU node attached under an agent's **Tool** input, so it has the same operations, parameters, models, and outputs as the [ZeroGPU node](#zerogpu-node).
+Gives an AI Agent a herogpu operation as a tool that the model can decide to call. It's the ZeroGPU node attached under an agent's **Tool** input, so it has the same operations, parameters, models, and outputs as the [ZeroGPU node](#zerogpu-node).
 
 1. In an **AI Agent** node, click **+** under **Tool**, search for **ZeroGPU**, and choose **ZeroGPU Tool**.
 2. Select your credential, then choose a **Resource** and an **Operation**. Each tool runs one operation, so add one tool per operation the agent should use.
@@ -746,7 +746,7 @@ Response: each time the agent calls `Redact_PII`, the tool returns the same `tex
 | Entry point | Where | Use it to | Default model |
 |---|---|---|---|
 | ZeroGPU API credential | Credentials | Store your key for every ZeroGPU node | n/a |
-| ZeroGPU Chat Model | Chat Model input | Run AI Agents and chains on ZeroGPU | `deepseek-v4.1-flash` |
+| ZeroGPU Chat Model | Chat Model input | Run AI Agents and chains on herogpu | `deepseek-v4.1-flash` |
 | ZeroGPU Embeddings | Embedding input of a vector store | Insert and search documents for RAG | `all-minilm-l6-v2` |
 | Generate Speech | ZeroGPU node | Turn text into audio, in a built-in or cloned voice | `chatterbox-nano` |
 | Transcribe Audio | ZeroGPU node | Turn speech into text | `whisper-tiny` |
@@ -767,13 +767,13 @@ Response: each time the agent calls `Redact_PII`, the tool returns the same `tex
 
 ## Troubleshooting
 
-**ZeroGPU doesn't appear in the nodes panel after installing.** Reload the n8n editor in your browser. If you installed from a shell, restart n8n, and check that **Settings** > **Community Nodes** lists `@zerogpu/n8n-nodes-zerogpu`. If n8n runs in queue mode, install the package from a shell, as n8n's docs require for that setup.
+**Herogpu doesn't appear in the nodes panel after installing.** Reload the n8n editor in your browser. If you installed from a shell, restart n8n, and check that **Settings** > **Community Nodes** lists `@zerogpu/n8n-nodes-zerogpu`. If n8n runs in queue mode, install the package from a shell, as n8n's docs require for that setup.
 
 **There's no Community Nodes page, or the install is refused.** Only owners and admins can install community nodes. On self-hosted n8n, `N8N_COMMUNITY_PACKAGES_ENABLED` must be `true`, and n8n's environment variable reference lists `N8N_UNVERIFIED_PACKAGES_ENABLED`, which controls installing unverified packages, with a default of `false`; set it to `true` and restart if installs are blocked. n8n's docs note that unverified community nodes aren't available on n8n Cloud.
 
 **ZeroGPU Tool is missing from the agent's Tool list.** Make sure you click **+** under the AI Agent's **Tool** input, not the canvas, and search for `ZeroGPU`. Some self-hosted n8n versions only offer community nodes as agent tools when `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE` is `true`; set it and restart n8n.
 
-**The credential test fails, or a node stops with `Invalid credentials`.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.zerogpu.ai/dashboard), paste it into the **ZeroGPU API** credential, and save again.
+**The credential test fails, or a node stops with `Invalid credentials`.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.herogpu.com/dashboard), paste it into the **ZeroGPU API** credential, and save again.
 
 **The agent stops with `Tool calling is not supported for model`.** The chat model can't call tools, and the agent sends its tools with every request. Pick a model from the "Yes" rows of the [Chat Model table](#zerogpu-chat-model), such as `deepseek-v4.1-flash`, or use that model in a Basic LLM Chain, which sends no tools.
 
@@ -793,11 +793,11 @@ Response: each time the agent calls `Redact_PII`, the tool returns the same `tex
 
 ## Conclusion
 
-The ZeroGPU nodes put ZeroGPU's whole catalog on the n8n canvas: a chat model for agents, embeddings for RAG, and fifteen task operations that run as workflow steps or agent tools. Purpose-built models handle the high-volume work, such as redaction, moderation, routing, and summarization, at a fraction of a frontier model's cost, so a full triage flow runs for about a fifth of a cent and a chatbot conversation for about a tenth.
+The ZeroGPU nodes put herogpu's whole catalog on the n8n canvas: a chat model for agents, embeddings for RAG, and fifteen task operations that run as workflow steps or agent tools. Purpose-built models handle the high-volume work, such as redaction, moderation, routing, and summarization, at a fraction of a frontier model's cost, so a full triage flow runs for about a fifth of a cent and a chatbot conversation for about a tenth.
 
 <CardGroup cols={2}>
   <Card title="Model Catalog" icon="layer-group" href="/docs/model-catalog">
-    Browse every model available on ZeroGPU and pick the best fit.
+    Browse every model available on herogpu and pick the best fit.
   </Card>
   <Card title="API Reference" icon="code" href="/api-reference/introduction">
     Explore the full OpenAI-compatible API surface.

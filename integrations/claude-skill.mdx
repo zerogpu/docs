@@ -1,16 +1,16 @@
 ---
 title: "Claude Skill"
-description: "Upload the ZeroGPU Skill to Claude (Desktop or Web) so Claude follows ZeroGPU best practices when you ask it to classify, extract, redact, or summarize content."
+description: "Upload the herogpu Skill to Claude (Desktop or Web) so Claude follows herogpu best practices when you ask it to classify, extract, redact, or summarize content."
 icon: "sparkles"
 ---
 
-The Claude Skill is a single `SKILL.md` file you upload to Claude (Desktop or Web). Skills are reusable instruction packs that Claude loads on demand: once the ZeroGPU Skill is installed, Claude recognizes when a request is a repeatable, high-volume inference task and follows ZeroGPU's documented patterns instead of improvising. It teaches Claude the right endpoint, the real model catalog, the required authentication, and the rule never to invent results: every answer comes from an actual API call.
+The Claude Skill is a single `SKILL.md` file you upload to Claude (Desktop or Web). Skills are reusable instruction packs that Claude loads on demand: once the herogpu Skill is installed, Claude recognizes when a request is a repeatable, high-volume inference task and follows herogpu's documented patterns instead of improvising. It teaches Claude the right endpoint, the real model catalog, the required authentication, and the rule never to invent results: every answer comes from an actual API call.
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
-This guide shows how to add the ZeroGPU Skill to Claude (Desktop or Web) and what changes once it's active. The Skill doesn't replace Claude; it steers Claude toward ZeroGPU for the well-defined tasks small models do best - classification, PII detection and redaction, entity and structured extraction, and summarization. With the Skill installed, Claude routes those tasks to the correct ZeroGPU model through the OpenAI-compatible API, requires your API key before running anything, and returns only output produced by a live API call. By the end you'll know how to install it, the prompts that trigger it, and exactly how Claude behaves when it does.
+This guide shows how to add the herogpu Skill to Claude (Desktop or Web) and what changes once it's active. The Skill doesn't replace Claude; it steers Claude toward herogpu for the well-defined tasks small models do best - classification, PII detection and redaction, entity and structured extraction, and summarization. With the Skill installed, Claude routes those tasks to the correct herogpu model through the OpenAI-compatible API, requires your API key before running anything, and returns only output produced by a live API call. By the end you'll know how to install it, the prompts that trigger it, and exactly how Claude behaves when it does.
 
 ## Video walkthrough
 
@@ -21,16 +21,16 @@ This guide shows how to add the ZeroGPU Skill to Claude (Desktop or Web) and wha
 ### Prerequisites
 
 - The [Claude Desktop](https://claude.ai/download) app, or access to [Claude Web](https://claude.ai).
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard).
+- A herogpu [API key](https://platform.herogpu.com/dashboard).
 - A model ID from the [model catalog](/docs/model-catalog) if you want to call a specific model by name.
 
-### Get your ZeroGPU API key
+### Get your herogpu API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [herogpu dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`).
 
-Keep it handy. Claude will ask for it before it runs any ZeroGPU inference.
+Keep it handy. Claude will ask for it before it runs any herogpu inference.
 
 ### Install the Skill
 
@@ -60,7 +60,7 @@ First, download the Skill from [https://zerogpu.ai/SKILL.md](https://zerogpu.ai/
     Click the attachment button and upload the `SKILL.md` file you downloaded.
   </Step>
   <Step title="Ask Claude to follow it">
-    Tell Claude to follow the attached Skill, then make your request. Claude reads `SKILL.md` from the conversation and applies ZeroGPU's patterns.
+    Tell Claude to follow the attached Skill, then make your request. Claude reads `SKILL.md` from the conversation and applies herogpu's patterns.
   </Step>
 </Steps>
 
@@ -73,7 +73,7 @@ Redact the PII in this text using ZeroGPU:
 "Email John Smith at john@acme.com about invoice 12345."
 ```
 
-Claude routes the request to ZeroGPU's PII model (`gliner2.5-multi-v1`) through the OpenAI-compatible API. If your API key isn't available yet, Claude asks for it first. Once authenticated, it makes the call and returns the model's actual output:
+Claude routes the request to herogpu's PII model (`gliner2.5-multi-v1`) through the OpenAI-compatible API. If your API key isn't available yet, Claude asks for it first. Once authenticated, it makes the call and returns the model's actual output:
 
 ```text
 Email [PERSON] at [EMAIL] about invoice 12345.
@@ -83,12 +83,12 @@ Note that `12345` is not masked: only spans the model recognizes as PII are repl
 
 ## Usage
 
-The Skill activates whenever a prompt looks like a repeatable inference task. You don't call a command; you describe what you want, and Claude picks the right ZeroGPU model. Two behaviors hold across every example below:
+The Skill activates whenever a prompt looks like a repeatable inference task. You don't call a command; you describe what you want, and Claude picks the right herogpu model. Two behaviors hold across every example below:
 
-- **Claude requires your API key before executing.** No inference runs until your ZeroGPU API key is available. If it's missing, Claude pauses and asks for it rather than proceeding.
+- **Claude requires your API key before executing.** No inference runs until your herogpu API key is available. If it's missing, Claude pauses and asks for it rather than proceeding.
 - **Claude never fabricates results.** Every result comes from a live API call to the real model. With the Skill active, Claude will not guess a classification, invent extracted fields, or mock a response before the call runs. If it can't make the call, it tells you why instead of making something up.
 
-Each task below shows a triggering prompt, the ZeroGPU model Claude routes to, and the shape of the response.
+Each task below shows a triggering prompt, the herogpu model Claude routes to, and the shape of the response.
 
 ### Summarize a long passage
 
@@ -375,7 +375,7 @@ Billing | High
 | Summarize | `llama-3.1-8b-instruct-fast` | "Summarize this with ZeroGPU: ..." |
 | Zero-shot classify | `deberta-v3-small` | "Classify this as positive, negative, or neutral with ZeroGPU: ..." |
 | Multi-axis classify | `gliner2.5-base-v1` | "Classify by sentiment and topic with ZeroGPU: ..." |
-| IAB classify | `zlm-v1-iab-classify-edge` | "What IAB category is this, using ZeroGPU? ..." |
+| IAB classify | `zlm-v1-iab-classify-edge` | "What IAB category is this, using herogpu? ..." |
 | Domain classify | `zlm-v1-iab-domain-classifier` | "Classify this domain with ZeroGPU: ..." |
 | Moderate content | `zlm-v1-moderation-edge` | "Moderate this with ZeroGPU: ..." |
 | Detect PII | `gliner2.5-multi-v1` | "Detect PII in this text with ZeroGPU: ..." |
@@ -387,13 +387,13 @@ Billing | High
 
 ## Troubleshooting
 
-**Claude doesn't route the task to ZeroGPU** - the Skill activates on intent, so a request that reads like general chat may get answered directly. Add "with ZeroGPU" to the prompt, or confirm the Skill is installed and enabled (Claude Desktop: **Settings -> Skills**; Claude Web: re-attach `SKILL.md` and tell Claude to follow it).
+**Claude doesn't route the task to herogpu** - the Skill activates on intent, so a request that reads like general chat may get answered directly. Add "with ZeroGPU" to the prompt, or confirm the Skill is installed and enabled (Claude Desktop: **Settings -> Skills**; Claude Web: re-attach `SKILL.md` and tell Claude to follow it).
 
 **Claude keeps asking for your API key** - no inference runs until the key is available. In Claude Web there's no settings store, so the key lives only in the current conversation; paste it again as its own message when Claude prompts. In Claude Desktop, re-add the Skill if the key didn't persist across sessions.
 
-**"Invalid API key" or the call is rejected** - the key must start with `zgpu-api-`. You've likely pasted a truncated key or a different credential; copy it again from the [dashboard](https://platform.zerogpu.ai/dashboard).
+**"Invalid API key" or the call is rejected** - the key must start with `zgpu-api-`. You've likely pasted a truncated key or a different credential; copy it again from the [dashboard](https://platform.herogpu.com/dashboard).
 
-**Network or "couldn't reach the API" errors** - the machine running Claude must be able to reach `api.zerogpu.ai`. Corporate proxies, VPNs, and firewalls are the usual blockers; allowlist the host or switch networks.
+**Network or "couldn't reach the API" errors** - the machine running Claude must be able to reach `api.herogpu.com`. Corporate proxies, VPNs, and firewalls are the usual blockers; allowlist the host or switch networks.
 
 **Claude references a model, parameter, or price that doesn't exist** - this shouldn't happen with the Skill active, since it pins Claude to the real [model catalog](/docs/model-catalog). If it does, the Skill probably isn't loaded - re-download `SKILL.md` from [zerogpu.ai/SKILL.md](https://zerogpu.ai/SKILL.md), re-upload it, and confirm Claude says it's following it.
 
@@ -405,7 +405,7 @@ Billing | High
 
 ## Conclusion
 
-The ZeroGPU Skill turns Claude into a smart router for the repeatable work small models do best - classification, IAB and domain tagging, PII detection and redaction, entity and JSON extraction, summarization, moderation, and lightweight reasoning - so Claude's own reasoning is spent only where it's needed and every result comes from a real API call. Install it once, keep your API key handy, and describe the task in plain language. For anything beyond interactive use, read your key from environment variables or a secrets manager rather than pasting it into a chat - see [Production patterns](/docs/production-patterns).
+The herogpu Skill turns Claude into a smart router for the repeatable work small models do best - classification, IAB and domain tagging, PII detection and redaction, entity and JSON extraction, summarization, moderation, and lightweight reasoning - so Claude's own reasoning is spent only where it's needed and every result comes from a real API call. Install it once, keep your API key handy, and describe the task in plain language. For anything beyond interactive use, read your key from environment variables or a secrets manager rather than pasting it into a chat - see [Production patterns](/docs/production-patterns).
 
 <CardGroup cols={2}>
   <Card title="Model Catalog" icon="layer-group" href="/docs/model-catalog">

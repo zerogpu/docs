@@ -1,25 +1,25 @@
 ---
 title: "Vercel AI SDK"
-description: "Call ZeroGPU's text, classification, extraction, embedding, speech, and transcription models from TypeScript with the @zerogpu/ai-sdk-provider community provider for the Vercel AI SDK."
+description: "Call herogpu's text, classification, extraction, embedding, speech, and transcription models from TypeScript with the @zerogpu/ai-sdk-provider community provider for the Vercel AI SDK."
 icon: "triangle"
 ---
 
-The [AI SDK](https://ai-sdk.dev/docs) is Vercel's open-source TypeScript toolkit for building AI-powered applications and agents. It gives you one set of functions, `generateText`, `streamText`, `embed`, `generateSpeech`, `transcribe`, and more, that work the same across every model provider, plus typed tool calling, schema-validated structured output, and UI hooks for React, Next.js, Svelte, and Vue. Providers plug in as small packages, so switching models is a one-line change. ZeroGPU ships an official community provider, [`@zerogpu/ai-sdk-provider`](https://github.com/zerogpu/ai-sdk-provider), listed in the [AI SDK provider docs](https://ai-sdk.dev/providers/community-providers/zerogpu).
+The [AI SDK](https://ai-sdk.dev/docs) is Vercel's open-source TypeScript toolkit for building AI-powered applications and agents. It gives you one set of functions, `generateText`, `streamText`, `embed`, `generateSpeech`, `transcribe`, and more, that work the same across every model provider, plus typed tool calling, schema-validated structured output, and UI hooks for React, Next.js, Svelte, and Vue. Providers plug in as small packages, so switching models is a one-line change. Herogpu ships an official community provider, [`@zerogpu/ai-sdk-provider`](https://github.com/zerogpu/ai-sdk-provider), listed in the [AI SDK provider docs](https://ai-sdk.dev/providers/community-providers/zerogpu).
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
-This guide covers `@zerogpu/ai-sdk-provider`, for TypeScript developers who build with the AI SDK in Node.js, Next.js, or any other JavaScript runtime. You'll install the provider, make your first `generateText` call, and then work through every surface it exposes: text generation, streaming, tool calling, structured output, image input, reasoning, ZeroGPU's classification and extraction models, embeddings, speech generation, and transcription. By the end you'll be able to send any AI SDK workload to ZeroGPU by changing one `model` line, and pick the right ZeroGPU model for each step of a pipeline.
+This guide covers `@zerogpu/ai-sdk-provider`, for TypeScript developers who build with the AI SDK in Node.js, Next.js, or any other JavaScript runtime. You'll install the provider, make your first `generateText` call, and then work through every surface it exposes: text generation, streaming, tool calling, structured output, image input, reasoning, herogpu's classification and extraction models, embeddings, speech generation, and transcription. By the end you'll be able to send any AI SDK workload to herogpu by changing one `model` line, and pick the right herogpu model for each step of a pipeline.
 
 ## Cookbook
 
-For a runnable, real-world example, see [Triage Voice Notes with the Vercel AI SDK and ZeroGPU](/cookbook/vercel-ai-sdk-voice-note-triage). It transcribes a customer voicemail with `whisper-tiny`, turns the transcript into a typed support ticket with `Output.object`, and speaks an acknowledgment back with `chatterbox-nano`, all through the AI SDK's standard functions. Check it out to see the transcription, structured output, and speech surfaces from this guide working together.
+For a runnable, real-world example, see [Triage Voice Notes with the Vercel AI SDK and herogpu](/cookbook/vercel-ai-sdk-voice-note-triage). It transcribes a customer voicemail with `whisper-tiny`, turns the transcript into a typed support ticket with `Output.object`, and speaks an acknowledgment back with `chatterbox-nano`, all through the AI SDK's standard functions. Check it out to see the transcription, structured output, and speech surfaces from this guide working together.
 
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	ZeroGPU's small models.
+	Herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -32,12 +32,12 @@ Video walkthrough coming soon.
 
 - Node.js 22 or newer.
 - AI SDK 7 (`ai@7`). The provider implements the AI SDK's V4 model specification, which earlier major versions of `ai` don't accept.
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A herogpu [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - A model from the [model catalog](/docs/model-catalog). This guide uses `gpt-oss-120b` for its first request.
 
-### Get your ZeroGPU API key
+### Get your herogpu API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [herogpu dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`) and export it. The provider reads `ZEROGPU_API_KEY` automatically.
 
@@ -47,7 +47,7 @@ export ZEROGPU_API_KEY="zgpu-api-..."
 
 ### Install the Vercel AI SDK
 
-Install the AI SDK, the ZeroGPU provider, and `zod` (used for tool and output schemas):
+Install the AI SDK, the herogpu provider, and `zod` (used for tool and output schemas):
 
 ```bash
 npm i ai @zerogpu/ai-sdk-provider zod
@@ -75,11 +75,11 @@ ok
 stop 72 36
 ```
 
-The default `zerogpu` instance reads `ZEROGPU_API_KEY` and sends requests to `https://api.zerogpu.ai/v1`. Every call returns the standard AI SDK result, so `text`, `usage`, `finishReason`, and `response` look the same as they do with any other provider.
+The default `zerogpu` instance reads `ZEROGPU_API_KEY` and sends requests to `https://api.herogpu.com/v1`. Every call returns the standard AI SDK result, so `text`, `usage`, `finishReason`, and `response` look the same as they do with any other provider.
 
 ## Usage
 
-Every section below follows the same shape: what the surface does, which ZeroGPU endpoint it hits, its parameters, a runnable example, and the response you get back.
+Every section below follows the same shape: what the surface does, which herogpu endpoint it hits, its parameters, a runnable example, and the response you get back.
 
 ### Provider instance and settings
 
@@ -90,33 +90,33 @@ import { createZeroGPU } from '@zerogpu/ai-sdk-provider';
 
 const zerogpu = createZeroGPU({
   apiKey: process.env.ZEROGPU_API_KEY,
-  baseURL: 'https://api.zerogpu.ai/v1',
+  baseURL: 'https://api.herogpu.com/v1',
 });
 ```
 
 | Setting | Required | Default | Description |
 |---|---|---|---|
 | `apiKey` | No | `ZEROGPU_API_KEY` env var | Sent as `Authorization: Bearer <key>`. The call throws `LoadAPIKeyError` if neither is set. |
-| `baseURL` | No | `https://api.zerogpu.ai/v1` | URL prefix for every request, for example a proxy. A trailing slash is removed. |
+| `baseURL` | No | `https://api.herogpu.com/v1` | URL prefix for every request, for example a proxy. A trailing slash is removed. |
 | `projectId` | No | none | Sent as the optional `x-project-id` header. |
 | `headers` | No | none | Extra headers on every request. |
 | `fetch` | No | global `fetch` | Custom fetch implementation, for logging, retries, or tests. |
-| `generateId` | No | AI SDK default | ID generator for tool calls that ZeroGPU returns without an `id`. |
+| `generateId` | No | AI SDK default | ID generator for tool calls that herogpu returns without an `id`. |
 
 The provider exposes one factory per model type. Each has an alias, so you can use whichever name you prefer:
 
-| Factory | Alias | Model type | ZeroGPU endpoint |
+| Factory | Alias | Model type | Herogpu endpoint |
 |---|---|---|---|
 | `zerogpu(id)`, `zerogpu.languageModel(id)` | `zerogpu.chat(id)` | Language model | `POST /v1/chat/completions` |
 | `zerogpu.embeddingModel(id)` | `zerogpu.embedding(id)` | Embedding model | `POST /v1/embeddings` |
 | `zerogpu.speech(id)` | `zerogpu.speechModel(id)` | Speech model | `POST /v1/audio/speech` |
 | `zerogpu.transcription(id)` | `zerogpu.transcriptionModel(id)` | Transcription model | `POST /v1/audio/transcriptions` |
 
-Model IDs are autocompleted in your editor and are case-sensitive: `LFM2.5-1.2B-Instruct` works, `lfm2.5-1.2b-instruct` does not. Any other ZeroGPU model ID also works as a plain string. ZeroGPU has no image generation models, so `zerogpu.imageModel()` throws `NoSuchModelError`.
+Model IDs are autocompleted in your editor and are case-sensitive: `LFM2.5-1.2B-Instruct` works, `lfm2.5-1.2b-instruct` does not. Any other herogpu model ID also works as a plain string. Herogpu has no image generation models, so `zerogpu.imageModel()` throws `NoSuchModelError`.
 
 ### `generateText`
 
-The core text entry point. Hits ZeroGPU's `POST /v1/chat/completions` and returns once the full response is ready. Works with every language model in the [capability table](#model-capabilities), including the classification and extraction models.
+The core text entry point. Hits herogpu's `POST /v1/chat/completions` and returns once the full response is ready. Works with every language model in the [capability table](#model-capabilities), including the classification and extraction models.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -154,7 +154,7 @@ console.log(text);
 You are requesting a refund for a duplicate charge of your October invoice, which was mistakenly billed twice.
 ```
 
-Response: a `GenerateTextResult`. `text` is the reply, `finishReason` is `stop`, `length`, or `tool-calls`, and `usage` carries `inputTokens`, `outputTokens`, `totalTokens`, and `inputTokenDetails.cacheReadTokens` when ZeroGPU reports cached prompt tokens. `response.body` holds ZeroGPU's raw chat completion if you need a field the AI SDK doesn't map.
+Response: a `GenerateTextResult`. `text` is the reply, `finishReason` is `stop`, `length`, or `tool-calls`, and `usage` carries `inputTokens`, `outputTokens`, `totalTokens`, and `inputTokenDetails.cacheReadTokens` when herogpu reports cached prompt tokens. `response.body` holds herogpu's raw chat completion if you need a field the AI SDK doesn't map.
 
 ### `streamText`
 
@@ -259,7 +259,7 @@ Response: `output` is a typed object that already passed schema validation. If t
 
 ### Image input
 
-Vision models accept images as `file` parts in a user message, either as bytes (`Buffer`, `Uint8Array`, base64) or as an `https` URL that ZeroGPU downloads. Supported on every model marked for image input in the [capability table](#model-capabilities).
+Vision models accept images as `file` parts in a user message, either as bytes (`Buffer`, `Uint8Array`, base64) or as an `https` URL that herogpu downloads. Supported on every model marked for image input in the [capability table](#model-capabilities).
 
 ```typescript
 import { zerogpu } from '@zerogpu/ai-sdk-provider';
@@ -310,11 +310,11 @@ console.log(text, usage.outputTokenDetails);
 25 { textTokens: 10, reasoningTokens: 15 }
 ```
 
-Response: a normal result. ZeroGPU reports the reasoning token count in `usage.outputTokenDetails.reasoningTokens` when the model exposes it, but doesn't return the reasoning text, so `reasoningText` is `undefined`. Models without adjustable reasoning, such as `gpt-4.1-mini`, the Llama models, and the LFM2.5 models, reject `reasoning_effort`; leave the option off for them.
+Response: a normal result. Herogpu reports the reasoning token count in `usage.outputTokenDetails.reasoningTokens` when the model exposes it, but doesn't return the reasoning text, so `reasoningText` is `undefined`. Models without adjustable reasoning, such as `gpt-4.1-mini`, the Llama models, and the LFM2.5 models, reject `reasoning_effort`; leave the option off for them.
 
 ### Classification and extraction models
 
-ZeroGPU's task models run through `generateText` like any other model. They return their result as a JSON string in `text`, so `JSON.parse(text)` it. They don't stream, and they don't take tools or `Output.object`. Model-specific settings go in `providerOptions.zerogpu`:
+Herogpu's task models run through `generateText` like any other model. They return their result as a JSON string in `text`, so `JSON.parse(text)` it. They don't stream, and they don't take tools or `Output.object`. Model-specific settings go in `providerOptions.zerogpu`:
 
 | Provider option | Used by | Description |
 |---|---|---|
@@ -524,7 +524,7 @@ import { writeFile } from 'node:fs/promises';
 
 const { audio, warnings } = await generateSpeech({
   model: zerogpu.speech('chatterbox-nano'),
-  text: 'Hello from ZeroGPU! [laugh]',
+  text: 'Hello from herogpu! [laugh]',
   voice: 'echo',
   outputFormat: 'wav',
   providerOptions: { zerogpu: { seed: 42, temperature: 0.7 } },
@@ -645,11 +645,11 @@ Test your labels on real samples before you rely on a gate. Here, `gliner2.5-dec
 
 **Typed extraction instead of parsing prose.** For "pull these fields out of this text" jobs, use `Output.object` with a zod schema on `gpt-6-luna` or `gpt-5.4-nano`, or GLiNER's `usecase: 'json'` when the fields are short spans. Both give you data you can store directly, with no regex over free text.
 
-**Swap providers per step.** Because every AI SDK provider shares the same functions, you can mix ZeroGPU with another provider in one pipeline: transcribe, classify, and extract on ZeroGPU, and pass only the hard cases to a frontier model by changing the `model` line. The [voice-note cookbook](/cookbook/vercel-ai-sdk-voice-note-triage) chains `transcribe`, `Output.object`, and `generateSpeech` this way.
+**Swap providers per step.** Because every AI SDK provider shares the same functions, you can mix herogpu with another provider in one pipeline: transcribe, classify, and extract on herogpu, and pass only the hard cases to a frontier model by changing the `model` line. The [voice-note cookbook](/cookbook/vercel-ai-sdk-voice-note-triage) chains `transcribe`, `Output.object`, and `generateSpeech` this way.
 
 ### At a glance
 
-| Task | Entry point | Endpoint on ZeroGPU |
+| Task | Entry point | Endpoint on herogpu |
 |---|---|---|
 | Text generation | `generateText({ model: zerogpu('...') })` | `/v1/chat/completions` |
 | Streaming | `streamText(...)` | `/v1/chat/completions` |
@@ -673,7 +673,7 @@ Test your labels on real samples before you rely on a gate. Here, `gliner2.5-dec
 
 **Install fails or the provider won't load on an older Node.js.** The provider requires Node.js 22 or newer. Check with `node -v` and upgrade.
 
-**`AI_APICallError` with status 403 `Forbidden`.** The API key is wrong or revoked. ZeroGPU returns 403, not 401, for an invalid key. Copy a fresh key from the [dashboard](https://platform.zerogpu.ai/dashboard).
+**`AI_APICallError` with status 403 `Forbidden`.** The API key is wrong or revoked. Herogpu returns 403, not 401, for an invalid key. Copy a fresh key from the [dashboard](https://platform.herogpu.com/dashboard).
 
 **404 `Model not found`.** The model ID has a typo or the wrong case. IDs are case-sensitive, so check them against the [model catalog](/docs/model-catalog).
 
@@ -685,7 +685,7 @@ Test your labels on real samples before you rely on a gate. Here, `gliner2.5-dec
 
 **`reasoning_effort` rejected with a 400.** The model doesn't support adjustable reasoning. Drop `reasoning` and `reasoningEffort` for `gpt-4.1-mini`, the Llama models, and the LFM2.5 models.
 
-**`Error while downloading file` on an image URL.** ZeroGPU fetches `https` image URLs itself, and some hosts block that download. Read the image yourself and pass the bytes as `data` instead.
+**`Error while downloading file` on an image URL.** Herogpu fetches `https` image URLs itself, and some hosts block that download. Read the image yourself and pass the bytes as `data` instead.
 
 **400 on `generateSpeech` mentioning the 2,000 character limit.** `chatterbox-nano` accepts up to 2,000 characters per call. Split long text into sentences or paragraphs and concatenate the audio. If you see `unsupported` warnings for `instructions` or `speed`, remove those options; use inline tags like `[laugh]` to shape delivery.
 
@@ -693,11 +693,11 @@ Test your labels on real samples before you rely on a gate. Here, `gliner2.5-dec
 
 ## Conclusion
 
-The AI SDK gives your TypeScript app one set of functions for every model, and `@zerogpu/ai-sdk-provider` puts ZeroGPU's whole lineup behind them: text models for chat and agents, task models for classification and extraction, plus embeddings, speech, and transcription. Point each step of your pipeline at the smallest ZeroGPU model that does the job, keep the same code, and pay a fraction of what a frontier model would cost for the high-volume work.
+The AI SDK gives your TypeScript app one set of functions for every model, and `@zerogpu/ai-sdk-provider` puts herogpu's whole lineup behind them: text models for chat and agents, task models for classification and extraction, plus embeddings, speech, and transcription. Point each step of your pipeline at the smallest herogpu model that does the job, keep the same code, and pay a fraction of what a frontier model would cost for the high-volume work.
 
 <CardGroup cols={2}>
 	<Card title="Model Catalog" icon="layer-group" href="/docs/model-catalog">
-		Browse every model available on ZeroGPU and pick the best fit.
+		Browse every model available on herogpu and pick the best fit.
 	</Card>
 	<Card title="API Reference" icon="code" href="/api-reference/chat-completions">
 		Explore the OpenAI-compatible endpoints the provider calls.

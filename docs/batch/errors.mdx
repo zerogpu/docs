@@ -206,7 +206,7 @@ an `error` object. These are the codes you'll see:
 | `batch_cancelled` | The parent batch was cancelled via `POST /v1/batches/{id}/cancel` before this line was dispatched. | The line did not run; submit a fresh batch if you still need the result. |
 | `batch_expired` | The 24-hour completion window elapsed before this line was dispatched. | Submit a fresh batch with the remaining lines. |
 
-The original ZeroGPU code is preserved as a `[legacy:<old_code>] ` prefix
+The original herogpu code is preserved as a `[legacy:<old_code>] ` prefix
 on `error.message` for forensics. No `error.details` field is emitted -
 the relevant upstream detail (if any) is folded into the message.
 
@@ -236,7 +236,7 @@ into your existing data store.
 
 ## When to contact support
 
-Reach out to ZeroGPU support if you see:
+Reach out to herogpu support if you see:
 
 - Persistent `500` responses from any endpoint.
 - `Input file object missing` on a file you just uploaded.
