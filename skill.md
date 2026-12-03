@@ -138,7 +138,7 @@ npm install openai
 ### 2. Batch Processing (Bulk Inference)
 
 1. **Prepare data**: Create JSONL file with one request per line; each line has `custom_id`, `method: "POST"`, `url: "/v1/chat/completions"`, and `body` with model and messages.
-2. **Validate JSONL**: Ensure `custom_id` is unique per line, no line exceeds 1 MB, total file ≤ 200 MB, ≤ 50,000 lines.
+2. **Validate JSONL**: Ensure `custom_id` is unique per line, no line exceeds 1 MB, ≤ 50,000 lines, and the file is ≤ 100 MB (the Files API upload limit); split larger jobs across files.
 3. **Upload file**: POST to `/v1/files` with `purpose=batch` and the JSONL file; save the returned `file_id`.
 4. **Create batch**: POST to `/v1/batches` with `input_file_id`, `endpoint: "/v1/chat/completions"`, and `completion_window: "24h"`.
 5. **Poll status**: GET `/v1/batches/{batch_id}` every 30 seconds until `status` is `completed`, `failed`, `expired`, or `cancelled`.
@@ -149,10 +149,10 @@ npm install openai
 ### 3. Classification/Extraction with Task-Specific Models
 
 1. **Choose model**: Pick GLiNER, DeBERTa, or d1.1 based on task (entity extraction, zero-shot classification, routing).
-2. **Prepare input**: For GLiNER, send `text` and `labels` (or `schema` for structured extraction); for d1.1, send `state` and `questions`.
+2. **Prepare input**: For GLiNER on Chat Completions, put the text in a user message and `labels` (or `schema` for structured extraction and classification) in `metadata`, with a matching `usecase`. For DeBERTa, put the candidate labels in a system message (`"[Sports,Politics,Technology]"`) and the text in a user message. For d1.1, send `state` and `questions`.
 3. **Send request**: POST to `/v1/chat/completions` (GLiNER, DeBERTa) or `/v1/systemone` (d1.1).
 4. **Parse output**: GLiNER returns entities in `choices[0].message.content`; d1.1 returns structured answers keyed by question name.
-5. **Verify**: Check `usage.prompt_tokens` and `usage.completion_tokens` to confirm billing.
+5. **Verify**: Check token usage to confirm billing: `usage.prompt_tokens` and `usage.completion_tokens` on Chat Completions; `usage.input_tokens` on System One, where `output_tokens` is always 0.
 
 ### 4. Integration with Frameworks
 
@@ -171,7 +171,7 @@ npm install openai
 - **Rate limit retries**: On 429, wait at least the `Retry-After` header seconds before retrying. Use exponential backoff (1s, 2s, 4s, ...).
 - **Model context window limits**: Check each model's max tokens (e.g., `llama-3.1-8b-instruct-fast` = 131,072 tokens). Inputs exceeding this are truncated or error depending on model config.
 - **Batch expiration**: Batches expire after 24 hours. If not complete by then, status becomes `expired` and remaining lines are not processed.
-- **Classification model input format**: GLiNER and DeBERTa expect `text` and `labels` (or `schema`); sending raw `messages` array may not work as expected.
+- **Classification model input format**: On Chat Completions, GLiNER reads `labels` or `schema` from `metadata` and DeBERTa reads candidate labels from the system message; there are no top-level `text` or `labels` fields.
 - **d1.1 endpoint mismatch**: d1.1 is routable only on `/v1/systemone`, not `/v1/chat/completions`. Using the wrong endpoint returns an error.
 - **Cached prompt tokens**: Some models support prompt caching. Check `usage.prompt_tokens_details.cache_read_tokens` to verify caching is working.
 
