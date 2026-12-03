@@ -34,7 +34,7 @@ Each model scores the content against its own labels: the 13 OpenAI moderation c
 
 A question whose criteria are not among the model's labels is answered by zero-shot classification instead. You can mix both kinds in one request.
 
-`llama-guard-4-12b` answers moderation questions from its safety verdict: `unsafe` carries the probability of an unsafe verdict, and each moderation category its verdict names carries the same probability. A category it does not name reads 0, because Llama Guard scores the verdict, not each category. Other questions are answered by zero-shot classification.
+`llama-guard-4-12b` answers moderation questions from its safety verdict: `unsafe` carries the probability of an unsafe verdict. When that probability is 0.5 or more, each moderation category the verdict names carries the same probability. Every other category reads 0, because Llama Guard scores the verdict, not each category. Other questions are answered by zero-shot classification.
 
 `deberta-v3-small` and the three GLiNER 2.5 models have no labels of their own. The model itself answers every question, zero-shot, against the criteria in the request. On the GLiNER models a `noul` answer is the model's probability for the statement, and a `choice` or `score` answer spreads the model's probabilities over the criteria.
 

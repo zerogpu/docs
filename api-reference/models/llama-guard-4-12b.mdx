@@ -9,6 +9,6 @@ openapi: "api-reference/openapi/playgrounds/llama-guard-4-12b.openapi.json POST 
 
 ## System One
 
-It also answers [System One](/api-reference/systemone) decisions on `/v1/systemone`: ask whether content is unsafe (`noul`) or whether it falls in a given moderation category. Category answers carry the probability of the verdict for the categories the verdict names, and 0 for the others.
+It also answers [System One](/api-reference/systemone) decisions on `/v1/systemone`: ask whether content is unsafe (`noul`) or whether it falls in a given moderation category. When the content is flagged (an unsafe probability of 0.5 or more), the categories the verdict names carry that probability; every other category reads 0.
 
 **References:** [Model docs](https://huggingface.co/meta-llama/Llama-Guard-4-12B) • [Terms](https://huggingface.co/meta-llama/Llama-Guard-4-12B) • [Privacy](https://huggingface.co/meta-llama/Llama-Guard-4-12B)

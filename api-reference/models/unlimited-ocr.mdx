@@ -28,6 +28,6 @@ openapi: "api-reference/openapi/playgrounds/unlimited-ocr.openapi.json POST /res
 
 A document that cannot be read answers 400 with `pdf_password_protected`, `pdf_corrupted`, `pdf_empty`, `image_corrupted` or `unsupported_file_type`.
 
-**Long documents.** A request that is not streamed must return within 90 seconds. For long documents, call `/v1/chat/completions` with `"stream": true`. `/v1/responses` does not stream for this model and answers 400 `streaming_not_supported`.
+**Long documents.** A request that is not streamed must return within about 90 seconds. For long documents, call `/v1/chat/completions` with `"stream": true`. `/v1/responses` does not stream for this model and answers 400 `streaming_not_supported`.
 
 **Billing.** Each request is billed per page read, from `usage.pages_processed`. A request that fails before every page is read is not billed.
