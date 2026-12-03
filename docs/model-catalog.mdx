@@ -45,7 +45,7 @@ Sections on this page: [At a glance](#at-a-glance) (pricing table), [Detailed mo
 
 `d1.2` is a decision model: it is called on `POST /v1/systemone` rather than `/v1/responses`, generates no text, and bills input tokens only, so its **Output /1M** column reads `Not billed`. See [System One](/api-reference/systemone).
 
-[Audio models](/docs/audio) are called on `POST /v1/audio/transcriptions` and `POST /v1/audio/speech` rather than `/v1/responses`, and are billed per minute of audio instead of per token, rounded up to the next whole minute with a one-minute minimum. `chatterbox` is metered at the same per-minute rate but rounded up to the next whole second of generated audio, per request.
+[Audio models](/docs/audio) are called on `POST /v1/audio/transcriptions` and `POST /v1/audio/speech` rather than `/v1/responses`, and are billed per second of audio instead of per token, at their per-minute rates, rounded up to the next whole second per request.
 
 | Model | Price /min | Task | Limits |
 | --- | ---: | --- | --- |
