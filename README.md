@@ -1,11 +1,10 @@
 <div align="center">
-  <img
-    src="./assets/readme-banner.svg"
-    alt="herogpu Documentation"
-    style="width: 100%; max-width: 100%; height: auto; display: inline-block; margin-bottom: 0.5em; margin-top: 0.5em;"
-  />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme-banner-night.png" />
+    <img src="./assets/readme-banner-day.png" alt="herogpu docs (formerly ZeroGPU)" width="100%" />
+  </picture>
   <div style="display: flex; justify-content: center; gap: 0.5em; flex-wrap: wrap;">
-    <a href="https://herogpu.com"><strong>Website</strong></a>
+    <a href="https://herogpu.com/"><strong>Website</strong></a>
     <span>•</span>
     <a href="https://docs.herogpu.com"><strong>Documentation</strong></a>
     <span>•</span>
@@ -15,7 +14,7 @@
 
 <br/>
 
-This is the **official documentation** repository for [herogpu](https://herogpu.com). It contains the API reference, platform guides, cookbook recipes, and SDK examples. The docs are hosted at [docs.herogpu.com](https://docs.herogpu.com).
+This is the **official documentation** repository for [herogpu](https://herogpu.com/) (formerly ZeroGPU). It contains the API reference, platform guides, cookbook recipes, and SDK examples. The docs are hosted at [docs.herogpu.com](https://docs.herogpu.com).
 
 ## Table of contents
 
@@ -47,10 +46,10 @@ https://docs.herogpu.com/mcp
 **Step 1:** Add the MCP server:
 
 ```bash
-claude mcp add --transport http zerogpu-docs https://docs.herogpu.com/mcp
+claude mcp add --transport http herogpu-docs https://docs.herogpu.com/mcp
 ```
 
-**Step 2:** Verify: run `claude mcp list` and confirm `zerogpu-docs` appears. In a Claude Code session, ask a question about herogpu; answers will be grounded in the docs.
+**Step 2:** Verify: run `claude mcp list` and confirm `herogpu-docs` appears. In a Claude Code session, ask a question about herogpu; answers will be grounded in the docs.
 
 ### Connect to Cursor
 
@@ -61,7 +60,7 @@ claude mcp add --transport http zerogpu-docs https://docs.herogpu.com/mcp
 ```json
 {
   "mcpServers": {
-    "zerogpu-docs": {
+    "herogpu-docs": {
       "url": "https://docs.herogpu.com/mcp"
     }
   }
