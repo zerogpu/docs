@@ -1,13 +1,13 @@
 ---
 title: "Overview"
-description: "Plug ZeroGPU's nano language models into the tools and runtimes you already use."
+description: "Plug herogpu's nano language models into the tools and runtimes you already use."
 ---
 
-ZeroGPU is an inference provider. We run specialized small and nano language models across an edge-powered network, purpose-built for the high-volume tasks specific verticals depend on, from ad-tech classification to content moderation to document extraction. The result: more efficient compute, faster latency, and roughly 50% lower cost than frontier-model workflows.
+Herogpu is an inference provider. We run specialized small and nano language models across an edge-powered network, purpose-built for the high-volume tasks specific verticals depend on, from ad-tech classification to content moderation to document extraction. The result: more efficient compute, faster latency, and roughly 50% lower cost than frontier-model workflows.
 
-Because ZeroGPU is OpenAI-compatible, it drops into the tools you already use. The integrations below let you route eligible workloads to ZeroGPU from your coding agents, frameworks, gateways, automation tools, and ad-tech pipelines, without rebuilding your stack. Each page ships when its integration is live.
+Because herogpu is OpenAI-compatible, it drops into the tools you already use. The integrations below let you route eligible workloads to herogpu from your coding agents, frameworks, gateways, automation tools, and ad-tech pipelines, without rebuilding your stack. Each page ships when its integration is live.
 
-Before you begin, read the [quickstart](/docs/quickstart) to provision an [API key](https://platform.zerogpu.ai/dashboard) and pick a model from the [model catalog](/docs/model-catalog). Every integration below points at the same OpenAI-compatible endpoint at `https://api.zerogpu.ai/v1`. Prefer to call the API directly? Use one of our [official SDKs](#official-sdks) for your language.
+Before you begin, read the [quickstart](/docs/quickstart) to provision an [API key](https://platform.herogpu.com/dashboard) and pick a model from the [model catalog](/docs/model-catalog). Every integration below points at the same OpenAI-compatible endpoint at `https://api.herogpu.com/v1`. Prefer to call the API directly? Use one of our [official SDKs](#official-sdks) for your language.
 
 ## Editor & Agent Integrations
 
@@ -17,82 +17,82 @@ Before you begin, read the [quickstart](/docs/quickstart) to provision an [API k
 		icon="terminal"
 		href="/integrations/claude-code-plugin"
 	>
-		Route Claude Code's repetitive steps through ZeroGPU from the terminal.
-		Powered by the ZeroGPU Router.
+		Route Claude Code's repetitive steps through herogpu from the terminal.
+		Powered by the herogpu Router.
 	</Card>
 	<Card title="Claude Skill" icon="sparkles" href="/integrations/claude-skill">
-		Upload one SKILL.md so Claude follows ZeroGPU best practices whenever you
+		Upload one SKILL.md so Claude follows herogpu best practices whenever you
 		ask about inference, models, the CLI, or the API.
 	</Card>
 	<Card title="Fly.io Sprites" icon="cloud" href="/integrations/sprites">
-		Call ZeroGPU from a Sprite through the Sprites connector, with Sprites
+		Call herogpu from a Sprite through the Sprites connector, with Sprites
 		holding your API key so it never lands in the sandbox.
 	</Card>
 	<Card title="Hermes Agent" icon="robot" href="/integrations/hermes">
-		Run Hermes Agent's own reasoning on ZeroGPU and give it fourteen
+		Run Hermes Agent's own reasoning on herogpu and give it fourteen
 		task-specific tools over MCP.
 	</Card>
 	<Card title="Kilo CLI" icon="code" href="/integrations/kilo-cli">
-		Run the open-source Kilo CLI coding agent on ZeroGPU: connect a key, pick a
+		Run the open-source Kilo CLI coding agent on herogpu: connect a key, pick a
 		model, and build multi-file features for about a cent.
 	</Card>
 	<Card title="LangChain" icon="crow" href="/integrations/langchain">
 		Offload classification, extraction, PII redaction, and chat from LangChain
-		agents to ZeroGPU's nano models with eleven ready-made tools.
+		agents to herogpu's nano models with eleven ready-made tools.
 	</Card>
 	<Card title="LiteLLM" icon="train" href="/integrations/litellm">
-		Call ZeroGPU models through LiteLLM's SDK and proxy with the native
+		Call herogpu models through LiteLLM's SDK and proxy with the native
 		zerogpu/ route, with spend tracked per request.
 	</Card>
 	<Card title="Mastra" icon="diagram-project" href="/integrations/mastra">
-		Build TypeScript agents and workflows on ZeroGPU with one model string:
+		Build TypeScript agents and workflows on herogpu with one model string:
 		tools, memory, and Studio, with no extra package.
 	</Card>
 	<Card title="MCP Server" icon="plug" href="/integrations/mcp">
-		Connect any MCP client to ZeroGPU's nano models over the Model Context
+		Connect any MCP client to herogpu's nano models over the Model Context
 		Protocol.
 	</Card>
 	<Card title="Models.dev" icon="database" href="/integrations/models-dev">
-		Find ZeroGPU's models, prices, and limits in the open models.dev catalog,
+		Find herogpu's models, prices, and limits in the open models.dev catalog,
 		and use them from OpenCode, Kilo CLI, Mastra, and other tools built on it.
 	</Card>
 	<Card title="n8n" icon="circle-nodes" href="/integrations/n8n">
-		Run n8n AI Agents on ZeroGPU with the official community nodes: a chat
+		Run n8n AI Agents on herogpu with the official community nodes: a chat
 		model, embeddings for vector stores, and task models as agent tools.
 	</Card>
 	<Card title="OpenClaw" icon="lobster" href="/integrations/openclaw">
 		Route your OpenClaw agent's routine tasks - classification, extraction, PII
-		redaction, chat - to ZeroGPU's nano models. Powered by the ZeroGPU Router.
+		redaction, chat - to herogpu's nano models. Powered by the herogpu Router.
 	</Card>
 	<Card title="OpenCode" icon="laptop-code" href="/integrations/opencode">
-		Run the open-source OpenCode coding agent on ZeroGPU: connect a key, pick a
+		Run the open-source OpenCode coding agent on herogpu: connect a key, pick a
 		model, and ship features for fractions of a cent.
 	</Card>
 	<Card title="Vercel AI SDK" icon="triangle" href="/integrations/vercel-ai-sdk">
-		Call ZeroGPU's text, classification, embedding, and audio models from
+		Call herogpu's text, classification, embedding, and audio models from
 		TypeScript with the official AI SDK provider.
 	</Card>
 </CardGroup>
 
 ## Official SDKs
 
-Call the OpenAI-compatible endpoint from your language of choice. Each guide shows how to point an existing OpenAI client at ZeroGPU.
+Call the OpenAI-compatible endpoint from your language of choice. Each guide shows how to point an existing OpenAI client at herogpu.
 
 <CardGroup cols={2}>
 	<Card title="Go" icon="golang" href="/integrations/sdk/go">
-		Wire ZeroGPU into Go services using an OpenAI-compatible client.
+		Wire herogpu into Go services using an OpenAI-compatible client.
 	</Card>
 	<Card title="JavaScript" icon="js" href="/integrations/sdk/javascript">
-		Drop ZeroGPU into Node.js and the browser with the OpenAI JavaScript SDK.
+		Drop herogpu into Node.js and the browser with the OpenAI JavaScript SDK.
 	</Card>
 	<Card title="Python" icon="python" href="/integrations/sdk/python">
-		Use the OpenAI Python SDK with ZeroGPU's base URL for chat, classification,
+		Use the OpenAI Python SDK with herogpu's base URL for chat, classification,
 		and extraction.
 	</Card>
 	<Card title="Ruby" icon="gem" href="/integrations/sdk/ruby">
-		Use ZeroGPU from Ruby with the OpenAI-compatible client library.
+		Use herogpu from Ruby with the OpenAI-compatible client library.
 	</Card>
 	<Card title="Rust" icon="rust" href="/integrations/sdk/rust">
-		Call ZeroGPU's endpoint from Rust with an OpenAI-compatible client.
+		Call herogpu's endpoint from Rust with an OpenAI-compatible client.
 	</Card>
 </CardGroup>

@@ -1,6 +1,6 @@
 ---
 title: "LangChain"
-description: "Offload classification, extraction, PII redaction, and chat from LangChain agents to ZeroGPU's nano language models with eleven ready-made tools."
+description: "Offload classification, extraction, PII redaction, and chat from LangChain agents to herogpu's nano language models with eleven ready-made tools."
 icon: "crow"
 ---
 
@@ -8,11 +8,11 @@ LangChain is an open-source framework for building applications powered by large
 
 ## Overview
 
-This guide walks through [`langchain-zerogpu`](https://github.com/zerogpu/langchain-zerogpu), the official package that exposes ZeroGPU's task models as first-class LangChain `BaseTool` subclasses. You'll install the package from [PyPI](https://pypi.org/project/langchain-zerogpu/), authenticate with your API key and project ID, invoke your first tool, and then work through all eleven tools - chat, summarization, classification, entity and JSON extraction, and PII handling - plus the `ZeroGPUToolkit` that binds the whole set to an agent in one line. By the end, any LangChain agent (including `create_agent` and LangGraph graphs) can hand its repeatable NLP work to ZeroGPU instead of spending frontier-model tokens.
+This guide walks through [`langchain-zerogpu`](https://github.com/zerogpu/langchain-zerogpu), the official package that exposes herogpu's task models as first-class LangChain `BaseTool` subclasses. You'll install the package from [PyPI](https://pypi.org/project/langchain-zerogpu/), authenticate with your API key and project ID, invoke your first tool, and then work through all eleven tools - chat, summarization, classification, entity and JSON extraction, and PII handling - plus the `ZeroGPUToolkit` that binds the whole set to an agent in one line. By the end, any LangChain agent (including `create_agent` and LangGraph graphs) can hand its repeatable NLP work to herogpu instead of spending frontier-model tokens.
 
 ## Cookbook
 
-Prefer to learn by running real code? A worked, end-to-end example is available as a notebook: **[Screen Resumes with LangChain and ZeroGPU](https://colab.research.google.com/drive/10OYr9s4kfp63twlN_FjXfuhtZpwjba6A?usp=sharing)**. It chains three of the tools below to pull structured fields out of a PDF resume, strip the PII before anything is stored or shared, and route the candidate to the right team, all on ZeroGPU's small models. Open it in Google Colab and run it top to bottom.
+Prefer to learn by running real code? A worked, end-to-end example is available as a notebook: **[Screen Resumes with LangChain and herogpu](https://colab.research.google.com/drive/10OYr9s4kfp63twlN_FjXfuhtZpwjba6A?usp=sharing)**. It chains three of the tools below to pull structured fields out of a PDF resume, strip the PII before anything is stored or shared, and route the candidate to the right team, all on herogpu's small models. Open it in Google Colab and run it top to bottom.
 
 <Note>
   More LangChain cookbooks are on the way. Check the [cookbook index](/cookbook/index) for the latest worked examples.
@@ -27,12 +27,12 @@ Prefer to learn by running real code? A worked, end-to-end example is available 
 ### Prerequisites
 
 - Python 3.10 or newer.
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A herogpu [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - A look at the [model catalog](/docs/model-catalog) if you want to see what each tool routes to.
 
-### Get your ZeroGPU API key
+### Get your herogpu API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [herogpu dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`).
 4. Export both so every tool can pick them up automatically:
@@ -47,7 +47,7 @@ export ZEROGPU_API_KEY="zgpu-api-..."
 pip install langchain-zerogpu
 ```
 
-The package depends on `langchain-core` and the official [`zerogpu-api`](https://pypi.org/project/zerogpu-api/) Python SDK; every call goes through the SDK to ZeroGPU's Responses API at `https://api.zerogpu.ai/v1`. Source lives at [github.com/zerogpu/langchain-zerogpu](https://github.com/zerogpu/langchain-zerogpu).
+The package depends on `langchain-core` and the official [`zerogpu-api`](https://pypi.org/project/zerogpu-api/) Python SDK; every call goes through the SDK to herogpu's Responses API at `https://api.herogpu.com/v1`. Source lives at [github.com/zerogpu/langchain-zerogpu](https://github.com/zerogpu/langchain-zerogpu).
 
 ### Your first request
 
@@ -70,7 +70,7 @@ print(tool.invoke({
 
 ## Usage
 
-The package ships eleven tools, each a LangChain `BaseTool` with a typed `args_schema`, plus a `ZeroGPUToolkit` that bundles them behind one shared client. Every tool supports synchronous `invoke` and asynchronous `ainvoke`, and all calls route through ZeroGPU's `POST /v1/responses` endpoint. Chat, summarize, and redact tools return plain strings; classification and extraction tools return parsed JSON (a `dict` or `list`), falling back to the raw string if the model output isn't valid JSON.
+The package ships eleven tools, each a LangChain `BaseTool` with a typed `args_schema`, plus a `ZeroGPUToolkit` that bundles them behind one shared client. Every tool supports synchronous `invoke` and asynchronous `ainvoke`, and all calls route through herogpu's `POST /v1/responses` endpoint. Chat, summarize, and redact tools return plain strings; classification and extraction tools return parsed JSON (a `dict` or `list`), falling back to the raw string if the model output isn't valid JSON.
 
 ### Construction and credentials
 
@@ -78,9 +78,9 @@ Every tool (and the toolkit) accepts the same constructor arguments. Pass nothin
 
 | Argument | Required | Default | Description |
 | --- | --- | --- | --- |
-| `api_key` | no | `ZEROGPU_API_KEY` env var | ZeroGPU API key. Must start with `zgpu-api-`. Stored as a `pydantic.SecretStr`, never logged. |
-| `project_id` | no | `ZEROGPU_PROJECT_ID` env var | ZeroGPU Project ID (UUID). |
-| `base_url` | no | production API | Optional base URL override for the ZeroGPU API. |
+| `api_key` | no | `ZEROGPU_API_KEY` env var | Herogpu API key. Must start with `zgpu-api-`. Stored as a `pydantic.SecretStr`, never logged. |
+| `project_id` | no | `ZEROGPU_PROJECT_ID` env var | Herogpu Project ID (UUID). |
+| `base_url` | no | production API | Optional base URL override for the herogpu API. |
 | `client` | no | built from the above | A shared `ZeroGPUClient`; this is how the toolkit wires one client (and one connection pool) across all tools. |
 
 Failures surface as typed exceptions instead of raw stack traces: `ZeroGPUAuthError` for missing or malformed credentials and `401`/`403` responses, and `ZeroGPUError` for rate limits (`429`), server errors (`5xx`), and network failures.
@@ -459,7 +459,7 @@ while smaller date ranges work fine.
 Category: bug.
 ```
 
-Behind that one call, the agent routed the summary to `ZeroGPUSummarizeTool` and the label to `ZeroGPUClassifyZeroShotTool`, each a cheap ZeroGPU call instead of more frontier-model tokens.
+Behind that one call, the agent routed the summary to `ZeroGPUSummarizeTool` and the label to `ZeroGPUClassifyZeroShotTool`, each a cheap herogpu call instead of more frontier-model tokens.
 
 Each tool ships an LLM-facing description, so the agent picks the right one from intent ("redact", "summarize", "classify by sentiment and topic") without you naming tools explicitly. You can also bind a single tool directly to a chat model:
 
@@ -515,7 +515,7 @@ agent.invoke({"messages": [{"role": "user", "content": redacted}]})
 
 Every tool at a glance.
 
-| Tool class | Tool name | ZeroGPU model | Purpose | Returns |
+| Tool class | Tool name | Herogpu model | Purpose | Returns |
 | --- | --- | --- | --- | --- |
 | `ZeroGPUChatTool` | `zerogpu_chat` | `LFM2.5-1.2B-Instruct` | Short single-turn chat reply | `str` |
 | `ZeroGPUChatThinkingTool` | `zerogpu_chat_thinking` | `LFM2.5-1.2B-Thinking` | Chat with a visible reasoning trace | `str` |
@@ -534,9 +534,9 @@ Every tool at a glance.
 
 **`ZeroGPUAuthError: No ZeroGPU API key provided`** - no key was passed and `ZEROGPU_API_KEY` isn't set in the environment the Python process sees. Export it (`export ZEROGPU_API_KEY="zgpu-api-..."`) or pass `api_key=...` to the tool or toolkit. Remember that notebooks and IDE run configurations often don't inherit your shell profile.
 
-**`ZeroGPUAuthError: Invalid ZeroGPU API key`** - the key must start with `zgpu-api-`. You've likely pasted a truncated key or a different credential; copy it again from the [dashboard](https://platform.zerogpu.ai/dashboard).
+**`ZeroGPUAuthError: Invalid ZeroGPU API key`** - the key must start with `zgpu-api-`. You've likely pasted a truncated key or a different credential; copy it again from the [dashboard](https://platform.herogpu.com/dashboard).
 
-**`ZeroGPU authentication failed (401)`** - no API key reached ZeroGPU. Check that `ZEROGPU_API_KEY` is set in the environment the Python process sees, or pass `api_key=...`.
+**`ZeroGPU authentication failed (401)`** - no API key reached herogpu. Check that `ZEROGPU_API_KEY` is set in the environment the Python process sees, or pass `api_key=...`.
 
 **`ZeroGPU access denied (403)`** - the key was rejected: it's invalid, revoked, or mistyped, or it doesn't have access to the requested model. Rotate it in the dashboard, update `ZEROGPU_API_KEY`, and check your model entitlements.
 
@@ -548,7 +548,7 @@ Every tool at a glance.
 
 **Empty or low-confidence extraction results** - lower `threshold` to surface more candidates, or check that your labels match the language of the source text (the underlying models are English-tuned for most label sets). Very short inputs (one or two words) score low across the board.
 
-**The agent never picks a ZeroGPU tool** - tool selection is driven by each tool's description and your prompt. Phrase requests with intent words that match the task ("redact", "summarize", "classify as bug / feature / question"), or invoke the tool directly instead of going through the agent.
+**The agent never picks a herogpu tool** - tool selection is driven by each tool's description and your prompt. Phrase requests with intent words that match the task ("redact", "summarize", "classify as bug / feature / question"), or invoke the tool directly instead of going through the agent.
 
 **`UserWarning: Field name "schema" shadows an attribute`** - harmless and already suppressed inside the package; the schema-driven tools deliberately expose a field named `schema` because that's the natural LLM-facing argument name. If you see it, you're likely re-declaring the models yourself; the filter only covers the package's own schemas.
 

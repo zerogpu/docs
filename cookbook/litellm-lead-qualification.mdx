@@ -1,7 +1,7 @@
 ---
-title: "🚅 Build a Cost-Aware Inbound Lead Desk with LiteLLM and ZeroGPU"
-sidebarTitle: "Build a Cost-Aware Inbound Lead Desk with LiteLLM and ZeroGPU"
-description: "Use a LiteLLM Router to qualify, extract, and answer inbound sales leads on ZeroGPU's small models, escalate enterprise deals to a frontier model with fallbacks, and price every call against a GPT-4.1 baseline."
+title: "🚅 Build a Cost-Aware Inbound Lead Desk with LiteLLM and herogpu"
+sidebarTitle: "Build a Cost-Aware Inbound Lead Desk with LiteLLM and herogpu"
+description: "Use a LiteLLM Router to qualify, extract, and answer inbound sales leads on herogpu's small models, escalate enterprise deals to a frontier model with fallbacks, and price every call against a GPT-4.1 baseline."
 integration: litellm
 tag: "LiteLLM"
 ---
@@ -9,19 +9,19 @@ tag: "LiteLLM"
 import { AgentRecipe } from "/snippets/agent-recipe.jsx";
 
 <AgentRecipe
-  goal="Build a cost-aware inbound lead desk with a LiteLLM Router: qualify, extract and answer leads on ZeroGPU's small models, escalate enterprise deals with fallbacks, and price every call."
-  stack="Python with litellm (Router) using ZeroGPU as an OpenAI-compatible provider."
+  goal="Build a cost-aware inbound lead desk with a LiteLLM Router: qualify, extract and answer leads on herogpu's small models, escalate enterprise deals with fallbacks, and price every call."
+  stack="Python with litellm (Router) using herogpu as an OpenAI-compatible provider."
   verify="Run it on the recipe's sample leads and show me the cost ledger."
 />
 
-This notebook demonstrates how to put a LiteLLM Router in front of ZeroGPU to run an inbound lead desk: every "Contact sales" form submission is qualified, mined for structured fields, and answered with a first-touch reply. Each step runs on the smallest ZeroGPU model that can do the job, enterprise deals escalate to a frontier model, and every call lands in a cost ledger priced against a GPT-4.1 baseline. By combining LiteLLM and ZeroGPU, this notebook walks you through a practical pattern for routing high-volume, well-defined LLM work to cheap models while keeping a frontier model exactly where it earns its price.
+This notebook demonstrates how to put a LiteLLM Router in front of herogpu to run an inbound lead desk: every "Contact sales" form submission is qualified, mined for structured fields, and answered with a first-touch reply. Each step runs on the smallest herogpu model that can do the job, enterprise deals escalate to a frontier model, and every call lands in a cost ledger priced against a GPT-4.1 baseline. By combining LiteLLM and herogpu, this notebook walks you through a practical pattern for routing high-volume, well-defined LLM work to cheap models while keeping a frontier model exactly where it earns its price.
 
 For the full reference, see the [LiteLLM integration guide](/integrations/litellm).
 
 In this notebook, you'll explore:
 
-- **LiteLLM**: An open-source AI gateway that puts more than a hundred model providers behind one OpenAI-format interface. Here its Router groups deployments by pipeline step, retries and falls back between them, and reports the cost of every call from its built-in model cost map, including ZeroGPU's native `zerogpu/` route.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **LiteLLM**: An open-source AI gateway that puts more than a hundred model providers behind one OpenAI-format interface. Here its Router groups deployments by pipeline step, retries and falls back between them, and reports the cost of every call from its built-in model cost map, including herogpu's native `zerogpu/` route.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 - **OpenAI**: A leading provider of advanced AI models capable of natural language understanding, contextual reasoning, and content generation. It enables intelligent, human-like interactions and supports a wide range of applications across various domains.
 
 This setup not only demonstrates a practical application of tiered model routing for sales operations, but also provides a flexible framework that can be adapted to other real-world scenarios requiring cost-aware, multi-step LLM pipelines with structured outputs and a frontier-model safety net.
@@ -38,20 +38,20 @@ First, install the LiteLLM package with all its dependencies:
 !pip install -U litellm
 ```
 
-ZeroGPU doesn't need its own SDK here. LiteLLM ships a native `zerogpu/` provider route that points at ZeroGPU's OpenAI-compatible endpoint at `https://api.zerogpu.ai/v1`. See the [LiteLLM integration guide](/integrations/litellm) for every option the route supports.
+Herogpu doesn't need its own SDK here. LiteLLM ships a native `zerogpu/` provider route that points at herogpu's OpenAI-compatible endpoint at `https://api.herogpu.com/v1`. See the [LiteLLM integration guide](/integrations/litellm) for every option the route supports.
 
 ## 🔑 Setting Up API Keys
 
-You'll need to set up your API keys for ZeroGPU and OpenAI. This ensures that the tools can interact with external services securely.
+You'll need to set up your API keys for herogpu and OpenAI. This ensures that the tools can interact with external services securely.
 
-You can go to [here](https://platform.zerogpu.ai/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from herogpu. The key starts with `zgpu-api-`.
 
 ```python Python
 import os
 from getpass import getpass
 
-# Prompt for the ZeroGPU API key securely
-zerogpu_api_key = getpass('Enter your ZeroGPU API key: ')
+# Prompt for the herogpu API key securely
+zerogpu_api_key = getpass('Enter your herogpu API key: ')
 os.environ["ZEROGPU_API_KEY"] = zerogpu_api_key
 ```
 
@@ -65,9 +65,9 @@ os.environ["OPENAI_API_KEY"] = openai_api_key
 
 LiteLLM reads `ZEROGPU_API_KEY` and `OPENAI_API_KEY` from the environment automatically.
 
-## 🚅 Access Text Generation with ZeroGPU
+## 🚅 Access Text Generation with herogpu
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will make a single `zerogpu/` call through LiteLLM and read its cost straight off the response.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will make a single `zerogpu/` call through LiteLLM and read its cost straight off the response.
 
 ```python Python
 import litellm
@@ -92,11 +92,11 @@ tokens: 84 in / 61 out
 cost:  $0.0000492
 ```
 
-🎉 **ZeroGPU effortlessly answers through LiteLLM's native `zerogpu/` route, with the cost of the call already computed, providing a drop-in, spend-aware model provider for AI integration!**
+🎉 **herogpu effortlessly answers through LiteLLM's native `zerogpu/` route, with the cost of the call already computed, providing a drop-in, spend-aware model provider for AI integration!**
 
 ## 🧭 Building the Lead Desk Router
 
-_Each step of the pipeline gets its own Router model group, backed by the cheapest ZeroGPU model that can do that step well, with GPT-4.1 as both the escalation target and the safety net._
+_Each step of the pipeline gets its own Router model group, backed by the cheapest herogpu model that can do that step well, with GPT-4.1 as both the escalation target and the safety net._
 
 ```python Python
 import json
@@ -128,7 +128,7 @@ router = Router(
             "litellm_params": {"model": "openai/gpt-4.1"},
         },
     ],
-    # If a ZeroGPU step fails after retries, the frontier model picks it up
+    # If a herogpu step fails after retries, the frontier model picks it up
     fallbacks=[
         {"qualify": ["frontier"]},
         {"extract": ["frontier"]},
@@ -138,7 +138,7 @@ router = Router(
 )
 ```
 
-Before running anything, check that LiteLLM knows what each ZeroGPU model can do. Strict `json_schema` output is the backbone of the first two steps:
+Before running anything, check that LiteLLM knows what each herogpu model can do. Strict `json_schema` output is the backbone of the first two steps:
 
 ```python Python
 for model in ["zerogpu/llama-3.1-8b-instruct-fast", "zerogpu/gpt-6-luna", "zerogpu/gpt-oss-120b"]:
@@ -348,7 +348,7 @@ L-106 {
 
 ## ✉️ Step 3: Draft the First-Touch Reply
 
-_The reply step is where routing judgment pays off: a hot enterprise deal is worth frontier tokens, while everything else drafts perfectly well on ZeroGPU._
+_The reply step is where routing judgment pays off: a hot enterprise deal is worth frontier tokens, while everything else drafts perfectly well on herogpu._
 
 ```python Python
 DRAFT_PROMPT = (
@@ -428,11 +428,11 @@ zg = [r for r in ledger if r["model"].startswith("zerogpu/")]
 zg_total = sum(r["cost"] for r in zg)
 zg_baseline = sum(r["baseline"] for r in zg)
 
-print(f"\n{len(ledger)} calls, {len(zg)} on ZeroGPU")
+print(f"\n{len(ledger)} calls, {len(zg)} on herogpu")
 print(f"Pipeline cost:        ${total:.7f}")
 print(f"All-GPT-4.1 baseline: ${baseline:.7f}")
 print(f"Saved overall:        {(1 - total / baseline):.1%}")
-print(f"Saved on ZeroGPU steps: {(1 - zg_total / zg_baseline):.1%}")
+print(f"Saved on herogpu steps: {(1 - zg_total / zg_baseline):.1%}")
 print(f"\nProjected per 10,000 leads: ${total / len(leads) * 10_000:,.2f} vs ${baseline / len(leads) * 10_000:,.2f}")
 ```
 
@@ -453,11 +453,11 @@ L-102  draft    zerogpu/gpt-oss-120b                  262  198 $ 0.0001581 $ 0.0
 L-105  draft    zerogpu/gpt-oss-120b                  270  211 $ 0.0001671 $ 0.0022280
 L-106  draft    zerogpu/gpt-oss-120b                  277  226 $ 0.0001771 $ 0.0023620
 
-14 calls, 13 on ZeroGPU
+14 calls, 13 on herogpu
 Pipeline cost:        $0.0026786
 All-GPT-4.1 baseline: $0.0163260
 Saved overall:        83.6%
-Saved on ZeroGPU steps: 93.4%
+Saved on herogpu steps: 93.4%
 
 Projected per 10,000 leads: $4.46 vs $27.21
 ```
@@ -466,7 +466,7 @@ The one enterprise reply on GPT-4.1 accounts for almost two thirds of the whole 
 
 ## 🛡️ Testing the Safety Net
 
-_Fallbacks only matter if they work when ZeroGPU, the network, or a deployment has a bad minute. LiteLLM can simulate a failure so you can prove the path end to end._
+_Fallbacks only matter if they work when herogpu, the network, or a deployment has a bad minute. LiteLLM can simulate a failure so you can prove the path end to end._
 
 Pass `mock_testing_fallbacks=True` and the Router fails the primary deployment on purpose, then walks the `fallbacks` list:
 
@@ -494,16 +494,16 @@ cost:            $0.0014320
 
 The reply still went out, `reasoning_effort` was quietly dropped for GPT-4.1 thanks to `litellm.drop_params`, and the higher cost shows up in the same place as every other call, so a spike in fallback traffic is visible the moment it starts.
 
-🎉 You just ran a full inbound lead desk through one LiteLLM Router: thirteen of fourteen calls ran on ZeroGPU's small models, the only frontier call went to the deal that justified it, and the whole batch cost about a sixth of the all-GPT-4.1 baseline, with fallbacks proven to keep replies flowing if a ZeroGPU step fails. The costs above come from LiteLLM's cost map; the authoritative charges are on your own [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard) and OpenAI account.
+🎉 You just ran a full inbound lead desk through one LiteLLM Router: thirteen of fourteen calls ran on herogpu's small models, the only frontier call went to the deal that justified it, and the whole batch cost about a sixth of the all-GPT-4.1 baseline, with fallbacks proven to keep replies flowing if a herogpu step fails. The costs above come from LiteLLM's cost map; the authoritative charges are on your own [herogpu dashboard](https://platform.herogpu.com/dashboard) and OpenAI account.
 
 ## 🌟 Highlights
 
-This notebook has guided you through setting up and running a LiteLLM workflow with ZeroGPU for qualifying, enriching, and answering inbound sales leads. You can adapt and expand this example for various other scenarios requiring cost-aware, multi-step LLM pipelines with structured outputs and a frontier-model safety net.
+This notebook has guided you through setting up and running a LiteLLM workflow with herogpu for qualifying, enriching, and answering inbound sales leads. You can adapt and expand this example for various other scenarios requiring cost-aware, multi-step LLM pipelines with structured outputs and a frontier-model safety net.
 
 Key tools utilized in this notebook include:
 
-- **LiteLLM**: An open-source AI gateway that puts more than a hundred model providers behind one OpenAI-format interface. Here its Router groups deployments by pipeline step, retries and falls back between them, and reports the cost of every call from its built-in model cost map, including ZeroGPU's native `zerogpu/` route.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **LiteLLM**: An open-source AI gateway that puts more than a hundred model providers behind one OpenAI-format interface. Here its Router groups deployments by pipeline step, retries and falls back between them, and reports the cost of every call from its built-in model cost map, including herogpu's native `zerogpu/` route.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 - **OpenAI**: A leading provider of advanced AI models capable of natural language understanding, contextual reasoning, and content generation. It enables intelligent, human-like interactions and supports a wide range of applications across various domains.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring cost-aware, multi-step LLM pipelines with structured outputs and a frontier-model safety net.

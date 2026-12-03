@@ -1,13 +1,13 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "ZeroGPU Batch & Files API",
+    "title": "Herogpu Batch & Files API",
     "version": "1.0",
     "description": "JSONL file storage (`/v1/files`) and asynchronous batch inference (`/v1/batches`). Wire-compatible with OpenAI's files and batch APIs. Auth: `x-api-key` on every request; `x-project-id` is optional."
   },
   "servers": [
     {
-      "url": "https://api.zerogpu.ai",
+      "url": "https://api.herogpu.com",
       "description": "Production"
     }
   ],
@@ -619,7 +619,7 @@
           },
           "is_error": {
             "type": "boolean",
-            "description": "ZeroGPU extension. `true` on batch error output files only."
+            "description": "Herogpu extension. `true` on batch error output files only."
           }
         }
       },

@@ -1,7 +1,7 @@
 ---
-title: "🎬 Build a Movie Watchlist with Kilo CLI and ZeroGPU"
-sidebarTitle: "Build a Movie Watchlist with Kilo CLI and ZeroGPU"
-description: "Connect ZeroGPU in Kilo CLI through its models.dev listing, pick DeepSeek V4.1 Flash, and have the agent build a complete watchlist feature across four files of a React movie app in about 23 seconds for half a cent."
+title: "🎬 Build a Movie Watchlist with Kilo CLI and herogpu"
+sidebarTitle: "Build a Movie Watchlist with Kilo CLI and herogpu"
+description: "Connect herogpu in Kilo CLI through its models.dev listing, pick DeepSeek V4.1 Flash, and have the agent build a complete watchlist feature across four files of a React movie app in about 23 seconds for half a cent."
 integration: kilo-cli
 tag: "Kilo CLI"
 ---
@@ -9,20 +9,20 @@ tag: "Kilo CLI"
 import { AgentRecipe } from "/snippets/agent-recipe.jsx";
 
 <AgentRecipe
-  goal="Connect ZeroGPU in Kilo CLI and have the agent build a watchlist for a React movie app: hearts save and remove films, the header shows a live count and switches between all and saved films, and the list survives a refresh, running on DeepSeek V4.1 Flash."
-  stack="Kilo CLI with ZeroGPU from the models.dev catalog, on a Vite, React, TypeScript and Tailwind app."
+  goal="Connect herogpu in Kilo CLI and have the agent build a watchlist for a React movie app: hearts save and remove films, the header shows a live count and switches between all and saved films, and the list survives a refresh, running on DeepSeek V4.1 Flash."
+  stack="Kilo CLI with herogpu from the models.dev catalog, on a Vite, React, TypeScript and Tailwind app."
   verify="Open the app, save three films, switch to the saved view, refresh the page, and show me that the watchlist is still there."
 />
 
-This notebook demonstrates how to run the Kilo CLI coding agent on ZeroGPU and ship a real multi-file feature with it. You start with Marquee, a dark, poster-driven movie-night app whose heart buttons and Watchlist button don't do anything yet, connect your ZeroGPU key in Kilo, pick DeepSeek V4.1 Flash, and describe the feature in one sentence. The agent reads the app, creates a localStorage hook, wires up three components, checks its own build, and the app updates in your browser, in about 23 seconds and for about half a cent. By combining Kilo CLI and ZeroGPU, this notebook walks you through a practical pattern for handing everyday feature work to a coding agent on a low-cost model provider, with no provider configuration at all because ZeroGPU is listed on models.dev.
+This notebook demonstrates how to run the Kilo CLI coding agent on herogpu and ship a real multi-file feature with it. You start with Marquee, a dark, poster-driven movie-night app whose heart buttons and Watchlist button don't do anything yet, connect your herogpu key in Kilo, pick DeepSeek V4.1 Flash, and describe the feature in one sentence. The agent reads the app, creates a localStorage hook, wires up three components, checks its own build, and the app updates in your browser, in about 23 seconds and for about half a cent. By combining Kilo CLI and herogpu, this notebook walks you through a practical pattern for handing everyday feature work to a coding agent on a low-cost model provider, with no provider configuration at all because herogpu is listed on models.dev.
 
-For the full reference, see the [Kilo CLI integration guide](/integrations/kilo-cli). For how ZeroGPU's listing works and which other tools read it, see the [Models.dev integration guide](/integrations/models-dev).
+For the full reference, see the [Kilo CLI integration guide](/integrations/kilo-cli). For how herogpu's listing works and which other tools read it, see the [Models.dev integration guide](/integrations/models-dev).
 
 In this notebook, you'll explore:
 
-- **Kilo CLI**: The terminal edition of Kilo Code, an open-source coding agent that reads your code, edits files, and runs commands. It's a fork of OpenCode and builds its provider list from models.dev, so ZeroGPU shows up in `/connect` and `/models` with no extra setup. Here it reads the app, writes the watchlist feature across four files, and builds the project to check its work.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Kilo reads its providers from. ZeroGPU's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
+- **Kilo CLI**: The terminal edition of Kilo Code, an open-source coding agent that reads your code, edits files, and runs commands. It's a fork of OpenCode and builds its provider list from models.dev, so herogpu shows up in `/connect` and `/models` with no extra setup. Here it reads the app, writes the watchlist feature across four files, and builds the project to check its work.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Kilo reads its providers from. Herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
 
 This setup not only demonstrates a practical application of agentic feature work on a low-cost model, but also provides a flexible framework that can be adapted to other real-world scenarios requiring fast, inexpensive, multi-file code changes driven by plain-language requests.
 
@@ -56,13 +56,13 @@ kilo --version
 
 Prefer another installer? `curl -fsSL https://kilo.ai/cli/install | bash` or `brew install Kilo-Org/tap/kilo` installs the same `kilo` command.
 
-ZeroGPU needs no SDK here. Kilo already knows ZeroGPU's endpoint and models from models.dev, so all it needs is your key. You'll also need Node.js 20 or newer for the app, plus `jq` for one optional catalog lookup. See the [Kilo CLI integration guide](/integrations/kilo-cli) for every way to connect.
+Herogpu needs no SDK here. Kilo already knows herogpu's endpoint and models from models.dev, so all it needs is your key. You'll also need Node.js 20 or newer for the app, plus `jq` for one optional catalog lookup. See the [Kilo CLI integration guide](/integrations/kilo-cli) for every way to connect.
 
 ## 🔑 Setting Up API Keys
 
-You'll need to set up your API key for ZeroGPU. This ensures that Kilo can reach ZeroGPU's models securely.
+You'll need to set up your API key for herogpu. This ensures that Kilo can reach herogpu's models securely.
 
-You can go to [here](https://platform.zerogpu.ai/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from herogpu. The key starts with `zgpu-api-`.
 
 Copy the key now; you'll paste it into Kilo's `/connect` in a moment, which stores it for every Kilo session on your machine. Kilo shows the key in plain text while you paste it there, so if you're recording or sharing your screen, store it from a shell instead, where it's masked:
 
@@ -71,16 +71,16 @@ Copy the key now; you'll paste it into Kilo's `/connect` in a moment, which stor
 kilo auth login --provider zerogpu
 ```
 
-If you'd rather keep the key in your environment, export it under the name models.dev lists for ZeroGPU, then start Kilo from the same shell:
+If you'd rather keep the key in your environment, export it under the name models.dev lists for herogpu, then start Kilo from the same shell:
 
 ```bash
 # Optional: use an environment variable instead of storing the key
 export ZEROGPU_API_KEY="zgpu-api-..."
 ```
 
-## 🗂️ Finding ZeroGPU on Models.dev
+## 🗂️ Finding herogpu on Models.dev
 
-Kilo doesn't ship a hard-coded ZeroGPU integration. It reads ZeroGPU's entry from the models.dev catalog, which you can browse at [models.dev/providers/zerogpu](https://models.dev/providers/zerogpu/) or query directly:
+Kilo doesn't ship a hard-coded herogpu integration. It reads herogpu's entry from the models.dev catalog, which you can browse at [models.dev/providers/zerogpu](https://models.dev/providers/zerogpu/) or query directly:
 
 ```bash
 curl -s https://models.dev/api.json | jq '.zerogpu | {name, api, env, models: (.models | keys)}'
@@ -89,7 +89,7 @@ curl -s https://models.dev/api.json | jq '.zerogpu | {name, api, env, models: (.
 ```json
 {
   "name": "ZeroGPU",
-  "api": "https://api.zerogpu.ai/v1",
+  "api": "https://api.herogpu.com/v1",
   "env": [
     "ZEROGPU_API_KEY"
   ],
@@ -330,9 +330,9 @@ npm run dev
 
 You should see the header with **♡ Watchlist 0**, "Movie night, sorted.", and ten film posters. Click a heart: nothing happens yet.
 
-## 🔌 Access Agentic Coding with ZeroGPU
+## 🔌 Access Agentic Coding with herogpu
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will connect ZeroGPU in Kilo, pick DeepSeek V4.1 Flash, and ask it one question about the app as an example.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will connect herogpu in Kilo, pick DeepSeek V4.1 Flash, and ask it one question about the app as an example.
 
 Start Kilo in the `marquee` folder:
 
@@ -340,19 +340,19 @@ Start Kilo in the `marquee` folder:
 kilo
 ```
 
-Connect ZeroGPU. Type `/connect`, press **Enter**, type `zero`, and press **Enter** on **ZeroGPU**. Paste your key and press **Enter**. (Skip this if you stored the key with `kilo auth login` or exported `ZEROGPU_API_KEY`.)
+Connect herogpu. Type `/connect`, press **Enter**, type `zero`, and press **Enter** on **ZeroGPU**. Paste your key and press **Enter**. (Skip this if you stored the key with `kilo auth login` or exported `ZEROGPU_API_KEY`.)
 
 ```text
 /connect
 ```
 
-Now pick the model. Type `/models`, press **Enter**, and type `zerogpu`: Kilo lists ZeroGPU's nine models under a **ZeroGPU** header, with a panel showing each model's prices and context window. Press **↑** once to land on **DeepSeek V4.1 Flash**, press **Enter**, then press **Enter** again on **Default** when Kilo asks for a variant. (Typing `deepseek` instead lists Kilo Gateway's DeepSeek models first, so filter by `zerogpu`.)
+Now pick the model. Type `/models`, press **Enter**, and type `zerogpu`: Kilo lists herogpu's nine models under a **ZeroGPU** header, with a panel showing each model's prices and context window. Press **↑** once to land on **DeepSeek V4.1 Flash**, press **Enter**, then press **Enter** again on **Default** when Kilo asks for a variant. (Typing `deepseek` instead lists Kilo Gateway's DeepSeek models first, so filter by `zerogpu`.)
 
 ```text
 /models
 ```
 
-The footer under the input box now reads `Code · DeepSeek V4.1 Flash ZeroGPU`. Every ZeroGPU model in this list supports the tool calling Kilo needs. To confirm they all answer, run a roll call from a shell:
+The footer under the input box now reads `Code · DeepSeek V4.1 Flash ZeroGPU`. Every herogpu model in this list supports the tool calling Kilo needs. To confirm they all answer, run a roll call from a shell:
 
 ```bash
 kilo roll-call '^zerogpu/' --prompt "Reply with the word ok"
@@ -386,11 +386,11 @@ kilo run --model zerogpu/deepseek-v4.1-flash "In one sentence, what does src/App
 A dark-themed movie-night page with a `Header`, a hero heading ("Movie night, sorted.") and subtitle, and a responsive grid of `FilmCard`s mapped from the `films` data.
 ```
 
-🎉 **ZeroGPU effortlessly plugs into Kilo CLI straight from its models.dev listing, providing a no-config, low-cost model provider for AI integration!**
+🎉 **herogpu effortlessly plugs into Kilo CLI straight from its models.dev listing, providing a no-config, low-cost model provider for AI integration!**
 
 ## 🎬 Building the Watchlist with Kilo CLI
 
-_This section asks the agent for a real multi-file feature in one sentence. Kilo does the reading, editing, and checking, and every model call behind it runs on ZeroGPU._
+_This section asks the agent for a real multi-file feature in one sentence. Kilo does the reading, editing, and checking, and every model call behind it runs on herogpu._
 
 Lay out your screen so you can watch it happen: Kilo in a terminal, `src/App.tsx` open in your editor above it, and the app in your browser. Give the terminal at least 125 columns so Kilo can show its sidebar with the session's cost.
 
@@ -589,7 +589,7 @@ Look at the sidebar for the session's cost. It reads **\$0.01**, because Kilo ro
 kilo stats --project "" --models
 ```
 
-Here's where the half cent came from. A coding agent resends its system prompt and the conversation on every step, so most of its input is a prefix ZeroGPU has already seen, billed at the cached rate:
+Here's where the half cent came from. A coding agent resends its system prompt and the conversation on every step, so most of its input is a prefix herogpu has already seen, billed at the cached rate:
 
 ```
 fresh input   5,582 tokens x $0.30/1M  = $0.0017
@@ -623,16 +623,16 @@ kilo run --model zerogpu/deepseek-v4.1-flash \
 
 Each run costs about a cent or less. Add `--auto` when running unattended: `kilo run` can't stop to ask for permission, so anything that would normally ask, such as reading files outside the project, ends the run unless you allow it.
 
-🎉 From a single sentence, Kilo CLI on ZeroGPU read the app, built a complete watchlist across four files, checked its own build, and shipped it to your browser in about 23 seconds, for about half a cent. Your key stays saved in Kilo, so every future session can pick a ZeroGPU model straight from `/models`.
+🎉 From a single sentence, Kilo CLI on herogpu read the app, built a complete watchlist across four files, checked its own build, and shipped it to your browser in about 23 seconds, for about half a cent. Your key stays saved in Kilo, so every future session can pick a herogpu model straight from `/models`.
 
 ## 🌟 Highlights
 
-This notebook has guided you through setting up and running a Kilo CLI workflow with ZeroGPU for building a watchlist feature in a React movie app. You can adapt and expand this example for various other scenarios requiring fast, inexpensive, multi-file code changes driven by plain-language requests.
+This notebook has guided you through setting up and running a Kilo CLI workflow with herogpu for building a watchlist feature in a React movie app. You can adapt and expand this example for various other scenarios requiring fast, inexpensive, multi-file code changes driven by plain-language requests.
 
 Key tools utilized in this notebook include:
 
-- **Kilo CLI**: The terminal edition of Kilo Code, an open-source coding agent that reads your code, edits files, and runs commands. It's a fork of OpenCode and builds its provider list from models.dev, so ZeroGPU shows up in `/connect` and `/models` with no extra setup. Here it reads the app, writes the watchlist feature across four files, and builds the project to check its work.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Kilo reads its providers from. ZeroGPU's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
+- **Kilo CLI**: The terminal edition of Kilo Code, an open-source coding agent that reads your code, edits files, and runs commands. It's a fork of OpenCode and builds its provider list from models.dev, so herogpu shows up in `/connect` and `/models` with no extra setup. Here it reads the app, writes the watchlist feature across four files, and builds the project to check its work.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Kilo reads its providers from. Herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring fast, inexpensive, multi-file code changes driven by plain-language requests.

@@ -1,16 +1,16 @@
 ---
 title: "Claude Code Plugin"
-description: "Route Claude Code subagents and slash commands through ZeroGPU's nano language models."
+description: "Route Claude Code subagents and slash commands through herogpu's nano language models."
 icon: "terminal"
 ---
 
 Claude Code is Anthropic's agentic coding tool that runs Claude directly in your terminal, with file editing, command execution, and a plugin system that extends sessions with custom slash commands and skills. Plugins package skills that Claude can auto-invoke when a user request matches, or that users can call explicitly by name. The plugin marketplace lets teams share these extensions across projects.
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
-This guide walks through installing the `zerogpu-router` plugin, which exposes every ZeroGPU CLI command as a Claude Code skill. You'll install the CLI, authenticate, load the plugin from its marketplace, and try both auto-invoked and manually-invoked skills. By the end you'll be able to offload cheap, well-defined NLP tasks (classification, entity and PII extraction, short chat) from Claude to ZeroGPU's edge-optimized models without leaving your terminal session.
+This guide walks through installing the `zerogpu-router` plugin, which exposes every herogpu CLI command as a Claude Code skill. You'll install the CLI, authenticate, load the plugin from its marketplace, and try both auto-invoked and manually-invoked skills. By the end you'll be able to offload cheap, well-defined NLP tasks (classification, entity and PII extraction, short chat) from Claude to herogpu's edge-optimized models without leaving your terminal session.
 
 ## Video walkthrough
 
@@ -22,16 +22,16 @@ This guide walks through installing the `zerogpu-router` plugin, which exposes e
 
 - Node.js 20 or newer.
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) installed: `npm install -g @anthropic-ai/claude-code`.
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) and Project ID.
+- A herogpu [API key](https://platform.herogpu.com/dashboard) and Project ID.
 - A model ID from the [model catalog](/docs/model-catalog) if you plan to call models by name.
 
-### Get your ZeroGPU API key
+### Get your herogpu API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [herogpu dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`) and grab your Project ID (UUID) from the project settings page.
 
-### Install the ZeroGPU CLI
+### Install the herogpu CLI
 
 ```bash
 npm install -g zerogpu-cli
@@ -72,7 +72,7 @@ You'll get back: `Email [PERSON] at [EMAIL] about invoice 12345.`
 
 ## Usage
 
-Every inference skill auto-invokes when Claude detects a matching request, or you can call any skill explicitly with `/zerogpu-router:<name> <args>`. Two skills (`signin` and `status`) are manual-only. This section walks through every skill in the plugin: what it does, which ZeroGPU model it routes to, the full argument surface, and the shape of the response you'll get back.
+Every inference skill auto-invokes when Claude detects a matching request, or you can call any skill explicitly with `/zerogpu-router:<name> <args>`. Two skills (`signin` and `status`) are manual-only. This section walks through every skill in the plugin: what it does, which herogpu model it routes to, the full argument surface, and the shape of the response you'll get back.
 
 #### How auto-invocation works
 
@@ -111,7 +111,7 @@ If you ever want a specific skill instead of letting Claude choose, invoke it ex
 
 #### `/zerogpu-router:signin`
 
-Sign in to ZeroGPU and persist your credentials so every subsequent skill call works without re-prompting. Manual only; not auto-invoked by Claude.
+Sign in to herogpu and persist your credentials so every subsequent skill call works without re-prompting. Manual only; not auto-invoked by Claude.
 
 **Wraps** `zerogpu login`.
 
@@ -130,7 +130,7 @@ On success the API key and Project ID are written to your config file, and `ZERO
 
 #### `/zerogpu-router:status`
 
-Show your current ZeroGPU sign-in status and the masked API key. Manual only.
+Show your current herogpu sign-in status and the masked API key. Manual only.
 
 **Wraps** `zerogpu status`. Exit code is `0` when signed in, `1` when not. Use this in scripts that need a hard fail before running any inference skill.
 
@@ -495,7 +495,7 @@ For full flag reference on any command, run `zerogpu <command> --help` outside t
 
 **`Request failed with status 401`** - no API key was sent. Re-run `/zerogpu-router:signin` to save your key.
 
-**`Request failed with status 403`** - your API key is invalid, revoked, or mistyped, or it doesn't have access to the requested model. Rotate the key in the [dashboard](https://platform.zerogpu.ai/dashboard) and re-run `/zerogpu-router:signin`. Keys must start with `zgpu-api-`.
+**`Request failed with status 403`** - your API key is invalid, revoked, or mistyped, or it doesn't have access to the requested model. Rotate the key in the [dashboard](https://platform.herogpu.com/dashboard) and re-run `/zerogpu-router:signin`. Keys must start with `zgpu-api-`.
 
 **`Request failed with status 429`** - you're being rate-limited. Back off and retry with exponential delay, or switch heavy workloads to the [Batch API](/docs/batch), which has separate quotas tuned for bulk jobs.
 
@@ -509,7 +509,7 @@ For full flag reference on any command, run `zerogpu <command> --help` outside t
 
 ## Conclusion
 
-The `zerogpu-router` plugin turns ZeroGPU's nano language models into first-class Claude Code skills, so Claude can hand off classification, extraction, and short chat tasks to a cheaper, faster model without you leaving the session. It's a fast way to keep raw PII out of Claude's context, cut token spend on well-defined NLP work, and prototype routing patterns you can later promote to production.
+The `zerogpu-router` plugin turns herogpu's nano language models into first-class Claude Code skills, so Claude can hand off classification, extraction, and short chat tasks to a cheaper, faster model without you leaving the session. It's a fast way to keep raw PII out of Claude's context, cut token spend on well-defined NLP work, and prototype routing patterns you can later promote to production.
 
 <CardGroup cols={2}>
   <Card title="Model Catalog" icon="layer-group" href="/docs/model-catalog">

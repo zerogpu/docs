@@ -27,7 +27,7 @@ openapi: "api-reference/openapi/playgrounds/chatterbox-nano.openapi.json POST /a
 <RequestExample>
 
 ```bash cURL (voice cloning)
-curl --location 'https://api.zerogpu.ai/v1/audio/speech' \
+curl --location 'https://api.herogpu.com/v1/audio/speech' \
   --header 'x-api-key: YOUR_API_KEY' \
   --form 'model="chatterbox-nano"' \
   --form 'input="Testing model to generate voice. Hey how are you today?"' \
@@ -38,12 +38,12 @@ curl --location 'https://api.zerogpu.ai/v1/audio/speech' \
 ```
 
 ```bash cURL (JSON)
-curl --location 'https://api.zerogpu.ai/v1/audio/speech' \
+curl --location 'https://api.herogpu.com/v1/audio/speech' \
   --header 'content-type: application/json' \
   --header 'Authorization: Bearer YOUR_API_KEY' \
   --data '{
   "model": "chatterbox-nano",
-  "input": "Hello from ZeroGPU.",
+  "input": "Hello from herogpu.",
   "voice": "alloy",
   "response_format": "mp3"
 }' \
@@ -54,14 +54,14 @@ curl --location 'https://api.zerogpu.ai/v1/audio/speech' \
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://api.zerogpu.ai/v1",
+    base_url="https://api.herogpu.com/v1",
     api_key="YOUR_API_KEY",  # sent as Authorization: Bearer
 )
 
 with client.audio.speech.with_streaming_response.create(
     model="chatterbox-nano",
     voice="alloy",  # OpenAI voice names map to the built-in voice
-    input="Hello from ZeroGPU.",
+    input="Hello from herogpu.",
     response_format="mp3",
 ) as response:
     response.stream_to_file("speech.mp3")
@@ -72,14 +72,14 @@ import fs from "node:fs";
 import OpenAI from "openai";
 
 const client = new OpenAI({
-  baseURL: "https://api.zerogpu.ai/v1",
+  baseURL: "https://api.herogpu.com/v1",
   apiKey: "YOUR_API_KEY", // sent as Authorization: Bearer
 });
 
 const speech = await client.audio.speech.create({
   model: "chatterbox-nano",
   voice: "alloy", // OpenAI voice names map to the built-in voice
-  input: "Hello from ZeroGPU.",
+  input: "Hello from herogpu.",
   response_format: "mp3",
 });
 

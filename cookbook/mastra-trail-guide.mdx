@@ -1,7 +1,7 @@
 ---
-title: "🥾 Build a Trail Gear Agent with Mastra and ZeroGPU"
-sidebarTitle: "Build a Trail Gear Agent with Mastra and ZeroGPU"
-description: "Build a Mastra agent on ZeroGPU with one model string: it checks a live forecast, searches a store's catalog, and recommends hiking gear in Mastra Studio, then switches to another ZeroGPU model mid-chat, for well under a cent."
+title: "🥾 Build a Trail Gear Agent with Mastra and herogpu"
+sidebarTitle: "Build a Trail Gear Agent with Mastra and herogpu"
+description: "Build a Mastra agent on herogpu with one model string: it checks a live forecast, searches a store's catalog, and recommends hiking gear in Mastra Studio, then switches to another herogpu model mid-chat, for well under a cent."
 integration: mastra
 tag: "Mastra"
 ---
@@ -9,20 +9,20 @@ tag: "Mastra"
 import { AgentRecipe } from "/snippets/agent-recipe.jsx";
 
 <AgentRecipe
-  goal="Build a Mastra agent on ZeroGPU that checks a live weather forecast and searches a store's product catalog to recommend hiking gear, then switch it to another ZeroGPU model mid-chat in Mastra Studio."
-  stack="Mastra (@mastra/core 1.85 or later) with ZeroGPU from the models.dev catalog, DeepSeek V4.1 Flash and GPT-5.6 Luna, Open-Meteo for the forecast, Zod, and @mastra/memory with in-memory LibSQL storage."
+  goal="Build a Mastra agent on herogpu that checks a live weather forecast and searches a store's product catalog to recommend hiking gear, then switch it to another herogpu model mid-chat in Mastra Studio."
+  stack="Mastra (@mastra/core 1.85 or later) with herogpu from the models.dev catalog, DeepSeek V4.1 Flash and GPT-5.6 Luna, Open-Meteo for the forecast, Zod, and @mastra/memory with in-memory LibSQL storage."
   verify="Open Mastra Studio, ask the Trail Guide what to bring for a hike near Seattle tomorrow, then ask it to keep it under $250, and show me both answers."
 />
 
-This notebook demonstrates how to build a tool-calling agent with Mastra and run it on ZeroGPU with a single model string. You'll build Trail Guide, the gear assistant for a small outdoor store called Trail Shop: it checks a live weather forecast, searches the shop's catalog, and recommends gear with prices and a total. Then you'll chat with it in Mastra Studio and switch to a different ZeroGPU model in the middle of the conversation. By combining Mastra and ZeroGPU, this notebook walks you through a practical pattern for running real agents with tools and memory on a low-cost model provider, with no provider package at all, because Mastra reads ZeroGPU straight from models.dev.
+This notebook demonstrates how to build a tool-calling agent with Mastra and run it on herogpu with a single model string. You'll build Trail Guide, the gear assistant for a small outdoor store called Trail Shop: it checks a live weather forecast, searches the shop's catalog, and recommends gear with prices and a total. Then you'll chat with it in Mastra Studio and switch to a different herogpu model in the middle of the conversation. By combining Mastra and herogpu, this notebook walks you through a practical pattern for running real agents with tools and memory on a low-cost model provider, with no provider package at all, because Mastra reads herogpu straight from models.dev.
 
-For the full reference, see the [Mastra integration guide](/integrations/mastra). For how ZeroGPU's listing works and which other tools read it, see the [Models.dev integration guide](/integrations/models-dev).
+For the full reference, see the [Mastra integration guide](/integrations/mastra). For how herogpu's listing works and which other tools read it, see the [Models.dev integration guide](/integrations/models-dev).
 
 In this notebook, you'll explore:
 
 - **Mastra**: An open-source TypeScript framework for building AI agents and workflows, with tools, memory, and Mastra Studio for chatting with agents locally. Its model router generates its providers from models.dev, so `zerogpu/<model-id>` works with no extra setup. Here it runs the Trail Guide agent, its two tools, and the chat in Studio.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Mastra builds its model router from. ZeroGPU's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from in Studio.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Mastra builds its model router from. Herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from in Studio.
 - **Open-Meteo**: A free, open weather forecast API that needs no key. The agent's forecast tool calls it for a live 3-day forecast of wherever the customer is hiking.
 
 This setup not only demonstrates a practical application of tool-calling agents on a low-cost model, but also provides a flexible framework that can be adapted to other real-world scenarios requiring agents that combine live data, your own catalog, and conversation memory to give grounded recommendations.
@@ -54,9 +54,9 @@ npm install @mastra/core @mastra/memory @mastra/libsql zod
 npm install -D mastra typescript @types/node
 ```
 
-That's every package. `@mastra/core` brings agents, tools, and the model router, `@mastra/memory` and `@mastra/libsql` let the agent remember the conversation, and the `mastra` CLI runs Mastra Studio. This cookbook was built with `@mastra/core` 1.85.0 and `mastra` 1.40.1; you need `@mastra/core` 1.85.0 or later, the first release that includes ZeroGPU.
+That's every package. `@mastra/core` brings agents, tools, and the model router, `@mastra/memory` and `@mastra/libsql` let the agent remember the conversation, and the `mastra` CLI runs Mastra Studio. This cookbook was built with `@mastra/core` 1.85.0 and `mastra` 1.40.1; you need `@mastra/core` 1.85.0 or later, the first release that includes herogpu.
 
-ZeroGPU needs no SDK here. Mastra already knows ZeroGPU's endpoint and models from models.dev, so all it needs is your key. Add a TypeScript config so imports with `.ts` extensions resolve:
+Herogpu needs no SDK here. Mastra already knows herogpu's endpoint and models from models.dev, so all it needs is your key. Add a TypeScript config so imports with `.ts` extensions resolve:
 
 ```json tsconfig.json
 {
@@ -77,15 +77,15 @@ ZeroGPU needs no SDK here. Mastra already knows ZeroGPU's endpoint and models fr
 }
 ```
 
-See the [Mastra integration guide](/integrations/mastra) for every way to configure a ZeroGPU model.
+See the [Mastra integration guide](/integrations/mastra) for every way to configure a herogpu model.
 
 ## 🔑 Setting Up API Keys
 
-You'll need to set up your API key for ZeroGPU. This ensures that Mastra can reach ZeroGPU's models securely. Open-Meteo is free and needs no key, so ZeroGPU's is the only one.
+You'll need to set up your API key for herogpu. This ensures that Mastra can reach herogpu's models securely. Open-Meteo is free and needs no key, so herogpu's is the only one.
 
-You can go to [here](https://platform.zerogpu.ai/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from herogpu. The key starts with `zgpu-api-`.
 
-Export it in the terminal you'll run Mastra from, under the name models.dev lists for ZeroGPU. Mastra picks it up automatically for every `zerogpu/*` model:
+Export it in the terminal you'll run Mastra from, under the name models.dev lists for herogpu. Mastra picks it up automatically for every `zerogpu/*` model:
 
 ```bash
 # Mastra reads this for every zerogpu/* model
@@ -96,13 +96,13 @@ Prefer a file? `mastra dev` also loads a `.env` file from the project root. Keep
 
 ```bash .env.example
 # Mastra picks this up automatically for every zerogpu/* model.
-# Get a key at https://platform.zerogpu.ai
+# Get a key at https://platform.herogpu.com
 ZEROGPU_API_KEY=your-api-key
 ```
 
-## 🗂️ Finding ZeroGPU on Models.dev and Mastra
+## 🗂️ Finding herogpu on Models.dev and Mastra
 
-Mastra doesn't ship a hand-written ZeroGPU integration. Its model router is generated from the models.dev catalog, so ZeroGPU's listing at [models.dev/providers/zerogpu](https://models.dev/providers/zerogpu/) is what puts ZeroGPU in Mastra. You can query the same entry Mastra reads:
+Mastra doesn't ship a hand-written herogpu integration. Its model router is generated from the models.dev catalog, so herogpu's listing at [models.dev/providers/zerogpu](https://models.dev/providers/zerogpu/) is what puts herogpu in Mastra. You can query the same entry Mastra reads:
 
 ```bash
 curl -s https://models.dev/api.json | jq '.zerogpu | {name, api, env, models: (.models | keys)}'
@@ -111,7 +111,7 @@ curl -s https://models.dev/api.json | jq '.zerogpu | {name, api, env, models: (.
 ```json
 {
   "name": "ZeroGPU",
-  "api": "https://api.zerogpu.ai/v1",
+  "api": "https://api.herogpu.com/v1",
   "env": [
     "ZEROGPU_API_KEY"
   ],
@@ -129,13 +129,13 @@ curl -s https://models.dev/api.json | jq '.zerogpu | {name, api, env, models: (.
 }
 ```
 
-Mastra publishes the result as its own [ZeroGPU provider page](https://mastra.ai/models/providers/zerogpu), with the same nine models. That's the whole integration: the endpoint Mastra will call, the variable it reads your key from, and the models you can name as `zerogpu/<model-id>`. You'll start on `deepseek-v4.1-flash`, listed at $0.30 per 1M input tokens and $1.20 per 1M output tokens, and switch to `gpt-5.6-luna` ($0.20 in, $1.20 out) later.
+Mastra publishes the result as its own [herogpu provider page](https://mastra.ai/models/providers/zerogpu), with the same nine models. That's the whole integration: the endpoint Mastra will call, the variable it reads your key from, and the models you can name as `zerogpu/<model-id>`. You'll start on `deepseek-v4.1-flash`, listed at $0.30 per 1M input tokens and $1.20 per 1M output tokens, and switch to `gpt-5.6-luna` ($0.20 in, $1.20 out) later.
 
-## 🔌 Access Tool-Calling Agents with ZeroGPU
+## 🔌 Access Tool-Calling Agents with herogpu
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will make one call to a Mastra agent on DeepSeek V4.1 Flash as an example.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will make one call to a Mastra agent on DeepSeek V4.1 Flash as an example.
 
-Create a throwaway `check.ts` in the project root. The only ZeroGPU-specific part is the `model` string:
+Create a throwaway `check.ts` in the project root. The only herogpu-specific part is the `model` string:
 
 ```typescript check.ts
 import { Agent } from '@mastra/core/agent';
@@ -159,13 +159,13 @@ npx tsx check.ts
 A waterproof rain jacket with a hood, since staying dry is the best way to stay warm on a wet trail.
 ```
 
-Behind that one line, Mastra found `zerogpu` in its registry, read `ZEROGPU_API_KEY`, and sent the request to `https://api.zerogpu.ai/v1/chat/completions`. You can delete `check.ts` now.
+Behind that one line, Mastra found `zerogpu` in its registry, read `ZEROGPU_API_KEY`, and sent the request to `https://api.herogpu.com/v1/chat/completions`. You can delete `check.ts` now.
 
-🎉 **ZeroGPU effortlessly plugs into Mastra straight from its models.dev listing, providing a one-line, no-package model provider for AI integration!**
+🎉 **herogpu effortlessly plugs into Mastra straight from its models.dev listing, providing a one-line, no-package model provider for AI integration!**
 
 ## 🏕️ Building the Trail Guide Agent with Mastra
 
-_This section builds a real agent with two tools and memory, runs it in Mastra Studio, and switches it to a second ZeroGPU model mid-chat. Every model call behind it runs on ZeroGPU._
+_This section builds a real agent with two tools and memory, runs it in Mastra Studio, and switches it to a second herogpu model mid-chat. Every model call behind it runs on herogpu._
 
 When you're done, the project looks like this:
 
@@ -291,7 +291,7 @@ export const searchProducts = createTool({
 
 ### Step 4: Create the agent
 
-Now the agent itself. The instructions tell it to check the forecast first, then search the catalog, and to answer in a fixed shape: one sentence about the weather, 3 to 4 products, and a total. The `model` line is the whole ZeroGPU integration:
+Now the agent itself. The instructions tell it to check the forecast first, then search the catalog, and to answer in a fixed shape: one sentence about the weather, 3 to 4 products, and a total. The `model` line is the whole herogpu integration:
 
 ```typescript src/mastra/agents/trail-guide.ts
 import { Agent } from '@mastra/core/agent';
@@ -317,7 +317,7 @@ export const trailGuide = new Agent({
 });
 ```
 
-DeepSeek V4.1 Flash is the model in Mastra's own ZeroGPU example, and it called both tools in every test run. `new Memory()` is what lets the agent handle a follow-up like "Keep it under $250" later on.
+DeepSeek V4.1 Flash is the model in Mastra's own herogpu example, and it called both tools in every test run. `new Memory()` is what lets the agent handle a follow-up like "Keep it under $250" later on.
 
 ### Step 5: Register the agent with Mastra
 
@@ -351,7 +351,7 @@ It's ready in about 2 seconds. The storage line is normal; it's LibSQL setting u
 
 ### Step 7: Look at the model picker
 
-Click the model name under the message box, **DeepSeek V4.1 Flash**. The list shows all nine ZeroGPU models, straight from models.dev, with ZeroGPU marked as connected because `ZEROGPU_API_KEY` is set. The other providers in the picker are the rest of Mastra's registry; they show as not connected until you set their keys. Click **DeepSeek V4.1 Flash** again to close the list.
+Click the model name under the message box, **DeepSeek V4.1 Flash**. The list shows all nine herogpu models, straight from models.dev, with herogpu marked as connected because `ZEROGPU_API_KEY` is set. The other providers in the picker are the rest of Mastra's registry; they show as not connected until you set their keys. Click **DeepSeek V4.1 Flash** again to close the list.
 
 ### Step 8: Ask for gear
 
@@ -395,7 +395,7 @@ Click the **GetForecast** row to open it. The input is what the model sent, and 
 }
 ```
 
-These are real tool calls with live weather data, decided and summarized by a model running on ZeroGPU. Click the row again to close it. The **SearchProducts** row works the same way and shows the catalog entries the agent chose from.
+These are real tool calls with live weather data, decided and summarized by a model running on herogpu. Click the row again to close it. The **SearchProducts** row works the same way and shows the catalog entries the agent chose from.
 
 ### Step 10: Switch models mid-chat
 
@@ -416,7 +416,7 @@ Here's a lighter list for tomorrow's showers:
 **Total: $238**
 ```
 
-The exact list changes from run to run; our test runs came back at $218 and $238, both under the budget. Switching models doesn't need a new key or any code change, because both are ZeroGPU models.
+The exact list changes from run to run; our test runs came back at $218 and $238, both under the budget. Switching models doesn't need a new key or any code change, because both are herogpu models.
 
 ### Step 11: Check the cost
 
@@ -445,17 +445,17 @@ npx tsx ask.ts
 
 You get the same two answers as in Studio. To restart the Studio demo with a clean chat, press **Ctrl + C** where `npm run dev` is running and start it again: the in-memory storage clears, and the agent is back on DeepSeek V4.1 Flash.
 
-🎉 From one model string, Mastra on ZeroGPU checked a live forecast, searched the shop's catalog, recommended grounded gear with a total, and then kept the conversation going on a second ZeroGPU model, in about 15 seconds per answer and for well under a cent. Your key is all Mastra needs, so any agent you build next can use any of ZeroGPU's nine models by name.
+🎉 From one model string, Mastra on herogpu checked a live forecast, searched the shop's catalog, recommended grounded gear with a total, and then kept the conversation going on a second herogpu model, in about 15 seconds per answer and for well under a cent. Your key is all Mastra needs, so any agent you build next can use any of herogpu's nine models by name.
 
 ## 🌟 Highlights
 
-This notebook has guided you through setting up and running a Mastra workflow with ZeroGPU for building a tool-calling gear assistant. You can adapt and expand this example for various other scenarios requiring agents that combine live data, your own catalog, and conversation memory to give grounded recommendations.
+This notebook has guided you through setting up and running a Mastra workflow with herogpu for building a tool-calling gear assistant. You can adapt and expand this example for various other scenarios requiring agents that combine live data, your own catalog, and conversation memory to give grounded recommendations.
 
 Key tools utilized in this notebook include:
 
 - **Mastra**: An open-source TypeScript framework for building AI agents and workflows, with tools, memory, and Mastra Studio for chatting with agents locally. Its model router generates its providers from models.dev, so `zerogpu/<model-id>` works with no extra setup. Here it runs the Trail Guide agent, its two tools, and the chat in Studio.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Mastra builds its model router from. ZeroGPU's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from in Studio.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Mastra builds its model router from. Herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from in Studio.
 - **Open-Meteo**: A free, open weather forecast API that needs no key. The agent's forecast tool calls it for a live 3-day forecast of wherever the customer is hiking.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring agents that combine live data, your own catalog, and conversation memory to give grounded recommendations.

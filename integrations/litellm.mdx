@@ -1,25 +1,25 @@
 ---
 title: "LiteLLM"
-description: "Call ZeroGPU's text generation models through LiteLLM's SDK and proxy with the native zerogpu/ route, with spend tracked per request."
+description: "Call herogpu's text generation models through LiteLLM's SDK and proxy with the native zerogpu/ route, with spend tracked per request."
 icon: "train"
 ---
 
-LiteLLM is an open-source AI gateway from BerriAI that puts more than a hundred model providers behind one OpenAI-format interface. It ships as a Python SDK (`litellm.completion()`, `litellm.responses()`, and friends) and as a self-hosted proxy server with virtual keys, budgets, spend logs, fallbacks, load balancing, and an Admin UI. Teams use it to swap or mix providers without touching application code, and to give every app and agent one governed endpoint to call. ZeroGPU is a first-class LiteLLM provider, so `zerogpu/<model>` works on every LiteLLM surface with pricing and capability flags built in.
+LiteLLM is an open-source AI gateway from BerriAI that puts more than a hundred model providers behind one OpenAI-format interface. It ships as a Python SDK (`litellm.completion()`, `litellm.responses()`, and friends) and as a self-hosted proxy server with virtual keys, budgets, spend logs, fallbacks, load balancing, and an Admin UI. Teams use it to swap or mix providers without touching application code, and to give every app and agent one governed endpoint to call. Herogpu is a first-class LiteLLM provider, so `zerogpu/<model>` works on every LiteLLM surface with pricing and capability flags built in.
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
-This guide covers LiteLLM's native `zerogpu/` provider route, for Python developers using the LiteLLM SDK and for platform teams running the LiteLLM proxy. You'll set your API key, make your first `zerogpu/` call, and then work through every surface LiteLLM exposes for ZeroGPU: chat completions, streaming, tool calling, structured output, reasoning effort, image input, the Responses API, Anthropic Messages, the proxy and Admin UI, routing and fallbacks, cost tracking, and model metadata. By the end you'll be able to put ZeroGPU behind a governed LiteLLM endpoint and route cheap, high-volume traffic to it while spend is tracked per request.
+This guide covers LiteLLM's native `zerogpu/` provider route, for Python developers using the LiteLLM SDK and for platform teams running the LiteLLM proxy. You'll set your API key, make your first `zerogpu/` call, and then work through every surface LiteLLM exposes for herogpu: chat completions, streaming, tool calling, structured output, reasoning effort, image input, the Responses API, Anthropic Messages, the proxy and Admin UI, routing and fallbacks, cost tracking, and model metadata. By the end you'll be able to put herogpu behind a governed LiteLLM endpoint and route cheap, high-volume traffic to it while spend is tracked per request.
 
 ## Cookbook
 
-For a runnable, real-world example, see [Build a Cost-Aware Inbound Lead Desk with LiteLLM and ZeroGPU](/cookbook/litellm-lead-qualification). It runs a "Contact sales" inbox through a LiteLLM Router that qualifies and extracts each lead on ZeroGPU with strict JSON schemas, drafts replies on ZeroGPU while escalating hot enterprise deals to a frontier model, and prices every call against a GPT-4.1 baseline. Check it out to see the Router, fallbacks, and cost tracking from this guide working together.
+For a runnable, real-world example, see [Build a Cost-Aware Inbound Lead Desk with LiteLLM and herogpu](/cookbook/litellm-lead-qualification). It runs a "Contact sales" inbox through a LiteLLM Router that qualifies and extracts each lead on herogpu with strict JSON schemas, drafts replies on herogpu while escalating hot enterprise deals to a frontier model, and prices every call against a GPT-4.1 baseline. Check it out to see the Router, fallbacks, and cost tracking from this guide working together.
 
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	ZeroGPU's small models.
+	Herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -32,19 +32,19 @@ Video walkthrough coming soon.
 
 - Python 3.10 or newer.
 - A LiteLLM release that includes the `zerogpu` provider (added in [BerriAI/litellm#43874](https://github.com/BerriAI/litellm/pull/43874)). Older releases reject `zerogpu/<model>` with `Invalid model name`.
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A herogpu [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - A text generation model from the [model catalog](/docs/model-catalog). This guide uses `gpt-oss-120b`.
 
-### Get your ZeroGPU API key
+### Get your herogpu API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [herogpu dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`) and export it. LiteLLM reads `ZEROGPU_API_KEY` automatically.
 
 ```bash
 export ZEROGPU_API_KEY="zgpu-api-..."
-# Optional. Defaults to https://api.zerogpu.ai/v1
-export ZEROGPU_API_BASE="https://api.zerogpu.ai/v1"
+# Optional. Defaults to https://api.herogpu.com/v1
+export ZEROGPU_API_BASE="https://api.herogpu.com/v1"
 ```
 
 ### Install LiteLLM
@@ -68,7 +68,7 @@ import os
 from litellm import completion
 
 os.environ["ZEROGPU_API_KEY"] = "zgpu-api-..."
-os.environ["ZEROGPU_API_BASE"] = "https://api.zerogpu.ai/v1"  # optional, this is the default
+os.environ["ZEROGPU_API_BASE"] = "https://api.herogpu.com/v1"  # optional, this is the default
 
 response = completion(
     model="zerogpu/gpt-oss-120b",
@@ -100,15 +100,15 @@ print(response._hidden_params["response_cost"])
 }
 ```
 
-The `zerogpu/` prefix tells LiteLLM which provider to use. LiteLLM strips it before the request leaves, so ZeroGPU receives `gpt-oss-120b`, and prices the call from its own cost map. The cost for this call is `72 x $0.15/1M + 35 x $0.60/1M = $0.0000318`.
+The `zerogpu/` prefix tells LiteLLM which provider to use. LiteLLM strips it before the request leaves, so herogpu receives `gpt-oss-120b`, and prices the call from its own cost map. The cost for this call is `72 x $0.15/1M + 35 x $0.60/1M = $0.0000318`.
 
 ## Usage
 
-Every section below follows the same shape: what the surface does, which ZeroGPU endpoint it hits, its parameters, a runnable example, and the response you get back.
+Every section below follows the same shape: what the surface does, which herogpu endpoint it hits, its parameters, a runnable example, and the response you get back.
 
 ### The `zerogpu/` route and supported models
 
-LiteLLM registers `zerogpu` as an OpenAI-compatible provider at `https://api.zerogpu.ai/v1`. It sends chat calls to ZeroGPU's `/chat/completions`, Responses calls to ZeroGPU's native `/responses`, and Anthropic Messages calls through its own Messages-to-chat bridge. The route covers ZeroGPU's text generation models. ZeroGPU's classification, extraction, moderation, embedding, and audio models are not part of the LiteLLM route; call those through the [ZeroGPU API](/api-reference/responses) or an [official SDK](/integrations/sdk/python).
+LiteLLM registers `zerogpu` as an OpenAI-compatible provider at `https://api.herogpu.com/v1`. It sends chat calls to herogpu's `/chat/completions`, Responses calls to herogpu's native `/responses`, and Anthropic Messages calls through its own Messages-to-chat bridge. The route covers herogpu's text generation models. Herogpu's classification, extraction, moderation, embedding, and audio models are not part of the LiteLLM route; call those through the [herogpu API](/api-reference/responses) or an [official SDK](/integrations/sdk/python).
 
 These 13 models ship in LiteLLM's model cost map with pricing and capability flags:
 
@@ -128,18 +128,18 @@ These 13 models ship in LiteLLM's model cost map with pricing and capability fla
 | `zerogpu/qwen3-30b-a3b-fp8` | 32,768 | 16,384 | $0.10 | $0.45 | $0.05 | Yes | Yes | |
 | `zerogpu/qwen3.6-35b-a3b` | 262,144 | 16,384 | $0.20 | $1.50 | $0.20 | Yes | Yes | Yes |
 
-"Tools and JSON schema" means LiteLLM flags the model for `tools`, `tool_choice`, and a `json_schema` `response_format`. The limits are the ones LiteLLM enforces for pre-call checks. The [model catalog](/docs/model-catalog) is the source of truth for ZeroGPU pricing; LiteLLM's cost map is updated separately, so see [Troubleshooting](#troubleshooting) if the two drift.
+"Tools and JSON schema" means LiteLLM flags the model for `tools`, `tool_choice`, and a `json_schema` `response_format`. The limits are the ones LiteLLM enforces for pre-call checks. The [model catalog](/docs/model-catalog) is the source of truth for herogpu pricing; LiteLLM's cost map is updated separately, so see [Troubleshooting](#troubleshooting) if the two drift.
 
 Model IDs are case-sensitive. `zerogpu/LFM2.5-1.2B-Instruct` works; `zerogpu/lfm2.5-1.2b-instruct` does not.
 
 ### Credentials and configuration
 
-LiteLLM resolves ZeroGPU credentials in this order: a per-call argument, then the environment variable, then the default.
+LiteLLM resolves herogpu credentials in this order: a per-call argument, then the environment variable, then the default.
 
 | Setting | Per-call argument | Environment variable | Proxy `litellm_params` key | Required | Default |
 |---|---|---|---|---|---|
 | API key | `api_key` | `ZEROGPU_API_KEY` | `api_key` | Yes | none |
-| API base | `api_base` | `ZEROGPU_API_BASE` | `api_base` | No | `https://api.zerogpu.ai/v1` |
+| API base | `api_base` | `ZEROGPU_API_BASE` | `api_base` | No | `https://api.herogpu.com/v1` |
 | Project scope | `extra_headers={"x-project-id": ...}` | none | `extra_headers` | No | none |
 
 ```python
@@ -149,7 +149,7 @@ response = completion(
     model="zerogpu/gpt-6-luna",
     messages=[{"role": "user", "content": "Hello"}],
     api_key="zgpu-api-...",
-    api_base="https://api.zerogpu.ai/v1",
+    api_base="https://api.herogpu.com/v1",
     extra_headers={"x-project-id": "your-project-id"},
 )
 ```
@@ -158,7 +158,7 @@ Passing `api_base` keeps the provider identity and pricing. Only the `zerogpu/` 
 
 ### `completion()` and `acompletion()`
 
-The core chat entry point. Hits ZeroGPU's `POST /v1/chat/completions` with any model from the table above. `acompletion()` is the async twin with the same arguments.
+The core chat entry point. Hits herogpu's `POST /v1/chat/completions` with any model from the table above. `acompletion()` is the async twin with the same arguments.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -237,7 +237,7 @@ Each chunk is a `ModelResponseStream` with `object: "chat.completion.chunk"` and
 
 ### Tool calling
 
-Pass OpenAI-format `tools` and an optional `tool_choice` to any model flagged for tools in the [model table](#the-zerogpu-route-and-supported-models). LiteLLM forwards them unchanged to ZeroGPU's chat completions endpoint.
+Pass OpenAI-format `tools` and an optional `tool_choice` to any model flagged for tools in the [model table](#the-zerogpu-route-and-supported-models). LiteLLM forwards them unchanged to herogpu's chat completions endpoint.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -342,7 +342,7 @@ You can also pass a Pydantic model class as `response_format`, and LiteLLM conve
 
 ### Reasoning effort
 
-`reasoning_effort` controls how long a reasoning model thinks before answering. LiteLLM forwards it only to ZeroGPU models flagged `supports_reasoning`: `deepseek-v4.1-flash`, `glm-5.3-flash`, `gpt-5.4-nano`, `gpt-5.6-luna`, `gpt-6-luna`, `gpt-oss-120b`, `qwen3-30b-a3b-fp8`, and `qwen3.6-35b-a3b`. The others, `gpt-4.1-mini`, both Llama models, and both LFM2.5 models, reject it with a 400.
+`reasoning_effort` controls how long a reasoning model thinks before answering. LiteLLM forwards it only to herogpu models flagged `supports_reasoning`: `deepseek-v4.1-flash`, `glm-5.3-flash`, `gpt-5.4-nano`, `gpt-5.6-luna`, `gpt-6-luna`, `gpt-oss-120b`, `qwen3-30b-a3b-fp8`, and `qwen3.6-35b-a3b`. The others, `gpt-4.1-mini`, both Llama models, and both LFM2.5 models, reject it with a 400.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -397,7 +397,7 @@ Response: a normal chat completion. Image tokens are billed as input tokens. Che
 
 ### `responses()`
 
-LiteLLM's Responses API entry point. For `zerogpu/` models it calls ZeroGPU's own `POST /v1/responses` natively rather than going through the chat completions bridge, so reasoning items and output items come back exactly as ZeroGPU returns them.
+LiteLLM's Responses API entry point. For `zerogpu/` models it calls herogpu's own `POST /v1/responses` natively rather than going through the chat completions bridge, so reasoning items and output items come back exactly as herogpu returns them.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -440,14 +440,14 @@ for event in stream:
 ```
 
 <Note>
-	Most ZeroGPU models ignore `previous_response_id`. To continue a
+	Most herogpu models ignore `previous_response_id`. To continue a
 	conversation, send the earlier turns again in `input` rather than relying on
 	server-side state.
 </Note>
 
 ### Anthropic Messages
 
-LiteLLM translates Anthropic Messages-shaped requests into ZeroGPU chat completions, so clients written for the Anthropic SDK can call ZeroGPU models without changes. In the SDK, use `litellm.anthropic.messages.acreate()`; on the proxy, use `POST /v1/messages`.
+LiteLLM translates Anthropic Messages-shaped requests into herogpu chat completions, so clients written for the Anthropic SDK can call herogpu models without changes. In the SDK, use `litellm.anthropic.messages.acreate()`; on the proxy, use `POST /v1/messages`.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -489,7 +489,7 @@ Response: an Anthropic-format message.
 
 ### LiteLLM Proxy
 
-The proxy puts ZeroGPU behind one OpenAI-compatible (and Anthropic-compatible) endpoint with virtual keys, budgets, and spend logs. Add ZeroGPU deployments to `config.yaml`:
+The proxy puts herogpu behind one OpenAI-compatible (and Anthropic-compatible) endpoint with virtual keys, budgets, and spend logs. Add herogpu deployments to `config.yaml`:
 
 ```yaml
 model_list:
@@ -499,7 +499,7 @@ model_list:
       model: zerogpu/gpt-oss-120b
       api_key: os.environ/ZEROGPU_API_KEY
 
-  # Every ZeroGPU model, called as zerogpu/<model-id>
+  # Every herogpu model, called as zerogpu/<model-id>
   - model_name: zerogpu/*
     litellm_params:
       model: zerogpu/*
@@ -510,7 +510,7 @@ model_list:
     litellm_params:
       model: zerogpu/gpt-6-luna
       api_key: os.environ/ZEROGPU_API_KEY
-      api_base: https://api.zerogpu.ai/v1
+      api_base: https://api.herogpu.com/v1
       extra_headers:
         x-project-id: os.environ/ZEROGPU_PROJECT_ID
 
@@ -525,7 +525,7 @@ general_settings:
 |---|---|---|---|
 | `model` | Yes | none | `zerogpu/<model-id>` or `zerogpu/*`. |
 | `api_key` | No | `ZEROGPU_API_KEY` | Use `os.environ/VAR` to read from the environment. If omitted, the proxy falls back to `ZEROGPU_API_KEY`. |
-| `api_base` | No | `https://api.zerogpu.ai/v1` | Override the endpoint. Keeps provider identity and pricing. |
+| `api_base` | No | `https://api.herogpu.com/v1` | Override the endpoint. Keeps provider identity and pricing. |
 | `extra_headers` | No | none | Extra headers on every upstream call, such as `x-project-id`. |
 | `input_cost_per_token`, `output_cost_per_token` | No | cost map | Override LiteLLM's pricing for this deployment. |
 | `rpm`, `tpm` | No | none | Per-deployment limits used by the router. |
@@ -597,20 +597,20 @@ x-litellm-response-cost: 3.18e-05
 
 ### Admin UI
 
-You can add ZeroGPU without editing `config.yaml`. Open the proxy's Admin UI at `http://localhost:4000/ui`, go to **Models**, then **Add Model**, and type "zero" into **Provider** to select **ZeroGPU**. Pick one or more of the 13 `zerogpu/` models, paste your key into **API Key**, and save.
+You can add herogpu without editing `config.yaml`. Open the proxy's Admin UI at `http://localhost:4000/ui`, go to **Models**, then **Add Model**, and type "zero" into **Provider** to select **ZeroGPU**. Pick one or more of the 13 `zerogpu/` models, paste your key into **API Key**, and save.
 
 | Field | Required | Default | Description |
 |---|---|---|---|
-| Provider | Yes | none | ZeroGPU. |
+| Provider | Yes | none | Herogpu. |
 | LiteLLM model name | Yes | `zerogpu/gpt-oss-120b` | One or more `zerogpu/` models, or a wildcard. |
 | API Key | Yes | none | Your `zgpu-api-` key. Stored encrypted in the proxy database. |
-| API Base | No | `https://api.zerogpu.ai/v1` | Leave blank unless you use a custom endpoint. |
+| API Base | No | `https://api.herogpu.com/v1` | Leave blank unless you use a custom endpoint. |
 
 Models added in the UI need the proxy to run with a database (`DATABASE_URL`).
 
 ### Router, fallbacks, and load balancing
 
-`litellm.Router` (and the proxy's `router_settings`) groups deployments under one `model_name`, retries, and falls back to another group when a call fails. Use it to send traffic to ZeroGPU first and keep a frontier model as the safety net.
+`litellm.Router` (and the proxy's `router_settings`) groups deployments under one `model_name`, retries, and falls back to another group when a call fails. Use it to send traffic to herogpu first and keep a frontier model as the safety net.
 
 | Router argument | Required | Default | Description |
 |---|---|---|---|
@@ -667,7 +667,7 @@ Response: a normal completion. `response.model` tells you which deployment actua
 
 ### Cost tracking
 
-Every `zerogpu/` model is in LiteLLM's cost map, so spend is computed per request with no extra setup. When ZeroGPU reports cached prompt tokens in `prompt_tokens_details.cached_tokens`, LiteLLM bills those at the cache read rate and the rest of the prompt at the input rate.
+Every `zerogpu/` model is in LiteLLM's cost map, so spend is computed per request with no extra setup. When herogpu reports cached prompt tokens in `prompt_tokens_details.cached_tokens`, LiteLLM bills those at the cache read rate and the rest of the prompt at the input rate.
 
 | Where | How to read it |
 |---|---|
@@ -690,7 +690,7 @@ print(f"Request cost: ${response._hidden_params['response_cost']}")
 print(f"Recomputed:   ${litellm.completion_cost(completion_response=response)}")
 ```
 
-A spend log row for a ZeroGPU call:
+A spend log row for a herogpu call:
 
 ```json
 {
@@ -728,13 +728,13 @@ print(litellm.supports_vision(model="zerogpu/qwen3.6-35b-a3b"))   # True
 
 ### Patterns and recipes
 
-**Cheap first, frontier as the safety net.** Put a ZeroGPU model in front of a frontier model with Router `fallbacks`. Most traffic resolves on ZeroGPU at a fraction of the cost, and anything that errors or times out still gets an answer. Watch `response.model` (or the spend logs, grouped by provider) to see the real split and decide whether the fallback is earning its keep.
+**Cheap first, frontier as the safety net.** Put a herogpu model in front of a frontier model with Router `fallbacks`. Most traffic resolves on herogpu at a fraction of the cost, and anything that errors or times out still gets an answer. Watch `response.model` (or the spend logs, grouped by provider) to see the real split and decide whether the fallback is earning its keep.
 
 **One alias, many capabilities.** Expose a `zerogpu/*` wildcard on the proxy and set `litellm_settings.drop_params: true`. Clients can then send `reasoning_effort` to any model without knowing which ones support it; LiteLLM forwards it to the eight reasoning models and drops it for the rest instead of returning 400s.
 
 **Structured extraction on a small model.** For "pull these fields out of this text" jobs, use `response_format` with a strict `json_schema` on `gpt-6-luna` or `qwen3.6-35b-a3b` rather than asking a large model for prose and parsing it. Check `litellm.supports_response_schema()` in shared code so a misconfigured model fails fast instead of returning unparseable text.
 
-**Budgeted keys per team or agent.** With the proxy running against a database, mint a virtual key that can only call ZeroGPU models and stops at a budget. Each agent or team gets its own spend line, all priced from the `zerogpu/` cost map:
+**Budgeted keys per team or agent.** With the proxy running against a database, mint a virtual key that can only call herogpu models and stops at a budget. Each agent or team gets its own spend line, all priced from the `zerogpu/` cost map:
 
 ```bash
 curl -X POST http://localhost:4000/key/generate \
@@ -745,7 +745,7 @@ curl -X POST http://localhost:4000/key/generate \
 
 ### At a glance
 
-| Task | Entry point | Endpoint on ZeroGPU |
+| Task | Entry point | Endpoint on herogpu |
 |---|---|---|
 | Chat | `litellm.completion(model="zerogpu/...")` | `/v1/chat/completions` |
 | Async chat | `litellm.acompletion(...)` | `/v1/chat/completions` |
@@ -757,7 +757,7 @@ curl -X POST http://localhost:4000/key/generate \
 | Responses API | `litellm.responses(...)` | `/v1/responses` (native) |
 | Anthropic Messages | `litellm.anthropic.messages.acreate(...)`, proxy `/v1/messages` | `/v1/chat/completions` (bridged) |
 | Proxy deployment | `model_list` entry with `model: zerogpu/...` | depends on call |
-| Admin UI | Models, Add Model, Provider: ZeroGPU | depends on call |
+| Admin UI | Models, Add Model, Provider: herogpu | depends on call |
 | Routing and fallbacks | `litellm.Router`, proxy `router_settings` | depends on call |
 | Cost | `_hidden_params["response_cost"]`, `x-litellm-response-cost` | none |
 | Model metadata | `litellm.get_model_info(...)`, `supports_*` helpers | none |
@@ -772,17 +772,17 @@ curl -X POST http://localhost:4000/key/generate \
 
 **`reasoning_effort` returns 400 on some models.** `gpt-4.1-mini`, the Llama models, and the LFM2.5 models don't support it. Pass `drop_params=True` on the call, or set `litellm_settings.drop_params: true` on the proxy.
 
-**`verbosity` is rejected, or `temperature` is not dropped, on `gpt-5.4-nano`, `gpt-5.6-luna`, or `gpt-6-luna`.** LiteLLM doesn't yet apply its GPT-5 parameter rules to these ZeroGPU models. Omit `verbosity`, and leave `temperature` at its default on these models until a LiteLLM release fixes it.
+**`verbosity` is rejected, or `temperature` is not dropped, on `gpt-5.4-nano`, `gpt-5.6-luna`, or `gpt-6-luna`.** LiteLLM doesn't yet apply its GPT-5 parameter rules to these herogpu models. Omit `verbosity`, and leave `temperature` at its default on these models until a LiteLLM release fixes it.
 
-**Spend shows `$0`, `unknown-model`, or an empty provider.** The deployment points at ZeroGPU with `api_base` but without the `zerogpu/` prefix (for example `model: gpt-5.6-luna` or `model: openai/gpt-5.6-luna`), so LiteLLM treats it as generic OpenAI and has no price for it. Change `model` to `zerogpu/<model-id>`.
+**Spend shows `$0`, `unknown-model`, or an empty provider.** The deployment points at herogpu with `api_base` but without the `zerogpu/` prefix (for example `model: gpt-5.6-luna` or `model: openai/gpt-5.6-luna`), so LiteLLM treats it as generic OpenAI and has no price for it. Change `model` to `zerogpu/<model-id>`.
 
-**Prices in LiteLLM no longer match the ZeroGPU catalog.** LiteLLM's cost map is updated separately from ZeroGPU's pricing. Set `input_cost_per_token` and `output_cost_per_token` in that deployment's `litellm_params` to the current [model catalog](/docs/model-catalog) rates until the cost map catches up.
+**Prices in LiteLLM no longer match the herogpu catalog.** LiteLLM's cost map is updated separately from herogpu's pricing. Set `input_cost_per_token` and `output_cost_per_token` in that deployment's `litellm_params` to the current [model catalog](/docs/model-catalog) rates until the cost map catches up.
 
 **`ContextWindowExceededError` with `enable_pre_call_checks`.** LiteLLM checks the prompt against the model's `max_input_tokens` before calling. Move to a larger-window model such as `deepseek-v4.1-flash` or `glm-5.3-flash`, or add `context_window_fallbacks` so long prompts reroute automatically.
 
-**Embeddings or image generation fail on `zerogpu/`.** The LiteLLM route covers text generation only. `litellm.embedding(model="zerogpu/...")` returns 400 before any upstream call, and image generation returns 404. Call ZeroGPU's [embeddings](/api-reference/embeddings) and task endpoints directly instead.
+**Embeddings or image generation fail on `zerogpu/`.** The LiteLLM route covers text generation only. `litellm.embedding(model="zerogpu/...")` returns 400 before any upstream call, and image generation returns 404. Call herogpu's [embeddings](/api-reference/embeddings) and task endpoints directly instead.
 
-**A multi-turn Responses conversation forgets earlier turns.** Most ZeroGPU models ignore `previous_response_id`. Resend the earlier turns in `input` on each call.
+**A multi-turn Responses conversation forgets earlier turns.** Most herogpu models ignore `previous_response_id`. Resend the earlier turns in `input` on each call.
 
 **Parallel tool calls on `llama-3.1-8b-instruct-fast` share one `id`.** Matching tool results back to calls then fails. Pass `parallel_tool_calls=False`, or use `gpt-6-luna` or `qwen3.6-35b-a3b` for multi-tool turns.
 
@@ -790,11 +790,11 @@ curl -X POST http://localhost:4000/key/generate \
 
 ## Conclusion
 
-LiteLLM gives every app and agent in your stack one governed endpoint, and its native `zerogpu/` route means ZeroGPU's small and nano models sit behind that endpoint with pricing, capability flags, and spend tracking already in place. Route the high-volume, purpose-specific calls to ZeroGPU, keep a frontier model as a fallback for the rest, and let the spend logs show you what each request actually cost.
+LiteLLM gives every app and agent in your stack one governed endpoint, and its native `zerogpu/` route means herogpu's small and nano models sit behind that endpoint with pricing, capability flags, and spend tracking already in place. Route the high-volume, purpose-specific calls to herogpu, keep a frontier model as a fallback for the rest, and let the spend logs show you what each request actually cost.
 
 <CardGroup cols={2}>
 	<Card title="Model Catalog" icon="layer-group" href="/docs/model-catalog">
-		Browse every model available on ZeroGPU and pick the best fit.
+		Browse every model available on herogpu and pick the best fit.
 	</Card>
 	<Card title="API Reference" icon="code" href="/api-reference/chat-completions">
 		Explore the OpenAI-compatible chat completions endpoint LiteLLM calls.

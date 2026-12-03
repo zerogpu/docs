@@ -1,25 +1,25 @@
 ---
 title: "Kilo CLI"
-description: "Connect ZeroGPU in Kilo CLI with /connect or kilo auth login, pick any of its models.dev-listed models in /models, and run the open-source coding agent on ZeroGPU from the terminal, scripts, and CI."
+description: "Connect herogpu in Kilo CLI with /connect or kilo auth login, pick any of its models.dev-listed models in /models, and run the open-source coding agent on herogpu from the terminal, scripts, and CI."
 icon: "code"
 ---
 
-Kilo CLI is the terminal edition of Kilo Code, an open-source (MIT) coding agent that also ships as VS Code and JetBrains extensions. It's a fork of OpenCode, with a full-screen terminal interface, a `kilo run` command for scripts and CI, five built-in agents (Code, Ask, Plan, Debug, and Orchestrator), and support for skills, commands, MCP servers, and plugins. Kilo builds its provider and model list from the [models.dev](/integrations/models-dev) catalog, which it caches locally and refreshes in the background, so every provider listed there shows up in `/connect` and `/models` without extra configuration. ZeroGPU is listed on models.dev, which means you can run Kilo on ZeroGPU's models with nothing but an API key.
+Kilo CLI is the terminal edition of Kilo Code, an open-source (MIT) coding agent that also ships as VS Code and JetBrains extensions. It's a fork of OpenCode, with a full-screen terminal interface, a `kilo run` command for scripts and CI, five built-in agents (Code, Ask, Plan, Debug, and Orchestrator), and support for skills, commands, MCP servers, and plugins. Kilo builds its provider and model list from the [models.dev](/integrations/models-dev) catalog, which it caches locally and refreshes in the background, so every provider listed there shows up in `/connect` and `/models` without extra configuration. Herogpu is listed on models.dev, which means you can run Kilo on herogpu's models with nothing but an API key.
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
-This guide covers running Kilo CLI on ZeroGPU, for developers who want a low-cost model provider behind their coding agent. You'll connect your ZeroGPU key, pick a ZeroGPU model, and run your first prompt, then work through every surface Kilo exposes for a provider: `/connect` and `kilo auth`, the `ZEROGPU_API_KEY` variable, `/models` and `kilo models`, `kilo run`, `kilo roll-call`, `kilo stats`, the default model, per-agent models, reasoning variants, provider overrides and filters, and adding ZeroGPU models that models.dev doesn't list yet. Every command, flag, and config key here was checked against Kilo CLI 7.8.32. By the end you'll have Kilo building features on ZeroGPU for about a cent each.
+This guide covers running Kilo CLI on herogpu, for developers who want a low-cost model provider behind their coding agent. You'll connect your herogpu key, pick a herogpu model, and run your first prompt, then work through every surface Kilo exposes for a provider: `/connect` and `kilo auth`, the `ZEROGPU_API_KEY` variable, `/models` and `kilo models`, `kilo run`, `kilo roll-call`, `kilo stats`, the default model, per-agent models, reasoning variants, provider overrides and filters, and adding herogpu models that models.dev doesn't list yet. Every command, flag, and config key here was checked against Kilo CLI 7.8.32. By the end you'll have Kilo building features on herogpu for about a cent each.
 
 ## Cookbook
 
-For a runnable, real-world example, see [Build a Movie Watchlist with Kilo CLI and ZeroGPU](/cookbook/kilo-movie-watchlist). It connects ZeroGPU in Kilo with `/connect`, picks DeepSeek V4.1 Flash, and has the agent build a complete watchlist feature for a React movie app (save and remove films, a live count, a saved-films view, and persistence across refreshes) across four files in about 23 seconds, for \$0.0056. Check it out to see `/connect`, `/models`, and a real multi-file agent run end to end.
+For a runnable, real-world example, see [Build a Movie Watchlist with Kilo CLI and herogpu](/cookbook/kilo-movie-watchlist). It connects herogpu in Kilo with `/connect`, picks DeepSeek V4.1 Flash, and has the agent build a complete watchlist feature for a React movie app (save and remove films, a live count, a saved-films view, and persistence across refreshes) across four files in about 23 seconds, for \$0.0056. Check it out to see `/connect`, `/models`, and a real multi-file agent run end to end.
 
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	ZeroGPU's small models.
+	Herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -30,16 +30,16 @@ For a runnable, real-world example, see [Build a Movie Watchlist with Kilo CLI a
 
 ### Prerequisites
 
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A herogpu [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - Kilo CLI. This guide was tested with version 7.8.32.
 - A project directory to run Kilo in, ideally a git repository so you can review and undo the agent's changes.
 - A chat model from the [model catalog](/docs/model-catalog). This guide uses `deepseek-v4.1-flash`, which built every feature cleanly in our tests.
 
-### Get your ZeroGPU API key
+### Get your herogpu API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [herogpu dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
-3. Copy the key (starts with `zgpu-api-`). You'll paste it into `/connect` or `kilo auth login`, or export it as `ZEROGPU_API_KEY`, the variable models.dev lists for ZeroGPU.
+3. Copy the key (starts with `zgpu-api-`). You'll paste it into `/connect` or `kilo auth login`, or export it as `ZEROGPU_API_KEY`, the variable models.dev lists for herogpu.
 
 ```bash
 export ZEROGPU_API_KEY="zgpu-api-..."
@@ -71,7 +71,7 @@ kilo --version
 
 ### Your first request
 
-Start Kilo in your project, connect ZeroGPU, and pick a model. This is the flow from the video:
+Start Kilo in your project, connect herogpu, and pick a model. This is the flow from the video:
 
 ```bash
 cd your-project
@@ -88,7 +88,7 @@ Type `zero`, press **Enter** on **ZeroGPU**, paste your key, and press **Enter**
 /models
 ```
 
-Type `zerogpu` to list ZeroGPU's nine models, pick **DeepSeek V4.1 Flash**, and press **Enter** on **Default** when Kilo asks for a variant. The footer under the input box now reads `Code · DeepSeek V4.1 Flash ZeroGPU`. Type a prompt and press **Enter**.
+Type `zerogpu` to list herogpu's nine models, pick **DeepSeek V4.1 Flash**, and press **Enter** on **Default** when Kilo asks for a variant. The footer under the input box now reads `Code · DeepSeek V4.1 Flash ZeroGPU`. Type a prompt and press **Enter**.
 
 To check the connection from a shell without opening the interface:
 
@@ -102,25 +102,25 @@ kilo run --model zerogpu/deepseek-v4.1-flash "Reply with the word ok"
 ok
 ```
 
-Prefer not to store the key? Export `ZEROGPU_API_KEY` and start Kilo from the same shell. Kilo reads the variable from its own environment, so there's no background server to restart. Either way, Kilo sends requests to `https://api.zerogpu.ai/v1`, the endpoint models.dev lists for ZeroGPU.
+Prefer not to store the key? Export `ZEROGPU_API_KEY` and start Kilo from the same shell. Kilo reads the variable from its own environment, so there's no background server to restart. Either way, Kilo sends requests to `https://api.herogpu.com/v1`, the endpoint models.dev lists for herogpu.
 
 ## Usage
 
-Every section below follows the same shape: what the surface does, what it reads or calls on ZeroGPU, its parameters, a runnable example, and what you get back.
+Every section below follows the same shape: what the surface does, what it reads or calls on herogpu, its parameters, a runnable example, and what you get back.
 
-### How Kilo finds ZeroGPU
+### How Kilo finds herogpu
 
-Kilo builds its provider list from the models.dev catalog, which it caches at `~/.cache/kilo/models.json` and refreshes in the background. ZeroGPU's listing gives Kilo everything it needs, so there's no provider block to write:
+Kilo builds its provider list from the models.dev catalog, which it caches at `~/.cache/kilo/models.json` and refreshes in the background. Herogpu's listing gives Kilo everything it needs, so there's no provider block to write:
 
-| Catalog field | ZeroGPU value | How Kilo uses it |
+| Catalog field | Herogpu value | How Kilo uses it |
 |---|---|---|
 | Provider ID | `zerogpu` | Prefix in model references, such as `zerogpu/deepseek-v4.1-flash`. |
 | Name | `ZeroGPU` | Label in `/connect`, `/models`, and the footer. |
-| Endpoint | `https://api.zerogpu.ai/v1` | Base URL for every request. |
+| Endpoint | `https://api.herogpu.com/v1` | Base URL for every request. |
 | Key variable | `ZEROGPU_API_KEY` | Environment variable Kilo checks for a key. |
-| Runtime package | `@ai-sdk/openai-compatible` | Sends OpenAI-format chat completions to ZeroGPU. |
+| Runtime package | `@ai-sdk/openai-compatible` | Sends OpenAI-format chat completions to herogpu. |
 
-These nine ZeroGPU models appear in `/models`. Prices are USD per 1M tokens, and variants are explained in [Reasoning variants](#reasoning-variants).
+These nine herogpu models appear in `/models`. Prices are USD per 1M tokens, and variants are explained in [Reasoning variants](#reasoning-variants).
 
 | Model reference | Context | Max output | Input | Output | Cached input | Variants |
 |---|---:|---:|---:|---:|---:|---|
@@ -134,11 +134,11 @@ These nine ZeroGPU models appear in `/models`. Prices are USD per 1M tokens, and
 | `zerogpu/qwen3-30b-a3b-fp8` | 32,768 | 16,384 | \$0.10 | \$0.45 | n/a | n/a |
 | `zerogpu/qwen3.6-35b-a3b` | 262,144 | 16,384 | \$0.20 | \$1.50 | \$0.20 | n/a |
 
-All nine support tool calling, which Kilo needs to read files, edit code, and run commands, and all nine answered a [`kilo roll-call`](#kilo-roll-call) in 1.1 to 3.9 seconds. For input types and the full metadata, see the [Models.dev integration guide](/integrations/models-dev). ZeroGPU models that models.dev doesn't list yet can be added by hand; see [Add unlisted ZeroGPU models](#add-unlisted-zerogpu-models).
+All nine support tool calling, which Kilo needs to read files, edit code, and run commands, and all nine answered a [`kilo roll-call`](#kilo-roll-call) in 1.1 to 3.9 seconds. For input types and the full metadata, see the [Models.dev integration guide](/integrations/models-dev). Herogpu models that models.dev doesn't list yet can be added by hand; see [Add unlisted herogpu models](#add-unlisted-herogpu-models).
 
 ### `/connect`
 
-Connects ZeroGPU and stores your API key in Kilo's credential file, from inside the interactive interface.
+Connects herogpu and stores your API key in Kilo's credential file, from inside the interactive interface.
 
 | Input | Required | Default | Description |
 |---|---|---|---|
@@ -149,7 +149,7 @@ Connects ZeroGPU and stores your API key in Kilo's credential file, from inside 
 /connect
 ```
 
-Response: the key is saved to `~/.local/share/kilo/auth.json`, and ZeroGPU's models appear in `/models` right away. The next time you open `/connect`, ZeroGPU carries a ✓ like your other connected providers. Every Kilo session on your machine shares the stored key, so you only connect once.
+Response: the key is saved to `~/.local/share/kilo/auth.json`, and herogpu's models appear in `/models` right away. The next time you open `/connect`, herogpu carries a ✓ like your other connected providers. Every Kilo session on your machine shares the stored key, so you only connect once.
 
 ### `kilo auth`
 
@@ -174,7 +174,7 @@ kilo auth login --provider zerogpu
 └  Done
 ```
 
-Check where Kilo is getting its ZeroGPU key:
+Check where Kilo is getting its herogpu key:
 
 ```bash
 kilo auth list
@@ -194,7 +194,7 @@ kilo auth list
 └  1 environment variable
 ```
 
-`Credentials` lists keys stored with `/connect` or `auth login`, and `Environment` lists keys Kilo found in its environment. To remove a stored ZeroGPU key:
+`Credentials` lists keys stored with `/connect` or `auth login`, and `Environment` lists keys Kilo found in its environment. To remove a stored herogpu key:
 
 ```bash
 kilo auth logout zerogpu
@@ -208,7 +208,7 @@ kilo auth logout zerogpu
 
 ### `ZEROGPU_API_KEY`
 
-Uses a ZeroGPU key without storing it. Kilo reads the variable from the environment of the process you start, whether that's the interactive interface or `kilo run`, so it works for CI and for anyone who keeps keys in a secrets manager.
+Uses a herogpu key without storing it. Kilo reads the variable from the environment of the process you start, whether that's the interactive interface or `kilo run`, so it works for CI and for anyone who keeps keys in a secrets manager.
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
@@ -219,15 +219,15 @@ export ZEROGPU_API_KEY="zgpu-api-..."
 kilo run --model zerogpu/deepseek-v4.1-flash "Reply with the word ok"
 ```
 
-Response: the run uses the exported key, and `kilo auth list` shows ZeroGPU under `Environment`. A Kilo window that was already open before you exported the variable doesn't see it; quit and start `kilo` again from the same shell.
+Response: the run uses the exported key, and `kilo auth list` shows herogpu under `Environment`. A Kilo window that was already open before you exported the variable doesn't see it; quit and start `kilo` again from the same shell.
 
 ### `/models`
 
-Picks the model for the current agent. Once ZeroGPU is connected, its nine models appear under a **ZeroGPU** header, and a panel on the right shows the highlighted model's provider, prices per 1M tokens (input, output, and cached), context window, and whether it reasons.
+Picks the model for the current agent. Once herogpu is connected, its nine models appear under a **ZeroGPU** header, and a panel on the right shows the highlighted model's provider, prices per 1M tokens (input, output, and cached), context window, and whether it reasons.
 
 | Input | Required | Default | Description |
 |---|---|---|---|
-| Filter text | No | none | Type `zerogpu` to list only ZeroGPU's models. Typing a model name such as `deepseek` lists Kilo Gateway's models of that name first. |
+| Filter text | No | none | Type `zerogpu` to list only herogpu's models. Typing a model name such as `deepseek` lists Kilo Gateway's models of that name first. |
 | Model | Yes | last used | A row under the **ZeroGPU** header. **Ctrl + F** marks it as a favorite. |
 | Variant | Only for models with variants | `Default` | Kilo asks right after you pick a model that has [variants](#reasoning-variants). **Default** sends no reasoning setting. |
 
@@ -272,7 +272,7 @@ With `--verbose`, each reference is followed by its metadata. This is an excerpt
   "name": "DeepSeek V4.1 Flash",
   "api": {
     "id": "deepseek-v4.1-flash",
-    "url": "https://api.zerogpu.ai/v1",
+    "url": "https://api.herogpu.com/v1",
     "npm": "@ai-sdk/openai-compatible"
   },
   "cost": { "input": 0.3, "output": 1.2, "cache": { "read": 0.003, "write": 0 } },
@@ -289,7 +289,7 @@ Models you add in config (see below) show up here too, and models you hide with 
 
 ### `kilo run`
 
-Runs one prompt without opening the interface, for scripts and CI. The agent works through the task with as many `POST /v1/chat/completions` calls to ZeroGPU as it needs, editing files in place.
+Runs one prompt without opening the interface, for scripts and CI. The agent works through the task with as many `POST /v1/chat/completions` calls to herogpu as it needs, editing files in place.
 
 | Flag | Required | Default | Description |
 |---|---|---|---|
@@ -317,7 +317,7 @@ Response: a `> code · deepseek-v4.1-flash` header, then the agent's reads, edit
 
 ### `kilo roll-call`
 
-Sends a short prompt to every model matching a pattern and reports which ones answered and how fast. Run it after connecting ZeroGPU, or in CI, to confirm your key and the models you depend on before a long session.
+Sends a short prompt to every model matching a pattern and reports which ones answered and how fast. Run it after connecting herogpu, or in CI, to confirm your key and the models you depend on before a long session.
 
 | Flag | Required | Default | Description |
 |---|---|---|---|
@@ -352,7 +352,7 @@ Each probe is one small chat completion billed at the model's normal rate, so a 
 
 ### `kilo stats`
 
-Summarizes token usage and cost across your sessions, with a per-model breakdown that shows exactly what ZeroGPU work has cost. The sidebar rounds to the cent; this is the precise figure.
+Summarizes token usage and cost across your sessions, with a per-model breakdown that shows exactly what herogpu work has cost. The sidebar rounds to the cent; this is the precise figure.
 
 | Flag | Required | Default | Description |
 |---|---|---|---|
@@ -383,7 +383,7 @@ Response: overview, cost and token, model usage, and tool usage tables. The exce
 
 ### Default model
 
-Sets the ZeroGPU model Kilo uses when you haven't picked one. Put it in `kilo.json` or `kilo.jsonc` at your project root (or in `.kilo/`), or in `~/.config/kilo/kilo.jsonc` for every project. Project files override the global one.
+Sets the herogpu model Kilo uses when you haven't picked one. Put it in `kilo.json` or `kilo.jsonc` at your project root (or in `.kilo/`), or in `~/.config/kilo/kilo.jsonc` for every project. Project files override the global one.
 
 | Key | Required | Default | Description |
 |---|---|---|---|
@@ -402,7 +402,7 @@ Response: `kilo run` uses DeepSeek V4.1 Flash whenever you don't pass `--model`,
 
 ### Agents
 
-Gives individual agents their own ZeroGPU model. Kilo's primary agents are `code` (the default), `ask`, `plan`, `debug`, and `orchestrator`; its subagents are `explore` and `general`. A subagent without a model of its own runs on the session's model, so you can keep a capable model on `code` and send read-only searching to a cheaper one.
+Gives individual agents their own herogpu model. Kilo's primary agents are `code` (the default), `ask`, `plan`, `debug`, and `orchestrator`; its subagents are `explore` and `general`. A subagent without a model of its own runs on the session's model, so you can keep a capable model on `code` and send read-only searching to a cheaper one.
 
 | Agent | Mode | What it does |
 |---|---|---|
@@ -455,7 +455,7 @@ Response: `kilo debug agent reviewer` shows the agent with `zerogpu/gpt-5.6-luna
 
 ### Reasoning variants
 
-Variants are named reasoning presets for one model. Kilo builds them from each model's reasoning controls on models.dev, and each built-in variant sets `reasoning_effort` on the request to ZeroGPU. The [model table](#how-kilo-finds-zerogpu) lists the variants for every ZeroGPU model.
+Variants are named reasoning presets for one model. Kilo builds them from each model's reasoning controls on models.dev, and each built-in variant sets `reasoning_effort` on the request to herogpu. The [model table](#how-kilo-finds-herogpu) lists the variants for every herogpu model.
 
 | Where | How |
 |---|---|
@@ -468,7 +468,7 @@ Variants are named reasoning presets for one model. Kilo builds them from each m
 kilo run --model zerogpu/gpt-5.6-luna --variant high "Review this migration plan for data-loss risks"
 ```
 
-On ZeroGPU, DeepSeek V4.1 Flash and Qwen3.6 35B-A3B start with thinking **off**. To turn it on, define your own variant and put ZeroGPU's request fields in it: Kilo sends `reasoningEffort` as `reasoning_effort` and passes any other field into the request body as is. A `variants` map replaces the variants Kilo generates for that model, so list every variant you want to keep:
+On herogpu, DeepSeek V4.1 Flash and Qwen3.6 35B-A3B start with thinking **off**. To turn it on, define your own variant and put herogpu's request fields in it: Kilo sends `reasoningEffort` as `reasoning_effort` and passes any other field into the request body as is. A `variants` map replaces the variants Kilo generates for that model, so list every variant you want to keep:
 
 ```jsonc kilo.jsonc
 {
@@ -494,19 +494,19 @@ On ZeroGPU, DeepSeek V4.1 Flash and Qwen3.6 35B-A3B start with thinking **off**.
 kilo run --model zerogpu/deepseek-v4.1-flash --variant think "Find the race condition in src/queue.ts"
 ```
 
-Response: requests for that run carry `"thinking": {"type": "enabled"}` and `"reasoning_effort": "high"`. A variant name the model doesn't have is ignored without an error, so a typo silently runs with no reasoning setting. ZeroGPU doesn't return reasoning text on this API, so you'll see the answer but no thinking blocks, even with `--thinking`.
+Response: requests for that run carry `"thinking": {"type": "enabled"}` and `"reasoning_effort": "high"`. A variant name the model doesn't have is ignored without an error, so a typo silently runs with no reasoning setting. Herogpu doesn't return reasoning text on this API, so you'll see the answer but no thinking blocks, even with `--thinking`.
 
 ### Provider overrides and filters
 
-Customizes how Kilo calls ZeroGPU, and which models and providers it shows, without redefining the provider. The models.dev entry still supplies the endpoint, package, models, and prices; `provider.zerogpu` only adds or overrides.
+Customizes how Kilo calls herogpu, and which models and providers it shows, without redefining the provider. The models.dev entry still supplies the endpoint, package, models, and prices; `provider.zerogpu` only adds or overrides.
 
 | Key | Required | Default | Description |
 |---|---|---|---|
-| `provider.zerogpu.options.baseURL` | No | `https://api.zerogpu.ai/v1` | Send ZeroGPU traffic through a proxy or gateway. |
-| `provider.zerogpu.options.headers` | No | none | Extra HTTP headers, such as `x-project-id` to scope usage to a ZeroGPU project. |
+| `provider.zerogpu.options.baseURL` | No | `https://api.herogpu.com/v1` | Send herogpu traffic through a proxy or gateway. |
+| `provider.zerogpu.options.headers` | No | none | Extra HTTP headers, such as `x-project-id` to scope usage to a herogpu project. |
 | `provider.zerogpu.options.timeout` | No | Kilo's default | Request timeout in milliseconds. |
-| `provider.zerogpu.whitelist` | No | all models | Only show these ZeroGPU model IDs. |
-| `provider.zerogpu.blacklist` | No | none | Hide these ZeroGPU model IDs. |
+| `provider.zerogpu.whitelist` | No | all models | Only show these herogpu model IDs. |
+| `provider.zerogpu.blacklist` | No | none | Hide these herogpu model IDs. |
 | `enabled_providers` | No | all | Load only these providers, such as `["zerogpu"]`. |
 | `disabled_providers` | No | none | Never load these providers, such as `["kilo"]` for Kilo Gateway. |
 
@@ -524,23 +524,23 @@ Customizes how Kilo calls ZeroGPU, and which models and providers it shows, with
 }
 ```
 
-Response: every ZeroGPU request carries the project header, and the two hidden models drop out of `/models` and `kilo models`. Run `kilo config check` after editing; it prints `No config warnings.` when the file is valid.
+Response: every herogpu request carries the project header, and the two hidden models drop out of `/models` and `kilo models`. Run `kilo config check` after editing; it prints `No config warnings.` when the file is valid.
 
-### Add unlisted ZeroGPU models
+### Add unlisted herogpu models
 
-ZeroGPU serves more chat models than models.dev lists. Add one under `provider.zerogpu.models` and it appears in `/models` next to the catalog ones. Kilo sends its tool definitions with every request, so only models that accept tool calls can run a Kilo session. Of ZeroGPU's unlisted chat models, that's GPT-6 Luna:
+Herogpu serves more chat models than models.dev lists. Add one under `provider.zerogpu.models` and it appears in `/models` next to the catalog ones. Kilo sends its tool definitions with every request, so only models that accept tool calls can run a Kilo session. Of herogpu's unlisted chat models, that's GPT-6 Luna:
 
 | Model ID | Context | Max output | Input | Output | Cached input | Works in Kilo |
 |---|---:|---:|---:|---:|---:|---|
 | `gpt-6-luna` | 272,000 | 128,000 | \$0.10 | \$0.50 | \$0.01 | Yes. Text and image input, tool calling, adjustable reasoning. |
-| `gpt-oss-20b` | 131,072 | not listed | \$0.02 | \$0.10 | \$0.01 | No. ZeroGPU rejects tool calls for this model. |
-| `llama-3.2-3b-instruct-fast` | 131,072 | 8,192 | \$0.05 | \$0.30 | \$0.025 | No. ZeroGPU rejects tool calls for this model. |
-| `LFM2.5-1.2B-Instruct`, `LFM2.5-1.2B-Thinking` | 32,768 | 8,192 | \$0.02 | \$0.05 | n/a | No. ZeroGPU rejects tool calls for these models. |
+| `gpt-oss-20b` | 131,072 | not listed | \$0.02 | \$0.10 | \$0.01 | No. Herogpu rejects tool calls for this model. |
+| `llama-3.2-3b-instruct-fast` | 131,072 | 8,192 | \$0.05 | \$0.30 | \$0.025 | No. Herogpu rejects tool calls for this model. |
+| `LFM2.5-1.2B-Instruct`, `LFM2.5-1.2B-Thinking` | 32,768 | 8,192 | \$0.02 | \$0.05 | n/a | No. Herogpu rejects tool calls for these models. |
 
 | Key | Required | Default | Description |
 |---|---|---|---|
 | `models.<key>` | Yes | none | The ID you'll use in Kilo, as in `zerogpu/<key>`. |
-| `id` | No | the key | The ID sent to ZeroGPU, when it differs from the key (ZeroGPU IDs are case-sensitive). |
+| `id` | No | the key | The ID sent to herogpu, when it differs from the key (herogpu IDs are case-sensitive). |
 | `name` | No | the key | Display name in `/models`. |
 | `tool_call` | No | `true` | Whether the model supports tool calling. Leave it on for models you'll use in Kilo sessions. |
 | `reasoning` | No | `false` | Whether the model reasons. `true` adds `low`, `medium`, and `high` variants. |
@@ -581,7 +581,7 @@ kilo run --model zerogpu/gpt-6-luna "Reply with the word ok"
 ok
 ```
 
-Response: GPT-6 Luna shows up in `kilo models zerogpu` and `/models` under ZeroGPU and is billed at ZeroGPU's rates. Running Kilo on a model that doesn't accept tool calls fails on the first request with `Tool calling is not supported for model: <id>`; call those models directly through the [API](/api-reference/introduction) instead. Prices here are from the [model catalog](/docs/model-catalog) in November 2026; check it for current values. When models.dev adds GPT-6 Luna, delete its entry so the catalog's data takes over.
+Response: GPT-6 Luna shows up in `kilo models zerogpu` and `/models` under herogpu and is billed at herogpu's rates. Running Kilo on a model that doesn't accept tool calls fails on the first request with `Tool calling is not supported for model: <id>`; call those models directly through the [API](/api-reference/introduction) instead. Prices here are from the [model catalog](/docs/model-catalog) in November 2026; check it for current values. When models.dev adds GPT-6 Luna, delete its entry so the catalog's data takes over.
 
 ### Patterns and recipes
 
@@ -599,7 +599,7 @@ kilo run --auto --format json --title "ci: fix failing tests" \
   "Run the test suite and fix any failing tests" > kilo-run.jsonl
 ```
 
-**A ZeroGPU-only setup.** For a team config that should never reach another provider, combine `enabled_providers` with a `whitelist` of the models you've tested:
+**A herogpu-only setup.** For a team config that should never reach another provider, combine `enabled_providers` with a `whitelist` of the models you've tested:
 
 ```jsonc kilo.jsonc
 {
@@ -618,58 +618,58 @@ kilo run --auto --format json --title "ci: fix failing tests" \
 
 | Surface | Where | Use it to |
 |---|---|---|
-| `/connect` | Interactive interface | Store your ZeroGPU key. |
+| `/connect` | Interactive interface | Store your herogpu key. |
 | `kilo auth` | CLI | Store a key with masked input, list key sources, or log out. |
 | `ZEROGPU_API_KEY` | Environment | Use a key without storing it, for example in CI. |
-| `/models` | Interactive interface | Pick a ZeroGPU model and variant for the current agent. |
+| `/models` | Interactive interface | Pick a herogpu model and variant for the current agent. |
 | `kilo models` | CLI | Copy exact `zerogpu/...` references, inspect metadata, refresh the catalog. |
-| `kilo run` | CLI | Run a prompt on ZeroGPU from scripts and CI. |
-| `kilo roll-call` | CLI | Check that ZeroGPU models answer, and how fast. |
+| `kilo run` | CLI | Run a prompt on herogpu from scripts and CI. |
+| `kilo roll-call` | CLI | Check that herogpu models answer, and how fast. |
 | `kilo stats` | CLI | See exact token counts and cost per model. |
 | `model`, `small_model` | `kilo.json(c)` | Default models for `kilo run`, new setups, and titles. |
-| `agent` | `kilo.json(c)` or `.kilo/agent/*.md` | Give agents and subagents their own ZeroGPU model and variant. |
+| `agent` | `kilo.json(c)` or `.kilo/agent/*.md` | Give agents and subagents their own herogpu model and variant. |
 | Variants | `/models`, **Ctrl + T**, `--variant`, config | Choose reasoning effort, or turn thinking on. |
 | `provider.zerogpu` | `kilo.json(c)` | Add headers, proxy the endpoint, filter models, or add unlisted ones. |
 
 ## Troubleshooting
 
-**ZeroGPU doesn't appear in `/connect` or `/models`.** Kilo's cached copy of the models.dev catalog predates ZeroGPU's listing. Run `kilo models --refresh` to update it (and `kilo upgrade` for an older Kilo), then start `kilo` again.
+**Herogpu doesn't appear in `/connect` or `/models`.** Kilo's cached copy of the models.dev catalog predates herogpu's listing. Run `kilo models --refresh` to update it (and `kilo upgrade` for an older Kilo), then start `kilo` again.
 
 **The key is readable on screen while you paste it into `/connect`.** Kilo doesn't mask that field. Store the key with `kilo auth login --provider zerogpu` instead, which shows it as ▪▪▪▪, or export `ZEROGPU_API_KEY`.
 
 **`kilo auth login` stops at "Add credential".** Without `--provider`, the command can wait for a keypress before showing the provider list, and that keypress is echoed on screen. Pass `--provider zerogpu` to go straight to the key prompt.
 
-**You exported `ZEROGPU_API_KEY` but ZeroGPU still isn't connected.** The Kilo window started before you exported the variable, or in a different shell. Quit it and run `kilo` from the shell that has the variable, then check that `kilo auth list` shows ZeroGPU under `Environment`.
+**You exported `ZEROGPU_API_KEY` but herogpu still isn't connected.** The Kilo window started before you exported the variable, or in a different shell. Quit it and run `kilo` from the shell that has the variable, then check that `kilo auth list` shows herogpu under `Environment`.
 
 **Kilo starts on a different model than the `model` in your config.** In the interactive interface, your last `/models` pick for each agent wins over `model`. Pick the model once in `/models`, or start with `kilo -m zerogpu/<model-id>`. `kilo run` always follows `--model` or `model`.
 
 **`Model not found: zerogpu/<id>`.** The ID doesn't match the catalog. Catalog IDs are lowercase and exact, such as `zerogpu/qwen3.6-35b-a3b`, and Kilo suggests close matches in the error. For a model you added in config, the reference uses the `models` map key, not `id`. Run `kilo models zerogpu` for valid references.
 
-**`--variant` seems to have no effect.** A variant name the model doesn't have is ignored without an error, so `--variant medium` on DeepSeek V4.1 Flash runs with no reasoning setting. Check the [model table](#how-kilo-finds-zerogpu), and remember that a `variants` map in config replaces the generated variants rather than adding to them.
+**`--variant` seems to have no effect.** A variant name the model doesn't have is ignored without an error, so `--variant medium` on DeepSeek V4.1 Flash runs with no reasoning setting. Check the [model table](#how-kilo-finds-herogpu), and remember that a `variants` map in config replaces the generated variants rather than adding to them.
 
-**`Tool calling is not supported for model: <id>`.** You added an unlisted ZeroGPU model that doesn't accept tool calls, and Kilo sends tools with every request. Use one of the nine catalog models or `gpt-6-luna` for Kilo sessions.
+**`Tool calling is not supported for model: <id>`.** You added an unlisted herogpu model that doesn't accept tool calls, and Kilo sends tools with every request. Use one of the nine catalog models or `gpt-6-luna` for Kilo sessions.
 
 **`run ended with an auto-rejected permission; pass --auto for autonomous use`.** `kilo run` can't stop to ask, so any permission set to `ask`, such as reading files outside the project, ends the run. Pass `--auto`, or allow that permission in your config's `permission` block.
 
-**`401 Unauthorized` on the first message.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.zerogpu.ai/dashboard), run `kilo auth logout zerogpu`, and connect again.
+**`401 Unauthorized` on the first message.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.herogpu.com/dashboard), run `kilo auth logout zerogpu`, and connect again.
 
-**The sidebar with the session cost doesn't show, or reads \$0.01.** The sidebar needs a terminal about 125 columns wide or more; widen the terminal or press **Ctrl + X**, then **B** to toggle it. Kilo rounds the sidebar cost to the cent, and a feature on ZeroGPU often costs less than one; `kilo stats --models` shows the exact figure. The sidebar's **Balance** line is your Kilo account's credit, not ZeroGPU usage, which is billed to your ZeroGPU account.
+**The sidebar with the session cost doesn't show, or reads \$0.01.** The sidebar needs a terminal about 125 columns wide or more; widen the terminal or press **Ctrl + X**, then **B** to toggle it. Kilo rounds the sidebar cost to the cent, and a feature on herogpu often costs less than one; `kilo stats --models` shows the exact figure. The sidebar's **Balance** line is your Kilo account's credit, not herogpu usage, which is billed to your herogpu account.
 
-**No thinking blocks appear on a reasoning model.** ZeroGPU doesn't return reasoning text on the chat completions API, so there's nothing for Kilo to display. The reasoning still happens and is billed as output tokens.
+**No thinking blocks appear on a reasoning model.** Herogpu doesn't return reasoning text on the chat completions API, so there's nothing for Kilo to display. The reasoning still happens and is billed as output tokens.
 
 ## Conclusion
 
-Kilo CLI reads ZeroGPU straight from models.dev, so going from install to a coding agent on ZeroGPU is one `/connect` and one `/models` pick. With per-agent models, reasoning variants, roll calls, and headless runs, you can put fast, cheap models on the routine work and keep deeper reasoning for the tasks that need it, at about a cent per feature.
+Kilo CLI reads herogpu straight from models.dev, so going from install to a coding agent on herogpu is one `/connect` and one `/models` pick. With per-agent models, reasoning variants, roll calls, and headless runs, you can put fast, cheap models on the routine work and keep deeper reasoning for the tasks that need it, at about a cent per feature.
 
 <CardGroup cols={2}>
   <Card title="Model Catalog" icon="layer-group" href="/docs/model-catalog">
-    Browse every model available on ZeroGPU and pick the best fit.
+    Browse every model available on herogpu and pick the best fit.
   </Card>
   <Card title="API Reference" icon="code" href="/api-reference/introduction">
     Explore the full OpenAI-compatible API surface.
   </Card>
   <Card title="Cookbook" icon="book" href="/cookbook/kilo-movie-watchlist">
-    Build a movie watchlist in a React app with Kilo CLI on ZeroGPU.
+    Build a movie watchlist in a React app with Kilo CLI on herogpu.
   </Card>
   <Card title="Join Discord" icon="discord" href="https://discord.gg/Ad5KZvAyky">
     Ask questions and share what you're building.
