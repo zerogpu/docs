@@ -75,7 +75,7 @@ Read herogpu's base URL from the catalog, then call a model it lists at that URL
 ```bash
 export ZEROGPU_API_KEY="zgpu-api-..."
 
-# 1. Look up ZeroGPU's endpoint in the models.dev catalog
+# 1. Look up herogpu's endpoint in the models.dev catalog
 BASE_URL=$(curl -s https://models.dev/api.json | jq -r '.zerogpu.api')
 echo "$BASE_URL"
 
@@ -113,7 +113,7 @@ The herogpu listing has one provider entry and thirteen model entries. Tools rea
 | `api` | `https://api.herogpu.com/v1` | OpenAI-compatible base URL. |
 | `env` | `["ZEROGPU_API_KEY"]` | Environment variable the API key is read from. |
 | `npm` | `@ai-sdk/openai-compatible` | AI SDK package used to call the provider. |
-| `doc` | `https://docs.zerogpu.ai/docs/model-catalog` | Link to herogpu's model catalog. |
+| `doc` | `https://docs.herogpu.com/docs/model-catalog` | Link to herogpu's model catalog. |
 
 **Chat models** (in both the v1 and v2 APIs, and on the provider page). Prices are USD per 1M tokens.
 

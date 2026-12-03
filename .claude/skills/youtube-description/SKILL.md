@@ -28,7 +28,7 @@ If the anchor is ambiguous (the topic could map to two pages), ask once, otherwi
 
 ### 1. Resolve the links from the repo, do not invent them
 
-- **Base URL** for all doc links: `https://docs.zerogpu.ai`. A nav slug like `integrations/claude-code-plugin` becomes `https://docs.zerogpu.ai/integrations/claude-code-plugin`.
+- **Base URL** for all doc links: `https://docs.herogpu.com`. A nav slug like `integrations/claude-code-plugin` becomes `https://docs.herogpu.com/integrations/claude-code-plugin`.
 - **Social / platform links**: read them from `docs.json` (`navbar.links`, `navbar.primary`, `footer.socials`) rather than typing them from memory, they change. As of now they are:
   - Website: `https://zerogpu.ai`
   - Platform / Dashboard: `https://platform.zerogpu.ai`
@@ -96,7 +96,7 @@ Section guidance:
 - No em or en dashes in the prose (repo convention is ASCII hyphens only).
 - **No `<` or `>` in the paste-able body** (the blockquote marker above the divider is the only exception). Grep the file for angle brackets before finishing; if any survive (often a `:<name>`-style placeholder or a `<text>` arg from a doc page), rewrite them with a concrete example.
 - One title, unless the user asked for several.
-- Every URL is either a verified `docs.zerogpu.ai/<real-slug>` or a social link copied from `docs.json`.
+- Every URL is either a verified `docs.herogpu.com/<real-slug>` or a social link copied from `docs.json`.
 - The body reads top-to-bottom as something a viewer would actually want, not a raw sitemap dump.
 
 Tell the user the file path and that the title is separate from the paste-able body. Offer to trim to a "top links only" short version if they want something more compact.

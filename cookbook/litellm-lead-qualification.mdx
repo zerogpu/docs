@@ -50,8 +50,8 @@ You can go to [here](https://platform.herogpu.com/dashboard) to get an API key f
 import os
 from getpass import getpass
 
-# Prompt for the ZeroGPU API key securely
-zerogpu_api_key = getpass('Enter your ZeroGPU API key: ')
+# Prompt for the herogpu API key securely
+zerogpu_api_key = getpass('Enter your herogpu API key: ')
 os.environ["ZEROGPU_API_KEY"] = zerogpu_api_key
 ```
 
@@ -128,7 +128,7 @@ router = Router(
             "litellm_params": {"model": "openai/gpt-4.1"},
         },
     ],
-    # If a ZeroGPU step fails after retries, the frontier model picks it up
+    # If a herogpu step fails after retries, the frontier model picks it up
     fallbacks=[
         {"qualify": ["frontier"]},
         {"extract": ["frontier"]},
@@ -428,11 +428,11 @@ zg = [r for r in ledger if r["model"].startswith("zerogpu/")]
 zg_total = sum(r["cost"] for r in zg)
 zg_baseline = sum(r["baseline"] for r in zg)
 
-print(f"\n{len(ledger)} calls, {len(zg)} on ZeroGPU")
+print(f"\n{len(ledger)} calls, {len(zg)} on herogpu")
 print(f"Pipeline cost:        ${total:.7f}")
 print(f"All-GPT-4.1 baseline: ${baseline:.7f}")
 print(f"Saved overall:        {(1 - total / baseline):.1%}")
-print(f"Saved on ZeroGPU steps: {(1 - zg_total / zg_baseline):.1%}")
+print(f"Saved on herogpu steps: {(1 - zg_total / zg_baseline):.1%}")
 print(f"\nProjected per 10,000 leads: ${total / len(leads) * 10_000:,.2f} vs ${baseline / len(leads) * 10_000:,.2f}")
 ```
 
@@ -453,11 +453,11 @@ L-102  draft    zerogpu/gpt-oss-120b                  262  198 $ 0.0001581 $ 0.0
 L-105  draft    zerogpu/gpt-oss-120b                  270  211 $ 0.0001671 $ 0.0022280
 L-106  draft    zerogpu/gpt-oss-120b                  277  226 $ 0.0001771 $ 0.0023620
 
-14 calls, 13 on ZeroGPU
+14 calls, 13 on herogpu
 Pipeline cost:        $0.0026786
 All-GPT-4.1 baseline: $0.0163260
 Saved overall:        83.6%
-Saved on ZeroGPU steps: 93.4%
+Saved on herogpu steps: 93.4%
 
 Projected per 10,000 leads: $4.46 vs $27.21
 ```

@@ -220,7 +220,7 @@
               },
               "example": {
                 "model": "all-minilm-l6-v2",
-                "input": "ZeroGPU runs high-volume inference tasks on small models at the edge."
+                "input": "herogpu runs high-volume inference tasks on small models at the edge."
               }
             }
           }
@@ -1016,7 +1016,7 @@
             },
             "example": {
               "error": {
-                "message": "We could not parse the JSON body of your request. (HINT: This likely means you are not using your HTTP library correctly. The ZeroGPU API expects a JSON payload, but what was sent was not valid JSON.)",
+                "message": "We could not parse the JSON body of your request. (HINT: This likely means you are not using your HTTP library correctly. The herogpu API expects a JSON payload, but what was sent was not valid JSON.)",
                 "type": "invalid_request_error",
                 "param": null,
                 "code": null

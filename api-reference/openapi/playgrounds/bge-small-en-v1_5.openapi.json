@@ -39,7 +39,7 @@
                   "summary": "Single text",
                   "value": {
                     "model": "bge-small-en-v1.5",
-                    "input": "ZeroGPU runs high-volume inference tasks on small models at the edge."
+                    "input": "herogpu runs high-volume inference tasks on small models at the edge."
                   }
                 },
                 "batch": {

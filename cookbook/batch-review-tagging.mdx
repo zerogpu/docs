@@ -61,12 +61,12 @@ You can go to [here](https://platform.herogpu.com/dashboard) to get an API key a
 import os
 from getpass import getpass
 
-# Prompt for the ZeroGPU API key securely
-zerogpu_api_key = getpass('Enter your ZeroGPU API key: ')
+# Prompt for the herogpu API key securely
+zerogpu_api_key = getpass('Enter your herogpu API key: ')
 os.environ["HEROGPU_API_KEY"] = zerogpu_api_key
 
 # Optional: press Enter to skip and run unscoped
-zerogpu_project_id = getpass('Enter your ZeroGPU Project ID (optional): ')
+zerogpu_project_id = getpass('Enter your herogpu Project ID (optional): ')
 if zerogpu_project_id:
     os.environ["ZEROGPU_PROJECT_ID"] = zerogpu_project_id
 ```

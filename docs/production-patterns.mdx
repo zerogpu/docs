@@ -102,7 +102,7 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="https://api.herogpu.com/v1",
-    api_key="unused",  # ZeroGPU authenticates via the header below
+    api_key="unused",  # herogpu authenticates via the header below
     default_headers={
         "x-api-key": os.environ["HEROGPU_API_KEY"],
     },
@@ -122,7 +122,7 @@ import OpenAI from 'openai';
 
 const client = new OpenAI({
   baseURL: 'https://api.herogpu.com/v1',
-  apiKey: 'unused', // ZeroGPU authenticates via the header below
+  apiKey: 'unused', // herogpu authenticates via the header below
   defaultHeaders: {
     'x-api-key': process.env.HEROGPU_API_KEY,
   },
@@ -217,10 +217,10 @@ async function createResponse(payload, { maxRetries = 5, timeoutMs = 30_000 } = 
       });
 
       if (!RETRIABLE.has(res.status)) {
-        if (!res.ok) throw new Error(`ZeroGPU ${res.status}: ${await res.text()}`); // 401 / 403 / 400
+        if (!res.ok) throw new Error(`herogpu ${res.status}: ${await res.text()}`); // 401 / 403 / 400
         return res.json();
       }
-      if (attempt === maxRetries) throw new Error(`ZeroGPU ${res.status} after ${maxRetries} retries`);
+      if (attempt === maxRetries) throw new Error(`herogpu ${res.status} after ${maxRetries} retries`);
 
       // exponential backoff with jitter; honor Retry-After on 429
       const retryAfter = res.headers.get('retry-after');
@@ -378,11 +378,11 @@ def create_response(payload, max_retries: 5, timeout: 30)
         response = http.request(request)
         status = response.code.to_i
         unless RETRIABLE.include?(status)
-          raise "ZeroGPU #{status}: #{response.body}" if status >= 400 # 401 / 403 / 400
+          raise "herogpu #{status}: #{response.body}" if status >= 400 # 401 / 403 / 400
 
           return JSON.parse(response.body)
         end
-        raise "ZeroGPU #{status} after #{max_retries} retries" if attempt == max_retries
+        raise "herogpu #{status} after #{max_retries} retries" if attempt == max_retries
 
         # exponential backoff with jitter; honor Retry-After on 429
         response['retry-after']&.to_f || [2**attempt, 30].min + rand

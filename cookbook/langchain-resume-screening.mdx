@@ -48,8 +48,8 @@ You can go to [here](https://platform.herogpu.com/dashboard) to get an API key f
 import os
 from getpass import getpass
 
-# Prompt for the ZeroGPU API key securely
-zerogpu_api_key = getpass('Enter your ZeroGPU API key: ')
+# Prompt for the herogpu API key securely
+zerogpu_api_key = getpass('Enter your herogpu API key: ')
 os.environ["ZEROGPU_API_KEY"] = zerogpu_api_key
 ```
 
@@ -284,4 +284,4 @@ Key tools utilized in this notebook include:
 - **LangChain**: The framework for building applications with LLMs and agents. Its `langchain-zerogpu` package exposes herogpu's small and nano models as first-class tools, so you can drop entity extraction, PII redaction, and zero-shot classification straight into a pipeline without writing any HTTP code.
 - **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
-This comprehensive setup allows you to adapt and expand the example for various scenarios requiring structured extraction and compliant handling of sensitive documents. For more, see the [`langchain-zerogpu` repository](https://github.com/zerogpu/langchain-zerogpu), the [PyPI page](https://pypi.org/project/langchain-zerogpu/), and the [herogpu documentation](https://docs.zerogpu.ai).
+This comprehensive setup allows you to adapt and expand the example for various scenarios requiring structured extraction and compliant handling of sensitive documents. For more, see the [`langchain-zerogpu` repository](https://github.com/zerogpu/langchain-zerogpu), the [PyPI page](https://pypi.org/project/langchain-zerogpu/), and the [herogpu documentation](https://docs.herogpu.com).

@@ -524,7 +524,7 @@ import { writeFile } from 'node:fs/promises';
 
 const { audio, warnings } = await generateSpeech({
   model: zerogpu.speech('chatterbox-nano'),
-  text: 'Hello from ZeroGPU! [laugh]',
+  text: 'Hello from herogpu! [laugh]',
   voice: 'echo',
   outputFormat: 'wav',
   providerOptions: { zerogpu: { seed: 42, temperature: 0.7 } },

@@ -12,7 +12,7 @@
   window.__zgAgentMode = true;
 
   var STORAGE_KEY = "zg-audience";
-  var PUBLIC_DOCS = "https://docs.zerogpu.ai";
+  var PUBLIC_DOCS = "https://docs.herogpu.com";
   var mode = "human";
   var markdownCache = {};
 

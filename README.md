@@ -7,7 +7,7 @@
   <div style="display: flex; justify-content: center; gap: 0.5em; flex-wrap: wrap;">
     <a href="https://herogpu.com"><strong>Website</strong></a>
     <span>•</span>
-    <a href="https://docs.zerogpu.ai"><strong>Documentation</strong></a>
+    <a href="https://docs.herogpu.com"><strong>Documentation</strong></a>
     <span>•</span>
     <a href="https://github.com/zerogpu"><strong>GitHub</strong></a>
   </div>
@@ -15,7 +15,7 @@
 
 <br/>
 
-This is the **official documentation** repository for [herogpu](https://herogpu.com). It contains the API reference, platform guides, cookbook recipes, and SDK examples. The docs are hosted at [docs.zerogpu.ai](https://docs.zerogpu.ai).
+This is the **official documentation** repository for [herogpu](https://herogpu.com). It contains the API reference, platform guides, cookbook recipes, and SDK examples. The docs are hosted at [docs.herogpu.com](https://docs.herogpu.com).
 
 ## Table of contents
 
@@ -39,7 +39,7 @@ The [Model Context Protocol (MCP)](https://modelcontextprotocol.io) lets AI appl
 herogpu docs hosts an MCP server at:
 
 ```
-https://docs.zerogpu.ai/mcp
+https://docs.herogpu.com/mcp
 ```
 
 ### Connect to Claude Code
@@ -47,7 +47,7 @@ https://docs.zerogpu.ai/mcp
 **Step 1:** Add the MCP server:
 
 ```bash
-claude mcp add --transport http zerogpu-docs https://docs.zerogpu.ai/mcp
+claude mcp add --transport http zerogpu-docs https://docs.herogpu.com/mcp
 ```
 
 **Step 2:** Verify: run `claude mcp list` and confirm `zerogpu-docs` appears. In a Claude Code session, ask a question about herogpu; answers will be grounded in the docs.
@@ -62,7 +62,7 @@ claude mcp add --transport http zerogpu-docs https://docs.zerogpu.ai/mcp
 {
   "mcpServers": {
     "zerogpu-docs": {
-      "url": "https://docs.zerogpu.ai/mcp"
+      "url": "https://docs.herogpu.com/mcp"
     }
   }
 }

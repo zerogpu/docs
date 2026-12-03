@@ -34,7 +34,7 @@ curl --location 'https://api.herogpu.com/v1/audio/speech' \
   --header 'Authorization: Bearer YOUR_API_KEY' \
   --data '{
   "model": "chatterbox-nano",
-  "input": "Hello from ZeroGPU.",
+  "input": "Hello from herogpu.",
   "voice": "alloy",
   "response_format": "mp3"
 }' \
@@ -52,7 +52,7 @@ client = OpenAI(
 with client.audio.speech.with_streaming_response.create(
     model="chatterbox-nano",
     voice="alloy",  # OpenAI voice names map to the built-in voice
-    input="Hello from ZeroGPU.",
+    input="Hello from herogpu.",
     response_format="mp3",
 ) as response:
     response.stream_to_file("speech.mp3")
@@ -70,7 +70,7 @@ const client = new OpenAI({
 const speech = await client.audio.speech.create({
   model: "chatterbox-nano",
   voice: "alloy", // OpenAI voice names map to the built-in voice
-  input: "Hello from ZeroGPU.",
+  input: "Hello from herogpu.",
   response_format: "mp3",
 });
 
