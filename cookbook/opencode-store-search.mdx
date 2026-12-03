@@ -1,7 +1,7 @@
 ---
-title: "🛒 Add Search to a React Store with OpenCode and ZeroGPU"
-sidebarTitle: "Add Search to a React Store with OpenCode and ZeroGPU"
-description: "Connect ZeroGPU in OpenCode through its models.dev listing, pick DeepSeek V4.1 Flash, and have the agent add a working product search box to a React store in about 20 seconds for under a cent."
+title: "🛒 Add Search to a React Store with OpenCode and herogpu"
+sidebarTitle: "Add Search to a React Store with OpenCode and herogpu"
+description: "Connect herogpu in OpenCode through its models.dev listing, pick DeepSeek V4.1 Flash, and have the agent add a working product search box to a React store in about 20 seconds for under a cent."
 integration: opencode
 tag: "OpenCode"
 ---
@@ -9,20 +9,20 @@ tag: "OpenCode"
 import { AgentRecipe } from "/snippets/agent-recipe.jsx";
 
 <AgentRecipe
-  goal="Connect ZeroGPU in OpenCode and have the agent add a live product search box with a 'No products found' state to a React store, running on DeepSeek V4.1 Flash."
-  stack="OpenCode v2 with ZeroGPU from the models.dev catalog, on a Vite, React, TypeScript and Tailwind app."
+  goal="Connect herogpu in OpenCode and have the agent add a live product search box with a 'No products found' state to a React store, running on DeepSeek V4.1 Flash."
+  stack="OpenCode v2 with herogpu from the models.dev catalog, on a Vite, React, TypeScript and Tailwind app."
   verify="Open the store, search for tent and kayak, and show me the results."
 />
 
-This notebook demonstrates how to run the OpenCode coding agent on ZeroGPU and ship a real feature with it. You start with Trail Shop, a small React store that lists eight products with no way to search them, connect your ZeroGPU key in OpenCode, pick DeepSeek V4.1 Flash, and ask for a search box in one sentence. The agent reads the code, writes the feature, checks its own work, and the store updates in your browser, in about 20 seconds and for under a cent. By combining OpenCode and ZeroGPU, this notebook walks you through a practical pattern for handing everyday feature work to a coding agent on a low-cost model provider, with no provider configuration at all because ZeroGPU is listed on models.dev.
+This notebook demonstrates how to run the OpenCode coding agent on herogpu and ship a real feature with it. You start with Trail Shop, a small React store that lists eight products with no way to search them, connect your herogpu key in OpenCode, pick DeepSeek V4.1 Flash, and ask for a search box in one sentence. The agent reads the code, writes the feature, checks its own work, and the store updates in your browser, in about 20 seconds and for under a cent. By combining OpenCode and herogpu, this notebook walks you through a practical pattern for handing everyday feature work to a coding agent on a low-cost model provider, with no provider configuration at all because herogpu is listed on models.dev.
 
-For the full reference, see the [OpenCode integration guide](/integrations/opencode). For how ZeroGPU's listing works and which other tools read it, see the [Models.dev integration guide](/integrations/models-dev).
+For the full reference, see the [OpenCode integration guide](/integrations/opencode). For how herogpu's listing works and which other tools read it, see the [Models.dev integration guide](/integrations/models-dev).
 
 In this notebook, you'll explore:
 
-- **OpenCode**: An open-source AI coding agent for the terminal that reads your code, edits files, and runs commands. Its provider catalog comes from models.dev, so ZeroGPU shows up in `/connect` and `/models` with no extra setup. Here it reads the store's code, writes the search feature, and type-checks its own work.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that OpenCode reads its providers from. ZeroGPU's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
+- **OpenCode**: An open-source AI coding agent for the terminal that reads your code, edits files, and runs commands. Its provider catalog comes from models.dev, so herogpu shows up in `/connect` and `/models` with no extra setup. Here it reads the store's code, writes the search feature, and type-checks its own work.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that OpenCode reads its providers from. herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
 
 This setup not only demonstrates a practical application of agentic feature work on a low-cost model, but also provides a flexible framework that can be adapted to other real-world scenarios requiring fast, inexpensive code changes driven by plain-language requests.
 
@@ -56,15 +56,15 @@ opencode v2.3.0
 
 Prefer a package manager? `brew install anomalyco/tap/opencode-v2` or `npm install -g @opencode/cli` installs the same CLI.
 
-ZeroGPU needs no SDK here. OpenCode already knows ZeroGPU's endpoint and models from models.dev, so all it needs is your key. You'll also need Node.js 20 or newer for the store, plus `jq` for one optional catalog lookup. See the [OpenCode integration guide](/integrations/opencode) for every way to connect.
+herogpu needs no SDK here. OpenCode already knows herogpu's endpoint and models from models.dev, so all it needs is your key. You'll also need Node.js 20 or newer for the store, plus `jq` for one optional catalog lookup. See the [OpenCode integration guide](/integrations/opencode) for every way to connect.
 
 ## 🔑 Setting Up API Keys
 
-You'll need to set up your API key for ZeroGPU. This ensures that OpenCode can reach ZeroGPU's models securely.
+You'll need to set up your API key for herogpu. This ensures that OpenCode can reach herogpu's models securely.
 
-You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from herogpu. The key starts with `zgpu-api-`.
 
-Copy the key now; you'll paste it into OpenCode's `/connect` in a moment, which stores it for every OpenCode session on your machine. If you'd rather keep it in your environment instead, export it under the name models.dev lists for ZeroGPU:
+Copy the key now; you'll paste it into OpenCode's `/connect` in a moment, which stores it for every OpenCode session on your machine. If you'd rather keep it in your environment instead, export it under the name models.dev lists for herogpu:
 
 ```bash
 # Optional: use an environment variable instead of /connect
@@ -73,9 +73,9 @@ export ZEROGPU_API_KEY="zgpu-api-..."
 
 OpenCode reads environment variables from its shared background server, so if one is already running, restart it with `opencode service stop` after exporting.
 
-## 🗂️ Finding ZeroGPU on Models.dev
+## 🗂️ Finding herogpu on Models.dev
 
-OpenCode doesn't ship a hard-coded ZeroGPU integration. It reads ZeroGPU's entry from the models.dev catalog, which you can browse at [models.dev/providers/zerogpu](https://models.dev/providers/zerogpu/) or query directly:
+OpenCode doesn't ship a hard-coded herogpu integration. It reads herogpu's entry from the models.dev catalog, which you can browse at [models.dev/providers/zerogpu](https://models.dev/providers/zerogpu/) or query directly:
 
 ```bash
 curl -s https://models.dev/api.json | jq '.zerogpu | {name, api, env, models: (.models | keys)}'
@@ -297,9 +297,9 @@ npm run dev
 
 You should see the header, "Gear for every trail", and eight product cards, with no search box.
 
-## 🔌 Access Agentic Coding with ZeroGPU
+## 🔌 Access Agentic Coding with herogpu
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will connect ZeroGPU in OpenCode, pick DeepSeek V4.1 Flash, and ask it one question about the store as an example.
+herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will connect herogpu in OpenCode, pick DeepSeek V4.1 Flash, and ask it one question about the store as an example.
 
 Start OpenCode in the `trail-shop` folder:
 
@@ -307,7 +307,7 @@ Start OpenCode in the `trail-shop` folder:
 opencode
 ```
 
-Connect ZeroGPU. Type `/connect`, press **Enter**, type `zero`, and pick **ZeroGPU**. Paste your key (it's masked as you paste) and press **Enter**:
+Connect herogpu. Type `/connect`, press **Enter**, type `zero`, and pick **ZeroGPU**. Paste your key (it's masked as you paste) and press **Enter**:
 
 ```text
 /connect
@@ -319,7 +319,7 @@ Now pick the model. Type `/models`, press **Enter**, type `deepseek`, and pick *
 /models
 ```
 
-Every ZeroGPU model on models.dev is in this list, and they all support the tool calling OpenCode needs. Check the connection with a quick question. You can type it into the session, or run it from a shell with `opencode run`:
+Every herogpu model on models.dev is in this list, and they all support the tool calling OpenCode needs. Check the connection with a quick question. You can type it into the session, or run it from a shell with `opencode run`:
 
 ```bash
 opencode run --model zerogpu/deepseek-v4.1-flash "In one sentence, what does src/App.tsx render?"
@@ -329,11 +329,11 @@ opencode run --model zerogpu/deepseek-v4.1-flash "In one sentence, what does src
 src/App.tsx renders the Trail Shop page: the header, a "Gear for every trail" hero, and a grid of the eight products from src/data/products.ts, each shown with a ProductCard.
 ```
 
-🎉 **ZeroGPU effortlessly plugs into OpenCode straight from its models.dev listing, providing a no-config, low-cost model provider for AI integration!**
+🎉 **herogpu effortlessly plugs into OpenCode straight from its models.dev listing, providing a no-config, low-cost model provider for AI integration!**
 
 ## 🔎 Adding Product Search with OpenCode
 
-_This section asks the agent for a real feature in one sentence. OpenCode does the reading, editing, and checking, and every model call behind it runs on ZeroGPU._
+_This section asks the agent for a real feature in one sentence. OpenCode does the reading, editing, and checking, and every model call behind it runs on herogpu._
 
 Lay out your screen so you can watch it happen: OpenCode in a terminal, `src/App.tsx` open in your editor above it, and the store in your browser.
 
@@ -447,16 +447,16 @@ opencode run --model zerogpu/deepseek-v4.1-flash \
 
 Each run costs about half a cent. If edits ever fail and the agent retries, stay on DeepSeek V4.1 Flash: in our tests it edited cleanly every time, while GPT-5.6 Luna's file-edit calls failed twice before it recovered.
 
-🎉 From a single sentence, OpenCode on ZeroGPU read the store, wrote a working search box with an empty state, type-checked its own change, and shipped it to your browser in about 20 seconds, for under a cent. Your key stays saved in OpenCode, so every future session can pick a ZeroGPU model straight from `/models`.
+🎉 From a single sentence, OpenCode on herogpu read the store, wrote a working search box with an empty state, type-checked its own change, and shipped it to your browser in about 20 seconds, for under a cent. Your key stays saved in OpenCode, so every future session can pick a herogpu model straight from `/models`.
 
 ## 🌟 Highlights
 
-This notebook has guided you through setting up and running an OpenCode workflow with ZeroGPU for adding a search feature to a React store. You can adapt and expand this example for various other scenarios requiring fast, inexpensive code changes driven by plain-language requests.
+This notebook has guided you through setting up and running an OpenCode workflow with herogpu for adding a search feature to a React store. You can adapt and expand this example for various other scenarios requiring fast, inexpensive code changes driven by plain-language requests.
 
 Key tools utilized in this notebook include:
 
-- **OpenCode**: An open-source AI coding agent for the terminal that reads your code, edits files, and runs commands. Its provider catalog comes from models.dev, so ZeroGPU shows up in `/connect` and `/models` with no extra setup. Here it reads the store's code, writes the search feature, and type-checks its own work.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that OpenCode reads its providers from. ZeroGPU's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
+- **OpenCode**: An open-source AI coding agent for the terminal that reads your code, edits files, and runs commands. Its provider catalog comes from models.dev, so herogpu shows up in `/connect` and `/models` with no extra setup. Here it reads the store's code, writes the search feature, and type-checks its own work.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that OpenCode reads its providers from. herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring fast, inexpensive code changes driven by plain-language requests.

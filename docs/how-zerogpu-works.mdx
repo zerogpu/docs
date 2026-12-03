@@ -1,9 +1,9 @@
 ---
 title: "How it works"
-description: "You choose the model. ZeroGPU orchestrates the compute."
+description: "You choose the model. herogpu orchestrates the compute."
 ---
 
-ZeroGPU connects your application to a global network of participating edge devices, servers, and cloud infrastructure. You access models through an API while ZeroGPU manages where supported workloads run.
+herogpu connects your application to a global network of participating edge devices, servers, and cloud infrastructure. You access models through an API while herogpu manages where supported workloads run.
 
 <Steps>
   <Step title="Choose a model">
@@ -14,12 +14,12 @@ ZeroGPU connects your application to a global network of participating edge devi
   <Step title="Send your request">
     Call the model's supported endpoint with your API key, model ID, and input. Use an OpenAI-compatible SDK or make an HTTP request directly.
 
-    Your application specifies the model. ZeroGPU handles the infrastructure needed to serve it.
+    Your application specifies the model. herogpu handles the infrastructure needed to serve it.
   </Step>
-  <Step title="ZeroGPU routes the workload">
+  <Step title="herogpu routes the workload">
     For workloads supported on the edge, orchestration evaluates compatible devices based on availability, capacity, current load, and geographic location.
 
-    With devices distributed globally, ZeroGPU can bring inference closer to where requests originate. This helps reduce network latency while matching workloads to compute that can run them efficiently.
+    With devices distributed globally, herogpu can bring inference closer to where requests originate. This helps reduce network latency while matching workloads to compute that can run them efficiently.
 
     Routing considers both proximity and execution capacity to support responsive inference.
   </Step>
@@ -28,12 +28,12 @@ ZeroGPU connects your application to a global network of participating edge devi
 
     Execution options vary by model. Edge devices contribute available compute, while servers and cloud infrastructure support other workloads and fallback where available.
 
-    Use the [ZeroGPU dashboard](https://platform.herogpu.com) to inspect requests and monitor usage, latency, and errors.
+    Use the [herogpu dashboard](https://platform.herogpu.com) to inspect requests and monitor usage, latency, and errors.
   </Step>
 </Steps>
 
 ## The network behind your API
 
-Participating devices contribute computing capacity that would otherwise sit idle. ZeroGPU coordinates that capacity across locations and hardware, turning distributed resources into an accessible network for AI inference.
+Participating devices contribute computing capacity that would otherwise sit idle. herogpu coordinates that capacity across locations and hardware, turning distributed resources into an accessible network for AI inference.
 
-You build the application. ZeroGPU brings the compute together.
+You build the application. herogpu brings the compute together.

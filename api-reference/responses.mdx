@@ -19,7 +19,7 @@ Set `"stream": true` to receive the response as server-sent events (`text/event-
 ```bash cURL
 curl -N https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -d '{
     "model": "gpt-4.1-mini",
     "input": "Write one sentence about the sea.",
@@ -64,7 +64,7 @@ Pass function definitions in `tools`. Each tool has a `type` of `function`, a `n
 ```bash cURL
 curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -d '{
     "model": "gpt-4.1-mini",
     "input": "What is the weather in Paris right now?",
@@ -112,7 +112,7 @@ Some models return an empty `message` item before the `function_call`, so find t
 ```bash cURL
 curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -d '{
     "model": "gpt-4.1-mini",
     "input": [

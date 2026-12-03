@@ -2,16 +2,16 @@
 title: "macOS Desktop Apps (Electron)"
 icon: "apple"
 sidebarTitle: "macOS desktop apps"
-description: "Turn Macs running your Electron desktop app into ZeroGPU edge inference nodes with @zerogpu/worker."
+description: "Turn Macs running your Electron desktop app into herogpu edge inference nodes with @zerogpu/worker."
 ---
 
 <Tip>
-  Connecting Macs you manage, rather than shipping an app? Install [ZeroGPU Edge for macOS](/edge/agent/macos) instead.
+  Connecting Macs you manage, rather than shipping an app? Install [herogpu Edge for macOS](/edge/agent/macos) instead.
 </Tip>
 
 ## Overview
 
-`@zerogpu/worker` turns the Macs running your desktop app into compute nodes on the ZeroGPU network. It runs in its own background process (an Electron [utility process](https://www.electronjs.org/docs/latest/api/utility-process)), registers the Mac, downloads its assigned model, and serves inference tasks locally. There are no servers for you to run.
+`@zerogpu/worker` turns the Macs running your desktop app into compute nodes on the herogpu network. It runs in its own background process (an Electron [utility process](https://www.electronjs.org/docs/latest/api/utility-process)), registers the Mac, downloads its assigned model, and serves inference tasks locally. There are no servers for you to run.
 
 Unlike the browser and Android SDKs, the worker doesn't watch battery, sleep, or window focus. It keeps serving until you stop it, so **your app decides when it runs**. The recommended policy below runs it while your app is open and the Mac is on power.
 
@@ -158,7 +158,7 @@ The worker is configured entirely through environment variables:
 | Variable | Set to | Why |
 |---|---|---|
 | `ZG_OPERATOR_KEY` | your SDK key | Joins your fleet. Required. |
-| `ZG_ENV` | `production` | Use `staging` or `develop` only if ZeroGPU gave you access. |
+| `ZG_ENV` | `production` | Use `staging` or `develop` only if herogpu gave you access. |
 | `ZG_LOCAL_API_PORT` | a free port | The local API, bound to `127.0.0.1`. |
 | `ZG_LOCAL_API_TOKEN` | random, per launch | Only your app can call the local inference routes. |
 | `ZG_MODELS_DIR`, `ZG_DATA_DIR` | under `userData` | Survive app updates. Don't wipe them: a new identity makes the Mac start over as a new device. |
@@ -170,14 +170,14 @@ The worker is configured entirely through environment variables:
 The worker authenticates with your **SDK key** (`zgpu-sdk-…`) through `ZG_OPERATOR_KEY`. The key only joins devices to your fleet, but it ships inside every copy of your app, so keep it out of source control and inject it at build time.
 
 <Warning>
-  Never ship a ZeroGPU **API key** (`zgpu-api-…`) inside a desktop app. It authorizes paid inference for your whole organization, and anything in an app bundle can be extracted.
+  Never ship a herogpu **API key** (`zgpu-api-…`) inside a desktop app. It authorizes paid inference for your whole organization, and anything in an app bundle can be extracted.
 </Warning>
 
 ## Register device
 
-Registration is automatic. On start, the worker runs a short CPU benchmark (about 5 seconds), creates a random device ID stored in `ZG_DATA_DIR`, registers the Mac with ZeroGPU, downloads and verifies its assigned model, loads it, and opens an outbound connection for tasks. Expect under 30 seconds on first launch and a few seconds afterwards.
+Registration is automatic. On start, the worker runs a short CPU benchmark (about 5 seconds), creates a random device ID stored in `ZG_DATA_DIR`, registers the Mac with herogpu, downloads and verifies its assigned model, loads it, and opens an outbound connection for tasks. Expect under 30 seconds on first launch and a few seconds afterwards.
 
-All connections to ZeroGPU are outbound (HTTPS and WSS). The only listener is the local API on `127.0.0.1`.
+All connections to herogpu are outbound (HTTPS and WSS). The only listener is the local API on `127.0.0.1`.
 
 ## Start contributing compute
 
@@ -239,7 +239,7 @@ Check status from your main process with `await worker.status()`:
 }
 ```
 
-`ready` turns `true` once a model is loaded and has passed a warm-up inference. `network.completedTasks` counts tasks ZeroGPU sent to this Mac. Use the `onExit` option to show status or restart after a delay; the worker protects itself against crash loops with a cooldown.
+`ready` turns `true` once a model is loaded and has passed a warm-up inference. `network.completedTasks` counts tasks herogpu sent to this Mac. Use the `onExit` option to show status or restart after a delay; the worker protects itself against crash loops with a cooldown.
 
 ## Example integration
 

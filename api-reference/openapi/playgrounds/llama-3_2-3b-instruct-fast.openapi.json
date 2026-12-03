@@ -124,7 +124,7 @@
       "BearerAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "OpenAI-compatible: send your ZeroGPU API key as `Authorization: Bearer <key>`."
+        "description": "OpenAI-compatible: send your herogpu API key as `Authorization: Bearer <key>`."
       }
     },
     "schemas": {

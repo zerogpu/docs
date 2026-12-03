@@ -9,19 +9,19 @@ tag: "n8n"
 import { AgentRecipe } from "/snippets/agent-recipe.jsx";
 
 <AgentRecipe
-  goal="Build an HR policy assistant in n8n: embed a seven-section employee handbook with ZeroGPU Embeddings (all-minilm-l6-v2) into a Simple Vector Store, then answer employee questions in chat with an AI Agent on the ZeroGPU Chat Model that searches the handbook first, quotes exact numbers, and says when the handbook doesn't cover a question."
-  stack="Self-hosted n8n 2.x with the @zerogpu/n8n-nodes-zerogpu community nodes: Manual Trigger, Code node, Simple Vector Store (insert and retrieve-as-tool), two ZeroGPU Embeddings nodes, Default Data Loader, Chat Trigger, AI Agent, ZeroGPU Chat Model (deepseek-v4.1-flash), and Simple Memory."
+  goal="Build an HR policy assistant in n8n: embed a seven-section employee handbook with herogpu Embeddings (all-minilm-l6-v2) into a Simple Vector Store, then answer employee questions in chat with an AI Agent on the herogpu Chat Model that searches the handbook first, quotes exact numbers, and says when the handbook doesn't cover a question."
+  stack="Self-hosted n8n 2.x with the @zerogpu/n8n-nodes-zerogpu community nodes: Manual Trigger, Code node, Simple Vector Store (insert and retrieve-as-tool), two herogpu Embeddings nodes, Default Data Loader, Chat Trigger, AI Agent, herogpu Chat Model (deepseek-v4.1-flash), and Simple Memory."
   verify="Run the workflow to load the handbook, then ask how many PTO days roll over, the meal per diem, whether I can work from Hawaii for a month, and whether we get a free gym membership, and show me the four answers."
 />
 
-This notebook demonstrates how to build a retrieval-augmented HR assistant in n8n with ZeroGPU Embeddings. You'll build the policy assistant for Northwind Labs, a made-up company whose HR team answers the same questions every day about leave, expenses, and remote work. ZeroGPU Embeddings turns a seven-section employee handbook into vectors in an n8n vector store, and an AI Agent on the ZeroGPU Chat Model searches it before every answer, quotes the exact numbers, and says so when the handbook doesn't cover a question instead of making something up. By combining n8n and ZeroGPU, this notebook walks you through a practical pattern for grounding an assistant in your own documents, with the handbook indexed in about 2 seconds and each answer for about a tenth of a cent.
+This notebook demonstrates how to build a retrieval-augmented HR assistant in n8n with ZeroGPU Embeddings. You'll build the policy assistant for Northwind Labs, a made-up company whose HR team answers the same questions every day about leave, expenses, and remote work. ZeroGPU Embeddings turns a seven-section employee handbook into vectors in an n8n vector store, and an AI Agent on the ZeroGPU Chat Model searches it before every answer, quotes the exact numbers, and says so when the handbook doesn't cover a question instead of making something up. By combining n8n and herogpu, this notebook walks you through a practical pattern for grounding an assistant in your own documents, with the handbook indexed in about 2 seconds and each answer for about a tenth of a cent.
 
 For the full reference, see the [n8n integration guide](/integrations/n8n). Just want the workflow? Copy it from the **📥 Copy the Workflow** section below and paste it into n8n.
 
 In this notebook, you'll explore:
 
 - **n8n**: A fair-code workflow automation platform with a visual canvas, hundreds of built-in integrations, and AI nodes for agents, memory, vector stores, and tools. Here it loads the handbook into a vector store and runs the chat and the AI Agent that searches it.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 - **ZeroGPU nodes for n8n**: The official community node package, `@zerogpu/n8n-nodes-zerogpu`, which adds a ZeroGPU Chat Model, ZeroGPU Embeddings, and a ZeroGPU node to n8n. Here ZeroGPU Embeddings turns the handbook and every question into vectors, and the ZeroGPU Chat Model writes the answers.
 
 This setup not only demonstrates a practical application of retrieval-augmented generation on low-cost models, but also provides a flexible framework that can be adapted to other real-world scenarios requiring assistants that answer only from your own policies, manuals, and knowledge bases.
@@ -65,7 +65,7 @@ First, you need a self-hosted n8n instance where you're the owner or an admin. I
 npx n8n
 ```
 
-Next, install the ZeroGPU community nodes. In n8n, go to **Settings** > **Community Nodes** and select **Install**. Enter the package name below, check **I understand the risks of installing unverified code from a public source**, and select **Install**:
+Next, install the herogpu community nodes. In n8n, go to **Settings** > **Community Nodes** and select **Install**. Enter the package name below, check **I understand the risks of installing unverified code from a public source**, and select **Install**:
 
 ```
 @zerogpu/n8n-nodes-zerogpu
@@ -77,9 +77,9 @@ The vector store in this cookbook is n8n's built-in **Simple Vector Store**, whi
 
 ## 🔑 Setting Up API Keys
 
-You'll need to set up your API key for ZeroGPU. This ensures that n8n can reach ZeroGPU's models securely.
+You'll need to set up your API key for herogpu. This ensures that n8n can reach herogpu's models securely.
 
-You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from herogpu. The key starts with `zgpu-api-`.
 
 n8n keeps API keys in encrypted credentials, so you paste the key once and pick it on every ZeroGPU node:
 
@@ -88,9 +88,9 @@ n8n keeps API keys in encrypted credentials, so you paste the key once and pick 
 
 This workflow has three ZeroGPU nodes (two ZeroGPU Embeddings and the ZeroGPU Chat Model), and all three use the same credential.
 
-## 🔢 Access Embeddings with ZeroGPU
+## 🔢 Access Embeddings with herogpu
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will turn one sentence into a vector with the ZeroGPU node as an example.
+herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will turn one sentence into a vector with the ZeroGPU node as an example.
 
 Create a new workflow, click an empty spot on the canvas, and paste this (**Cmd + V** on a Mac, **Ctrl + V** elsewhere). It's a manual trigger and one ZeroGPU node set to **Embedding** > **Embed Text**:
 
@@ -123,11 +123,11 @@ Double-click **Embed Text**, select your credential, and click **Execute workflo
 
 The vector is truncated here; the real one has 384 numbers that capture the sentence's meaning, so sentences that mean similar things get vectors that sit close together. That's what lets the assistant find the right policy for a question that uses different words. `all-minilm-l6-v2` costs \$0.004 per 1M input tokens, so those 18 tokens cost a tiny fraction of a cent. In the RAG workflow below, you won't call Embed Text yourself: the **ZeroGPU Embeddings** node plugs into the vector store and embeds every document and question for you.
 
-🎉 **ZeroGPU effortlessly turns text into 384-dimensional vectors, providing fast, near-free embeddings for AI integration!**
+🎉 **herogpu effortlessly turns text into 384-dimensional vectors, providing fast, near-free embeddings for AI integration!**
 
 ## 📚 Building the HR Policy Assistant with n8n
 
-_This section builds two flows on one canvas: one that embeds the handbook into a vector store, and one where an AI Agent searches it to answer questions. Every embedding and model call behind them runs on ZeroGPU._
+_This section builds two flows on one canvas: one that embeds the handbook into a vector store, and one where an AI Agent searches it to answer questions. Every embedding and model call behind them runs on herogpu._
 
 When you're done, the canvas looks like this:
 
@@ -282,12 +282,12 @@ The Simple Vector Store is perfect for a demo, but it lives in n8n's memory: it'
 
 ## 🌟 Highlights
 
-This notebook has guided you through setting up and running an n8n workflow with ZeroGPU for an HR policy assistant built on retrieval-augmented generation. You can adapt and expand this example for various other scenarios requiring assistants that answer only from your own policies, manuals, and knowledge bases.
+This notebook has guided you through setting up and running an n8n workflow with herogpu for an HR policy assistant built on retrieval-augmented generation. You can adapt and expand this example for various other scenarios requiring assistants that answer only from your own policies, manuals, and knowledge bases.
 
 Key tools utilized in this notebook include:
 
 - **n8n**: A fair-code workflow automation platform with a visual canvas, hundreds of built-in integrations, and AI nodes for agents, memory, vector stores, and tools. Here it loads the handbook into a vector store and runs the chat and the AI Agent that searches it.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 - **ZeroGPU nodes for n8n**: The official community node package, `@zerogpu/n8n-nodes-zerogpu`, which adds a ZeroGPU Chat Model, ZeroGPU Embeddings, and a ZeroGPU node to n8n. Here ZeroGPU Embeddings turns the handbook and every question into vectors, and the ZeroGPU Chat Model writes the answers.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring assistants that answer only from your own policies, manuals, and knowledge bases.

@@ -1,6 +1,6 @@
 ---
 title: "Python"
-description: "Integrate ZeroGPU into your Python application."
+description: "Integrate herogpu into your Python application."
 icon: "python"
 iconType: "brands"
 ---
@@ -18,7 +18,7 @@ import os
 from zerogpu import ZerogpuApi
 
 client = ZerogpuApi(
-    api_key=os.environ["ZEROGPU_API_KEY"],
+    api_key=os.environ["HEROGPU_API_KEY"],
 )
 
 # Many models accept plain string `input`; others accept a message list: see API reference.
@@ -94,7 +94,7 @@ import requests
 url = "https://api.herogpu.com/v1/responses"
 headers = {
     "content-type": "application/json",
-    "x-api-key": os.environ["ZEROGPU_API_KEY"],
+    "x-api-key": os.environ["HEROGPU_API_KEY"],
 }
 payload = {
     "model": "YOUR_MODEL",

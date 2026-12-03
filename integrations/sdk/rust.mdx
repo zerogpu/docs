@@ -1,6 +1,6 @@
 ---
 title: "Rust"
-description: "Integrate ZeroGPU into your Rust application."
+description: "Integrate herogpu into your Rust application."
 icon: "code"
 ---
 
@@ -57,7 +57,7 @@ tokio = { version = "1", features = ["full"] }
 ```rust
 use std::env;
 
-let api_key = env::var("ZEROGPU_API_KEY").expect("ZEROGPU_API_KEY not set");
+let api_key = env::var("HEROGPU_API_KEY").expect("HEROGPU_API_KEY not set");
 
 let response = client
     .post("https://api.herogpu.com/v1/responses")

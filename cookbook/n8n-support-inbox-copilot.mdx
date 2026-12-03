@@ -9,19 +9,19 @@ tag: "n8n"
 import { AgentRecipe } from "/snippets/agent-recipe.jsx";
 
 <AgentRecipe
-  goal="Build a support inbox copilot in n8n: a chat-triggered AI Agent on the ZeroGPU Chat Model with four ZeroGPU Tools (Redact PII, Moderate Text, Classify by Schema, Summarize Text) that redacts a pasted customer email first, then returns a triage card with safety, team, summary, and a copy that's safe to forward."
-  stack="Self-hosted n8n 2.x with the @zerogpu/n8n-nodes-zerogpu community nodes: Chat Trigger, AI Agent, ZeroGPU Chat Model (deepseek-v4.1-flash), Simple Memory, and four ZeroGPU Tool nodes with Retry On Fail."
+  goal="Build a support inbox copilot in n8n: a chat-triggered AI Agent on the herogpu Chat Model with four herogpu Tools (Redact PII, Moderate Text, Classify by Schema, Summarize Text) that redacts a pasted customer email first, then returns a triage card with safety, team, summary, and a copy that's safe to forward."
+  stack="Self-hosted n8n 2.x with the @zerogpu/n8n-nodes-zerogpu community nodes: Chat Trigger, AI Agent, herogpu Chat Model (deepseek-v4.1-flash), Simple Memory, and four herogpu Tool nodes with Retry On Fail."
   verify="Paste the duplicate-charge email from Jessica Miller and the threatening crash complaint from Mark Davis into the chat, and show me both triage cards and the order of the tool calls in the Logs panel."
 />
 
-This notebook demonstrates how to give an n8n AI Agent ZeroGPU's task models as tools and use them to triage a support inbox. You'll build a copilot for a support lead: paste any customer email into the chat, and the agent strips the personal data first, then checks the redacted text for abuse, works out which team owns it, and summarizes it, returning a triage card with a safety verdict, a team, a one-line summary, and a copy that's safe to forward. Each tool is a ZeroGPU Tool backed by a small, purpose-built model, and the agent on DeepSeek V4.1 Flash decides how to use them. By combining n8n and ZeroGPU, this notebook walks you through a practical pattern for putting fast, cheap specialist models behind an agent, with every message triaged in about 10 seconds for about a fifth of a cent.
+This notebook demonstrates how to give an n8n AI Agent herogpu's task models as tools and use them to triage a support inbox. You'll build a copilot for a support lead: paste any customer email into the chat, and the agent strips the personal data first, then checks the redacted text for abuse, works out which team owns it, and summarizes it, returning a triage card with a safety verdict, a team, a one-line summary, and a copy that's safe to forward. Each tool is a ZeroGPU Tool backed by a small, purpose-built model, and the agent on DeepSeek V4.1 Flash decides how to use them. By combining n8n and herogpu, this notebook walks you through a practical pattern for putting fast, cheap specialist models behind an agent, with every message triaged in about 10 seconds for about a fifth of a cent.
 
 For the full reference, see the [n8n integration guide](/integrations/n8n). Just want the workflow? Copy it from the **📥 Copy the Workflow** section below and paste it into n8n.
 
 In this notebook, you'll explore:
 
 - **n8n**: A fair-code workflow automation platform with a visual canvas, hundreds of built-in integrations, and AI nodes for agents, memory, and tools. Here it runs the chat, the AI Agent, and the four tools it can call.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 - **ZeroGPU nodes for n8n**: The official community node package, `@zerogpu/n8n-nodes-zerogpu`, which adds a ZeroGPU Chat Model, ZeroGPU Embeddings, and a ZeroGPU node to n8n, also available to agents as ZeroGPU Tool. Here the ZeroGPU Chat Model runs the agent, and four ZeroGPU Tools do the redaction, moderation, classification, and summarization.
 
 This setup not only demonstrates a practical application of agents that delegate work to specialist models, but also provides a flexible framework that can be adapted to other real-world scenarios requiring privacy-safe triage, moderation, and routing of incoming messages.
@@ -65,7 +65,7 @@ First, you need a self-hosted n8n instance where you're the owner or an admin. I
 npx n8n
 ```
 
-Next, install the ZeroGPU community nodes. In n8n, go to **Settings** > **Community Nodes** and select **Install**. Enter the package name below, check **I understand the risks of installing unverified code from a public source**, and select **Install**:
+Next, install the herogpu community nodes. In n8n, go to **Settings** > **Community Nodes** and select **Install**. Enter the package name below, check **I understand the risks of installing unverified code from a public source**, and select **Install**:
 
 ```
 @zerogpu/n8n-nodes-zerogpu
@@ -75,9 +75,9 @@ Search for `ZeroGPU` in the nodes panel to confirm the install. You'll see three
 
 ## 🔑 Setting Up API Keys
 
-You'll need to set up your API key for ZeroGPU. This ensures that n8n can reach ZeroGPU's models securely.
+You'll need to set up your API key for herogpu. This ensures that n8n can reach herogpu's models securely.
 
-You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from herogpu. The key starts with `zgpu-api-`.
 
 n8n keeps API keys in encrypted credentials, so you paste the key once and pick it on every ZeroGPU node:
 
@@ -86,9 +86,9 @@ n8n keeps API keys in encrypted credentials, so you paste the key once and pick 
 
 This workflow has five ZeroGPU nodes (the chat model and four tools), and all five use the same credential.
 
-## 🔐 Access PII Redaction with ZeroGPU
+## 🔐 Access PII Redaction with herogpu
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will redact the personal data from a customer email with a single ZeroGPU node as an example.
+herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will redact the personal data from a customer email with a single ZeroGPU node as an example.
 
 Create a new workflow, click an empty spot on the canvas, and paste this (**Cmd + V** on a Mac, **Ctrl + V** elsewhere). It's a manual trigger and one ZeroGPU node set to **Extraction** > **Redact PII**:
 
@@ -118,11 +118,11 @@ Double-click **Redact PII**, select your credential, and look at the **Labels** 
 
 The GLiNER model found the name, email, phone number, and card, and the node replaced each one with a tag built from its label. Even "card ending 4242" becomes `[CREDIT_CARD_NUMBER]`: the model treats the last four digits of a card as card data.
 
-🎉 **ZeroGPU effortlessly strips personal data out of customer messages, providing a fast, low-cost privacy layer for AI integration!**
+🎉 **herogpu effortlessly strips personal data out of customer messages, providing a fast, low-cost privacy layer for AI integration!**
 
 ## 🧰 Building the Support Inbox Copilot with n8n
 
-_This section builds the copilot node by node: a chat to paste emails into, an AI Agent with strict triage instructions, and four ZeroGPU Tools it calls on every message. Every model call behind it runs on ZeroGPU._
+_This section builds the copilot node by node: a chat to paste emails into, an AI Agent with strict triage instructions, and four ZeroGPU Tools it calls on every message. Every model call behind it runs on herogpu._
 
 When you're done, the canvas looks like this:
 
@@ -186,7 +186,7 @@ Under the agent's **Tool** input, click **+**, search for **ZeroGPU**, and choos
 
 The name matters. n8n turns the node name into the tool name the model sees, with spaces replaced by underscores, so this tool reaches the agent as `Redact_PII`, exactly the name the system message uses. Rename the node and the instructions no longer match.
 
-Retry On Fail is there for cold starts. A ZeroGPU model that has sat idle can take a while to answer its first call, and three tries two seconds apart ride that out instead of stopping the run.
+Retry On Fail is there for cold starts. A herogpu model that has sat idle can take a while to answer its first call, and three tries two seconds apart ride that out instead of stopping the run.
 
 ### Step 5: Add the Moderate Text tool
 
@@ -208,7 +208,7 @@ Rename it **Classify Team**, so the agent sees `Classify_Team`. The model picks 
 
 Add the fourth **ZeroGPU Tool**. Set **Resource** to **Summarization** and **Operation** to **Summarize Text** (model `llama-3.1-8b-instruct-fast`), give it the same **Text** expression and retry settings, and rename it **Summarize Message**, so the agent sees `Summarize_Message`.
 
-Here's the full tool set. Redact PII and Classify Team run on the same GLiNER model, so every message makes five ZeroGPU calls across four models: the chat model plus three task models.
+Here's the full tool set. Redact PII and Classify Team run on the same GLiNER model, so every message makes five herogpu calls across four models: the chat model plus three task models.
 
 | Node | Tool name the agent sees | Operation | Model | Price per 1M tokens (input / output) |
 |---|---|---|---|---|
@@ -279,12 +279,12 @@ The chat is the easiest way to try the copilot, but the agent doesn't care where
 
 ## 🌟 Highlights
 
-This notebook has guided you through setting up and running an n8n workflow with ZeroGPU for triaging a support inbox with ZeroGPU Tools. You can adapt and expand this example for various other scenarios requiring privacy-safe triage, moderation, and routing of incoming messages.
+This notebook has guided you through setting up and running an n8n workflow with herogpu for triaging a support inbox with ZeroGPU Tools. You can adapt and expand this example for various other scenarios requiring privacy-safe triage, moderation, and routing of incoming messages.
 
 Key tools utilized in this notebook include:
 
 - **n8n**: A fair-code workflow automation platform with a visual canvas, hundreds of built-in integrations, and AI nodes for agents, memory, and tools. Here it runs the chat, the AI Agent, and the four tools it can call.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 - **ZeroGPU nodes for n8n**: The official community node package, `@zerogpu/n8n-nodes-zerogpu`, which adds a ZeroGPU Chat Model, ZeroGPU Embeddings, and a ZeroGPU node to n8n, also available to agents as ZeroGPU Tool. Here the ZeroGPU Chat Model runs the agent, and four ZeroGPU Tools do the redaction, moderation, classification, and summarization.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring privacy-safe triage, moderation, and routing of incoming messages.

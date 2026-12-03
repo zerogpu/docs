@@ -1,16 +1,16 @@
 ---
 title: "Server / npm"
 icon: "server"
-description: "Run @zerogpu/worker on Node.js servers or as a Docker container to contribute server compute to the ZeroGPU edge network."
+description: "Run @zerogpu/worker on Node.js servers or as a Docker container to contribute server compute to the herogpu edge network."
 ---
 
 <Tip>
-  Connecting whole Windows, macOS or Linux machines? The [downloadable agent](/edge/agent) installs as a system service with no code. Use `@zerogpu/worker` when you want ZeroGPU inside your own Node.js service, container platform or orchestration.
+  Connecting whole Windows, macOS or Linux machines? The [downloadable agent](/edge/agent) installs as a system service with no code. Use `@zerogpu/worker` when you want herogpu inside your own Node.js service, container platform or orchestration.
 </Tip>
 
 ## Overview
 
-`@zerogpu/worker` is the ZeroGPU edge worker for servers. Each running worker joins the network as one device: it registers with your SDK key, downloads its assigned models, and serves inference tasks. Its connection to ZeroGPU is outbound only.
+`@zerogpu/worker` is the herogpu edge worker for servers. Each running worker joins the network as one device: it registers with your SDK key, downloads its assigned models, and serves inference tasks. Its connection to herogpu is outbound only.
 
 It ships two ways:
 
@@ -87,7 +87,7 @@ curl -s http://127.0.0.1:8080/healthz
 { "status": "ready", "ready": true, "network": { "completedTasks": 3, "failedTasks": 0 } }
 ```
 
-`ready` turns `true` once a model is loaded and warmed up. `network.completedTasks` counts tasks ZeroGPU sent to this worker. Keep the local port inside your own network; never expose it to the internet.
+`ready` turns `true` once a model is loaded and warmed up. `network.completedTasks` counts tasks herogpu sent to this worker. Keep the local port inside your own network; never expose it to the internet.
 
 ## Stop
 

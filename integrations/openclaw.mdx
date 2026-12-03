@@ -1,25 +1,25 @@
 ---
 title: "OpenClaw"
-description: "Route your OpenClaw agent's routine tasks through ZeroGPU's nano language models with the ZeroGPU Router plugin."
+description: "Route your OpenClaw agent's routine tasks through herogpu's nano language models with the herogpu Router plugin."
 icon: "lobster"
 ---
 
 OpenClaw is an agentic runtime that runs an AI agent with direct access to your shell, your files, and a plugin system for extending what the agent can do. Plugins install from the ClawHub marketplace with a single `openclaw plugins install` command, and each plugin bundles skills - Markdown instruction files the agent reads and auto-invokes whenever a request matches, or that you trigger by name. Because skills shell out through the agent's built-in Bash tools, a plugin can wire in any local CLI without hosting a server or registering an API. Teams use OpenClaw to automate multi-step work while keeping the heavy reasoning on their primary model and offloading the cheap, repetitive steps elsewhere.
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
-This guide walks through installing the `zerogpu-router` plugin, which turns every ZeroGPU CLI command into an OpenClaw skill your agent can call on its own. You'll install the `zerogpu` CLI, authenticate once, add the plugin from ClawHub, and try both auto-invoked and manual skills. By the end your OpenClaw agent can hand off cheap, well-defined NLP work - classification, entity and PII extraction, summarization, and short chat - to ZeroGPU's edge-optimized models, cutting token spend without changing the model that does your agent's reasoning.
+This guide walks through installing the `zerogpu-router` plugin, which turns every herogpu CLI command into an OpenClaw skill your agent can call on its own. You'll install the `zerogpu` CLI, authenticate once, add the plugin from ClawHub, and try both auto-invoked and manual skills. By the end your OpenClaw agent can hand off cheap, well-defined NLP work - classification, entity and PII extraction, summarization, and short chat - to herogpu's edge-optimized models, cutting token spend without changing the model that does your agent's reasoning.
 
 ## Cookbook
 
-For a runnable, real-world example, see [Build a PII-Safe Inbox Summarizer with Your OpenClaw Assistant](/cookbook/openclaw-inbox-summarizer). It walks through saving a triage workflow to your assistant once, then having it redact PII, summarize, and label every message you forward automatically, all on ZeroGPU's nano models.
+For a runnable, real-world example, see [Build a PII-Safe Inbox Summarizer with Your OpenClaw Assistant](/cookbook/openclaw-inbox-summarizer). It walks through saving a triage workflow to your assistant once, then having it redact PII, summarize, and label every message you forward automatically, all on herogpu's nano models.
 
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	ZeroGPU's small models.
+	herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -30,7 +30,7 @@ Watch the `redact-pii` skill mask PII in-line inside an OpenClaw agent, live:
 	width="315"
 	height="560"
 	src="https://www.youtube.com/embed/Vl2gobcS6H8"
-	title="Redact PII On-Device with ZeroGPU's Nano Models"
+	title="Redact PII On-Device with herogpu's Nano Models"
 	frameBorder="0"
 	allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 	allowFullScreen
@@ -42,12 +42,12 @@ Watch the `redact-pii` skill mask PII in-line inside an OpenClaw agent, live:
 
 - An OpenClaw install with plugin API `2026.4.0` or newer.
 - Node.js 20 or newer. The `zerogpu` CLI that every skill shells out to runs on Node.
-- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
+- A herogpu [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - Optional: a model ID from the [model catalog](/docs/model-catalog) if you want to call a model by name. The skills already route each task to the right model, so this is only needed for custom work.
 
-### Get your ZeroGPU API key
+### Get your herogpu API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
+1. Sign in to the [herogpu dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (it starts with `zgpu-api-`). No Project ID is required - `zerogpu login` takes just the key.
 
@@ -89,7 +89,7 @@ The raw PII never reaches your primary reasoning model - the small model does th
 
 ## Usage
 
-Every inference skill auto-invokes when your OpenClaw agent detects a matching request, so you rarely name a skill directly: describe the task and the agent picks the route. Three skills (`signin`, `status`, and `cost-savings`) are manual-only and never auto-invoked - you trigger them yourself. This section covers every skill in the plugin: what it does, which ZeroGPU model it routes to, the CLI command it wraps, the arguments it accepts, and the shape of the reply you get back. Each skill returns a structured payload of `{ <task fields>, model, usage, savings }`, which the agent renders as the result plus a trailing `model: <name> · <usage>` line.
+Every inference skill auto-invokes when your OpenClaw agent detects a matching request, so you rarely name a skill directly: describe the task and the agent picks the route. Three skills (`signin`, `status`, and `cost-savings`) are manual-only and never auto-invoked - you trigger them yourself. This section covers every skill in the plugin: what it does, which herogpu model it routes to, the CLI command it wraps, the arguments it accepts, and the shape of the reply you get back. Each skill returns a structured payload of `{ <task fields>, model, usage, savings }`, which the agent renders as the result plus a trailing `model: <name> · <usage>` line.
 
 #### How the agent picks a skill
 
@@ -452,7 +452,7 @@ These three skills are **manual-only**. The agent never auto-invokes them - trig
 
 #### signin
 
-Sign in to ZeroGPU and persist your API key so every subsequent skill call works without re-prompting.
+Sign in to herogpu and persist your API key so every subsequent skill call works without re-prompting.
 
 - **Wraps:** `zerogpu login`
 
@@ -464,15 +464,15 @@ With no arguments the CLI prompts for the key. For non-interactive setups (CI), 
 
 #### status
 
-Show your current ZeroGPU sign-in status and the masked API key.
+Show your current herogpu sign-in status and the masked API key.
 
 - **Wraps:** `zerogpu status`
 
-Exit code is `0` when signed in, `1` when not - handy as a hard fail in scripts before running any inference skill. Ask "am I signed in to ZeroGPU?" or run `zerogpu status`.
+Exit code is `0` when signed in, `1` when not - handy as a hard fail in scripts before running any inference skill. Ask "am I signed in to herogpu?" or run `zerogpu status`.
 
 #### cost-savings
 
-Show how much you've saved by routing tasks to ZeroGPU instead of the host model - cumulative dollars and tokens offloaded.
+Show how much you've saved by routing tasks to herogpu instead of the host model - cumulative dollars and tokens offloaded.
 
 - **Wraps:** `zerogpu cost_savings`
 
@@ -537,7 +537,7 @@ For the full flag reference on any command, run `zerogpu <command> --help` in yo
 
 ## Conclusion
 
-The `zerogpu-router` plugin turns ZeroGPU's nano language models into first-class OpenClaw skills, so your agent can hand off classification, extraction, and short chat to a cheaper, faster model without changing the model that does its reasoning. It's a fast way to keep raw PII out of your primary model's context, cut token spend on well-defined NLP work, and watch the savings add up per call.
+The `zerogpu-router` plugin turns herogpu's nano language models into first-class OpenClaw skills, so your agent can hand off classification, extraction, and short chat to a cheaper, faster model without changing the model that does its reasoning. It's a fast way to keep raw PII out of your primary model's context, cut token spend on well-defined NLP work, and watch the savings add up per call.
 
 <CardGroup cols={2}>
 	<Card title="Model Catalog" icon="layer-group" href="/docs/model-catalog">

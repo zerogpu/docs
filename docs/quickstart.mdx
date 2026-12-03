@@ -5,7 +5,7 @@ description: "First API call in minutes."
 
 ## 1. Grab your credentials
 
-Log into the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard) and copy these three values:
+Log into the [herogpu dashboard](https://platform.herogpu.com/dashboard) and copy these three values:
 
 | Credential | Where to find it |
 |------------|------------------|
@@ -18,7 +18,7 @@ Send your API key in the `x-api-key` header, as the examples below do, or as `Au
 <CodeGroup>
 
 ```bash cURL wrap
--H "Authorization: Bearer $ZEROGPU_API_KEY"
+-H "Authorization: Bearer $HEROGPU_API_KEY"
 ```
 
 ```python Python wrap
@@ -28,7 +28,7 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="https://api.herogpu.com/v1",
-    api_key=os.environ["ZEROGPU_API_KEY"],  # sent as Authorization: Bearer
+    api_key=os.environ["HEROGPU_API_KEY"],  # sent as Authorization: Bearer
 )
 ```
 
@@ -38,7 +38,7 @@ import OpenAI from 'openai';
 
 const client = new OpenAI({
   baseURL: 'https://api.herogpu.com/v1',
-  apiKey: process.env.ZEROGPU_API_KEY, // sent as Authorization: Bearer
+  apiKey: process.env.HEROGPU_API_KEY, // sent as Authorization: Bearer
 });
 ```
 
@@ -67,7 +67,7 @@ request['Authorization'] = 'Bearer YOUR_API_KEY'
 ```bash cURL wrap
 curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -d '{
     "model": "YOUR_MODEL",
     "input": "Your input text here..."
@@ -80,7 +80,7 @@ import os
 from zerogpu import ZerogpuApi
 
 client = ZerogpuApi(
-    api_key=os.environ["ZEROGPU_API_KEY"],
+    api_key=os.environ["HEROGPU_API_KEY"],
 )
 
 response = client.responses.create_response(
@@ -95,7 +95,7 @@ print(response)
 import { ZerogpuApiClient } from 'zerogpu-api';
 
 const client = new ZerogpuApiClient({
-  apiKey: process.env.ZEROGPU_API_KEY,
+  apiKey: process.env.HEROGPU_API_KEY,
 });
 
 const response = await client.responses.createResponse({
@@ -214,7 +214,7 @@ A full request - here the `llama-3.1-8b-instruct-fast` model summarizing a passa
 ```bash cURL wrap
 curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -d '{
     "model": "llama-3.1-8b-instruct-fast",
     "input": "NASA announced that its Artemis III mission is now scheduled for late 2026, marking the first time astronauts will land on the lunar surface since Apollo 17 in 1972. The mission will send a crew of four to the Moon aboard the Orion spacecraft, with two astronauts descending to the south pole using SpaceX Starship as a lunar lander. Scientists are particularly excited about exploring permanently shadowed craters that may contain water ice, which could be critical for sustaining long-term human presence on the Moon."
@@ -227,7 +227,7 @@ import os
 from zerogpu import ZerogpuApi
 
 client = ZerogpuApi(
-    api_key=os.environ["ZEROGPU_API_KEY"],
+    api_key=os.environ["HEROGPU_API_KEY"],
 )
 
 response = client.responses.create_response(
@@ -242,7 +242,7 @@ print(response)
 import { ZerogpuApiClient } from 'zerogpu-api';
 
 const client = new ZerogpuApiClient({
-  apiKey: process.env.ZEROGPU_API_KEY,
+  apiKey: process.env.HEROGPU_API_KEY,
 });
 
 const response = await client.responses.createResponse({
@@ -367,5 +367,5 @@ If you get a `401`, no API key was sent. A `403` means the API key is invalid or
 
 <Columns cols={3}>
   <Card title="API Reference" icon="terminal" href="/api-reference/responses" />
-  <Card title="How ZeroGPU works" icon="diagram-project" href="/docs/how-zerogpu-works" />
+  <Card title="How herogpu works" icon="diagram-project" href="/docs/how-zerogpu-works" />
 </Columns>

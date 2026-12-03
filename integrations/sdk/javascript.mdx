@@ -1,6 +1,6 @@
 ---
 title: "JavaScript"
-description: "Integrate ZeroGPU into your JavaScript or Node.js application."
+description: "Integrate herogpu into your JavaScript or Node.js application."
 icon: "square-js"
 iconType: "brands"
 ---
@@ -17,7 +17,7 @@ npm install zerogpu-api
 import { ZerogpuApiClient } from 'zerogpu-api';
 
 const client = new ZerogpuApiClient({
-  apiKey: process.env.ZEROGPU_API_KEY,
+  apiKey: process.env.HEROGPU_API_KEY,
 });
 
 // Many models accept plain string `input`; others accept a message list: see API reference.
@@ -84,7 +84,7 @@ fetch(url, {
 const url = 'https://api.herogpu.com/v1/responses';
 const headers = {
   'content-type': 'application/json',
-  'x-api-key': process.env.ZEROGPU_API_KEY
+  'x-api-key': process.env.HEROGPU_API_KEY
 };
 const payload = {
   model: 'YOUR_MODEL',

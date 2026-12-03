@@ -1,6 +1,6 @@
 ---
-title: "🔐 Sanitize a CSV of Customer Feedback with the ZeroGPU Router Plugin"
-sidebarTitle: "Sanitize a CSV of Customer Feedback with the ZeroGPU Router Plugin"
+title: "🔐 Sanitize a CSV of Customer Feedback with the herogpu Router Plugin"
+sidebarTitle: "Sanitize a CSV of Customer Feedback with the herogpu Router Plugin"
 description: "Use the zerogpu-router plugin so Claude Code can redact names, emails, and phone numbers from a raw CSV export in one prompt, returning a clean copy plus a PII audit log."
 integration: claude-code-plugin
 tag: "Claude Code Plugin"
@@ -14,14 +14,14 @@ import { AgentRecipe } from "/snippets/agent-recipe.jsx";
   verify="Sanitize a small sample CSV and show me the clean file and the audit log."
 />
 
-This notebook demonstrates how to use the `zerogpu-router` plugin so that Claude Code can scrub personal data out of a raw CSV export, all from a single natural-language prompt. You hand Claude a `feedback_export.csv` whose free-text column is full of customer names, emails, and phone numbers, and you get back two files: a clean copy that is safe to share, and a PII audit log of exactly what was removed and where. By combining Claude Code's plugin system and ZeroGPU's PII-aware nano models, this notebook walks you through a practical pattern where Claude orchestrates the file work while ZeroGPU does the high-volume, well-defined redaction, so raw PII never has to live in your transcript.
+This notebook demonstrates how to use the `zerogpu-router` plugin so that Claude Code can scrub personal data out of a raw CSV export, all from a single natural-language prompt. You hand Claude a `feedback_export.csv` whose free-text column is full of customer names, emails, and phone numbers, and you get back two files: a clean copy that is safe to share, and a PII audit log of exactly what was removed and where. By combining Claude Code's plugin system and herogpu's PII-aware nano models, this notebook walks you through a practical pattern where Claude orchestrates the file work while herogpu does the high-volume, well-defined redaction, so raw PII never has to live in your transcript.
 
 For the full reference, see the [Claude Code plugin integration guide](/integrations/claude-code-plugin).
 
 In this notebook, you'll explore:
 
-- **Claude Code**: Anthropic's agentic coding tool that runs Claude directly in your terminal, with file editing, command execution, and a plugin system that extends sessions with custom slash commands and skills. Here it reads the CSV, loops over every row, and assembles the output files while routing the redaction work to ZeroGPU.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Claude Code**: Anthropic's agentic coding tool that runs Claude directly in your terminal, with file editing, command execution, and a plugin system that extends sessions with custom slash commands and skills. Here it reads the CSV, loops over every row, and assembles the output files while routing the redaction work to herogpu.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 This setup not only demonstrates a practical application of PII redaction at scale, but also provides a flexible framework that can be adapted to other real-world scenarios requiring consistent, auditable handling of sensitive free-text data.
 
@@ -31,14 +31,14 @@ This setup not only demonstrates a practical application of PII redaction at sca
 
 ## 📦 Installation
 
-First, install the ZeroGPU CLI, which is the binary every router skill wraps. You'll also need [Claude Code](https://docs.claude.com/en/docs/claude-code) itself (`npm install -g @anthropic-ai/claude-code`) and Node.js 20 or newer.
+First, install the herogpu CLI, which is the binary every router skill wraps. You'll also need [Claude Code](https://docs.claude.com/en/docs/claude-code) itself (`npm install -g @anthropic-ai/claude-code`) and Node.js 20 or newer.
 
 ```bash
 npm install -g zerogpu-cli
 zerogpu --version
 ```
 
-Next, start a Claude Code session by running `claude` in your terminal, then add the marketplace and install the `zerogpu-router` plugin. This is what exposes every ZeroGPU command as a Claude Code skill:
+Next, start a Claude Code session by running `claude` in your terminal, then add the marketplace and install the `zerogpu-router` plugin. This is what exposes every herogpu command as a Claude Code skill:
 
 ```text
 /plugin marketplace add zerogpu/zerogpu-router
@@ -50,9 +50,9 @@ Confirm it's loaded with `/plugin`. You should see `zerogpu-router - enabled`. F
 
 ## 🔑 Setting Up API Keys
 
-You'll need to set up your ZeroGPU credentials so that every skill call works without re-prompting. This ensures Claude Code can reach ZeroGPU's inference API securely.
+You'll need to set up your herogpu credentials so that every skill call works without re-prompting. This ensures Claude Code can reach herogpu's inference API securely.
 
-You can go to [here](https://platform.herogpu.com/dashboard) to get an API key and Project ID from ZeroGPU. The key starts with `zgpu-api-` and the Project ID (UUID) is on the project settings page.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key and Project ID from herogpu. The key starts with `zgpu-api-` and the Project ID (UUID) is on the project settings page.
 
 Sign in once from inside your Claude Code session. You'll be prompted for your API key and Project ID, and both are persisted to your config file:
 
@@ -75,9 +75,9 @@ API key: zgpu-api-************XXXX
 
 If `status` reports you're not signed in, run `/zerogpu-router:signin` again before continuing.
 
-## 🔐 Redact PII with ZeroGPU
+## 🔐 Redact PII with herogpu
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will redact PII from a single support comment as an example, so you can see exactly what the model gives back before pointing it at a whole file.
+herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will redact PII from a single support comment as an example, so you can see exactly what the model gives back before pointing it at a whole file.
 
 The `redact-pii` skill detects PII spans and replaces each one in-line with an uppercase `[LABEL]` placeholder. It routes to `gliner2.5-multi-v1` with `mask: "label"`.
 
@@ -91,11 +91,11 @@ Spoke to [PERSON] but my refund never came. Call me at [PHONE_NUMBER] or email [
 
 Note that only spans the model recognizes as PII are replaced. Names, phone numbers, and emails come back masked; an order number or internal ticket ID would pass through untouched.
 
-🎉 **ZeroGPU effortlessly strips the personal data out of free text in one call, providing a cheap, consistent redaction layer for AI integration!**
+🎉 **herogpu effortlessly strips the personal data out of free text in one call, providing a cheap, consistent redaction layer for AI integration!**
 
 ## 🧾 Sanitize a CSV of Customer Feedback
 
-_This section takes a raw CSV export whose free-text column is full of personal data and produces a clean copy plus a PII audit log, with Claude orchestrating the loop and ZeroGPU doing the redaction on every row._
+_This section takes a raw CSV export whose free-text column is full of personal data and produces a clean copy plus a PII audit log, with Claude orchestrating the loop and herogpu doing the redaction on every row._
 
 Your support tool exports `feedback_export.csv`. The `comment` column is open-ended text where customers typed whatever they wanted, including their names, emails, phone numbers, and sometimes billing addresses. Before this file can go to a dashboard, a Slack channel, or a Git fixture, the PII has to come out. Compliance also wants a record of what was scrubbed, not just a clean file.
 
@@ -213,11 +213,11 @@ You end up with three files. `feedback_export.csv` is the original raw PII and i
 
 ## 🌟 Highlights
 
-This notebook has guided you through setting up and running a Claude Code workflow with ZeroGPU for sanitizing a CSV of customer feedback. You can adapt and expand this example for various other scenarios requiring consistent, auditable handling of sensitive free-text data.
+This notebook has guided you through setting up and running a Claude Code workflow with herogpu for sanitizing a CSV of customer feedback. You can adapt and expand this example for various other scenarios requiring consistent, auditable handling of sensitive free-text data.
 
 Key tools utilized in this notebook include:
 
-- **Claude Code**: Anthropic's agentic coding tool that runs Claude directly in your terminal, with file editing, command execution, and a plugin system that extends sessions with custom slash commands and skills. Here it reads the CSV, loops over every row, and assembles the output files while routing the redaction work to ZeroGPU.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Claude Code**: Anthropic's agentic coding tool that runs Claude directly in your terminal, with file editing, command execution, and a plugin system that extends sessions with custom slash commands and skills. Here it reads the CSV, loops over every row, and assembles the output files while routing the redaction work to herogpu.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring consistent, auditable handling of sensitive free-text data.

@@ -1,12 +1,12 @@
 ---
 title: "Telegram Mini Apps"
 icon: "telegram"
-description: "Connect your Telegram Mini App to ZeroGPU and contribute device compute to the edge network with one script tag."
+description: "Connect your Telegram Mini App to herogpu and contribute device compute to the edge network with one script tag."
 ---
 
 ## Overview
 
-Telegram Mini Apps run on the ZeroGPU browser SDK: one script tag in your Mini App's HTML turns the devices opening it into inference nodes on the ZeroGPU network. The SDK detects the Telegram WebApp environment automatically and adapts to it.
+Telegram Mini Apps run on the herogpu browser SDK: one script tag in your Mini App's HTML turns the devices opening it into inference nodes on the herogpu network. The SDK detects the Telegram WebApp environment automatically and adapts to it.
 
 ## Requirements
 
@@ -58,7 +58,7 @@ Pass the app ID and name from the [Edge Operator Portal](https://edge.herogpu.co
 ></script>
 ```
 
-All three are optional: leaving them unset never affects registration or inference, and ZeroGPU then uses the app your SDK key belongs to.
+All three are optional: leaving them unset never affects registration or inference, and herogpu then uses the app your SDK key belongs to.
 
 ## Authentication
 
@@ -70,7 +70,7 @@ Registration is automatic. Inside Telegram, the SDK:
 
 - Detects that it's running inside Telegram.
 - Uses the Telegram user ID as `appUserId`, so you don't need to pass it.
-- Downloads and caches a model, then connects the device to ZeroGPU.
+- Downloads and caches a model, then connects the device to herogpu.
 
 ## Start contributing compute
 

@@ -1,6 +1,6 @@
 ---
-title: "🦜 Screen Resumes with LangChain and ZeroGPU"
-sidebarTitle: "Screen Resumes with LangChain and ZeroGPU"
+title: "🦜 Screen Resumes with LangChain and herogpu"
+sidebarTitle: "Screen Resumes with LangChain and herogpu"
 integration: langchain
 tag: "LangChain"
 ---
@@ -8,21 +8,21 @@ tag: "LangChain"
 import { AgentRecipe } from "/snippets/agent-recipe.jsx";
 
 <AgentRecipe
-  goal="Screen a resume with LangChain and ZeroGPU: extract candidate entities, redact PII, and route the candidate with zero-shot classification."
+  goal="Screen a resume with LangChain and herogpu: extract candidate entities, redact PII, and route the candidate with zero-shot classification."
   stack="Python with langchain-zerogpu and pypdf."
   verify="Run the full screening pipeline on a sample resume and show me the result."
 />
 
 You can also run this cookbook in Colab [here](https://colab.research.google.com/drive/10OYr9s4kfp63twlN_FjXfuhtZpwjba6A?usp=sharing).
 
-Recruiting teams drown in resumes. Every resume is a blob of unstructured text wrapped around a pile of personal data: names, emails, phone numbers, home addresses. You want the signal (skills, titles, companies) without holding the PII any longer than you must, and GDPR and CCPA make "any longer than you must" a legal line, not a preference. This notebook builds a small resume-screening pipeline that pulls the structured signal out of a PDF resume, strips the PII before anything is stored or shared, and routes the candidate to the right team, using three ZeroGPU tools through LangChain.
+Recruiting teams drown in resumes. Every resume is a blob of unstructured text wrapped around a pile of personal data: names, emails, phone numbers, home addresses. You want the signal (skills, titles, companies) without holding the PII any longer than you must, and GDPR and CCPA make "any longer than you must" a legal line, not a preference. This notebook builds a small resume-screening pipeline that pulls the structured signal out of a PDF resume, strips the PII before anything is stored or shared, and routes the candidate to the right team, using three herogpu tools through LangChain.
 
 For the full reference, see the [`langchain-zerogpu` repository on GitHub](https://github.com/zerogpu/langchain-zerogpu) and the [package on PyPI](https://pypi.org/project/langchain-zerogpu/).
 
 In this notebook, you'll explore:
 
-- **LangChain**: The framework for building applications with LLMs and agents. Its `langchain-zerogpu` package exposes ZeroGPU's small and nano models as first-class tools, so you can drop entity extraction, PII redaction, and zero-shot classification straight into a pipeline without writing any HTTP code.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **LangChain**: The framework for building applications with LLMs and agents. Its `langchain-zerogpu` package exposes herogpu's small and nano models as first-class tools, so you can drop entity extraction, PII redaction, and zero-shot classification straight into a pipeline without writing any HTTP code.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 This setup not only demonstrates a practical application of privacy-aware resume screening, but also provides a flexible framework that can be adapted to other real-world scenarios requiring structured extraction and compliant handling of sensitive documents.
 
@@ -32,7 +32,7 @@ This setup not only demonstrates a practical application of privacy-aware resume
 
 ## 📦 Installation
 
-First, install the `langchain-zerogpu` package, which ships the ZeroGPU tools. You'll also install `pypdf` to pull the text out of an uploaded PDF resume (this pipeline is text-only, no OCR):
+First, install the `langchain-zerogpu` package, which ships the herogpu tools. You'll also install `pypdf` to pull the text out of an uploaded PDF resume (this pipeline is text-only, no OCR):
 
 ```bash
 !pip install -U langchain-zerogpu pypdf
@@ -40,9 +40,9 @@ First, install the `langchain-zerogpu` package, which ships the ZeroGPU tools. Y
 
 ## 🔑 Setting Up API Keys
 
-You'll need to set up your ZeroGPU credentials so the tools can reach the inference API securely. This ensures every tool call is authenticated without re-prompting.
+You'll need to set up your herogpu credentials so the tools can reach the inference API securely. This ensures every tool call is authenticated without re-prompting.
 
-You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from herogpu. The key starts with `zgpu-api-`.
 
 ```python Python
 import os
@@ -94,9 +94,9 @@ Senior Software Engineer - Stripe
 San Francis
 ```
 
-## 🏷️ Extract Candidate Entities with ZeroGPU
+## 🏷️ Extract Candidate Entities with herogpu
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will extract skills, job titles, companies, and locations from the resume as a structured candidate card.
+herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will extract skills, job titles, companies, and locations from the resume as a structured candidate card.
 
 `ZeroGPUExtractEntitiesTool` runs custom-label named-entity recognition on `gliner2.5-base-v1`. You pass the entity types you care about as `labels`, and it returns the matched spans grouped by label.
 
@@ -134,7 +134,7 @@ Candidate card
 - Locations:  San Francisco, Illinois, California, Texas, Austin, Urbana
 ```
 
-🎉 **ZeroGPU effortlessly turns a wall of resume text into a structured candidate card in one call, providing the cheap, repeatable extraction layer your screening pipeline runs on!**
+🎉 **herogpu effortlessly turns a wall of resume text into a structured candidate card in one call, providing the cheap, repeatable extraction layer your screening pipeline runs on!**
 
 ## 🔐 Redact PII Before Sharing
 
@@ -156,7 +156,7 @@ The tool returns a JSON envelope, not a bare string: `redacted_text` holds the m
 
 Names, emails, phone numbers, addresses, and even company names come back masked, while skills and the rest of the prose pass through, so the redacted copy is still useful for review with the identifying details gone. This is the version that is safe to store or share.
 
-🎉 **ZeroGPU strips the personal data out of the resume in a single call, giving you a compliant, shareable copy without touching the rest of the content!**
+🎉 **herogpu strips the personal data out of the resume in a single call, giving you a compliant, shareable copy without touching the rest of the content!**
 
 ## 🧭 Route the Candidate with Zero-Shot Classification
 
@@ -183,7 +183,7 @@ Route to: engineering
 
 The tool returns every label with a score, so `max(routing, key=routing.get)` gives you the top team. Swap the `labels` list for your own org chart to route against any set of teams.
 
-🎉 **ZeroGPU classifies the resume against your own team labels in one call, turning unstructured text into a routing decision!**
+🎉 **herogpu classifies the resume against your own team labels in one call, turning unstructured text into a routing decision!**
 
 ## 🤖 Run the Full Screening Pipeline
 
@@ -273,15 +273,15 @@ print(json.dumps(result, indent=2))
 }
 ```
 
-🎉 From a single PDF, the pipeline produced a structured candidate card, a PII-free copy safe to store or share, and a routing label, with each task running on a purpose-built ZeroGPU model instead of a frontier LLM.
+🎉 From a single PDF, the pipeline produced a structured candidate card, a PII-free copy safe to store or share, and a routing label, with each task running on a purpose-built herogpu model instead of a frontier LLM.
 
 ## 🌟 Highlights
 
-This notebook has guided you through setting up and running a LangChain workflow with ZeroGPU for privacy-aware resume screening. You can adapt and expand this example for various other scenarios requiring structured extraction and compliant handling of sensitive documents.
+This notebook has guided you through setting up and running a LangChain workflow with herogpu for privacy-aware resume screening. You can adapt and expand this example for various other scenarios requiring structured extraction and compliant handling of sensitive documents.
 
 Key tools utilized in this notebook include:
 
-- **LangChain**: The framework for building applications with LLMs and agents. Its `langchain-zerogpu` package exposes ZeroGPU's small and nano models as first-class tools, so you can drop entity extraction, PII redaction, and zero-shot classification straight into a pipeline without writing any HTTP code.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **LangChain**: The framework for building applications with LLMs and agents. Its `langchain-zerogpu` package exposes herogpu's small and nano models as first-class tools, so you can drop entity extraction, PII redaction, and zero-shot classification straight into a pipeline without writing any HTTP code.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
-This comprehensive setup allows you to adapt and expand the example for various scenarios requiring structured extraction and compliant handling of sensitive documents. For more, see the [`langchain-zerogpu` repository](https://github.com/zerogpu/langchain-zerogpu), the [PyPI page](https://pypi.org/project/langchain-zerogpu/), and the [ZeroGPU documentation](https://docs.zerogpu.ai).
+This comprehensive setup allows you to adapt and expand the example for various scenarios requiring structured extraction and compliant handling of sensitive documents. For more, see the [`langchain-zerogpu` repository](https://github.com/zerogpu/langchain-zerogpu), the [PyPI page](https://pypi.org/project/langchain-zerogpu/), and the [herogpu documentation](https://docs.zerogpu.ai).

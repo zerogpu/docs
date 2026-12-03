@@ -1,28 +1,28 @@
 ---
-title: "🏷️ Tag Customer Reviews Overnight with the ZeroGPU Batch API"
-sidebarTitle: "Tag Customer Reviews Overnight with the ZeroGPU Batch API"
-description: "Tag a CSV of customer reviews with sentiment and topics in one overnight job using the ZeroGPU Batch API and LFM2.5-1.2B-Instruct, then recover any failed rows by custom_id."
+title: "🏷️ Tag Customer Reviews Overnight with the herogpu Batch API"
+sidebarTitle: "Tag Customer Reviews Overnight with the herogpu Batch API"
+description: "Tag a CSV of customer reviews with sentiment and topics in one overnight job using the herogpu Batch API and LFM2.5-1.2B-Instruct, then recover any failed rows by custom_id."
 ---
 
 import { AgentRecipe } from "/snippets/agent-recipe.jsx";
 
 <AgentRecipe
   goal="Tag a CSV of customer reviews with sentiment and topics in one overnight Batch API job on LFM2.5-1.2B-Instruct, then recover failed rows by custom_id."
-  stack="Python with requests and the ZeroGPU Files and Batch APIs (JSONL input)."
+  stack="Python with requests and the herogpu Files and Batch APIs (JSONL input)."
   verify="Run it on a small sample reviews.csv and show me the first rows of tagged.csv."
 />
 
-This notebook shows how to use the ZeroGPU Batch API to tag a CSV of customer reviews in a single asynchronous job. You hand the API a `reviews.csv` with one review per row, and you get back a `tagged.csv` with a `sentiment` label and a short list of `topics` for every row, plus a recoverable list of any rows that failed. By combining the Batch API's OpenAI-compatible JSONL flow with LFM2.5-1.2B-Instruct, this notebook walks you through a practical pattern where thousands of rows are tagged overnight at a fraction of the cost of synchronous calls, keyed back to their source rows by `custom_id`.
+This notebook shows how to use the herogpu Batch API to tag a CSV of customer reviews in a single asynchronous job. You hand the API a `reviews.csv` with one review per row, and you get back a `tagged.csv` with a `sentiment` label and a short list of `topics` for every row, plus a recoverable list of any rows that failed. By combining the Batch API's OpenAI-compatible JSONL flow with LFM2.5-1.2B-Instruct, this notebook walks you through a practical pattern where thousands of rows are tagged overnight at a fraction of the cost of synchronous calls, keyed back to their source rows by `custom_id`.
 
 For the full reference, see the [Batch API quickstart](/docs/batch/getting-started).
 
 For another end-to-end workflow, see:
-**[Screen resumes with LangChain and ZeroGPU](https://zerogpu.ai/cookbook/langchain-resume-screening)**.
+**[Screen resumes with LangChain and herogpu](https://zerogpu.ai/cookbook/langchain-resume-screening)**.
 
 In this notebook, you'll explore:
 
-- **ZeroGPU Batch API**: An asynchronous, OpenAI-compatible endpoint that takes thousands of `/v1/chat/completions` requests as a single JSONL file and returns the results within a completion window, at a lower per-request cost than synchronous calls. Here it tags every row of a customer-review CSV in one overnight job.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **herogpu Batch API**: An asynchronous, OpenAI-compatible endpoint that takes thousands of `/v1/chat/completions` requests as a single JSONL file and returns the results within a completion window, at a lower per-request cost than synchronous calls. Here it tags every row of a customer-review CSV in one overnight job.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 - **LFM2.5-1.2B-Instruct**: A small, fast instruct model that handles short-form classification well, keeping per-row cost low while still producing open-vocabulary topics and a JSON tag. See the [model card](/api-reference/models/lfm2-5-1-2b-instruct) for context window and playground.
 
 This setup not only demonstrates a practical application of large-scale review tagging, but also provides a flexible framework that can be adapted to other real-world scenarios requiring high-volume, asynchronous classification over tabular data.
@@ -43,7 +43,7 @@ Prefer a quick walkthrough? Watch the full demo here:
 
 ## 📦 Installation
 
-First, install `requests`, the only dependency for driving the Batch API from Python. You reach ZeroGPU through its OpenAI-compatible REST surface, so no SDK is required:
+First, install `requests`, the only dependency for driving the Batch API from Python. You reach herogpu through its OpenAI-compatible REST surface, so no SDK is required:
 
 ```bash
 !pip install requests
@@ -53,9 +53,9 @@ The cURL examples below also use `jq` to pretty-print JSON responses. For the fu
 
 ## 🔑 Setting Up API Keys
 
-You'll need to set up your ZeroGPU API key so that every Batch API call authenticates. This ensures the upload, create, poll, and download calls can reach ZeroGPU securely. A Project ID is optional: supply one only if you want to scope the batch to a specific project.
+You'll need to set up your herogpu API key so that every Batch API call authenticates. This ensures the upload, create, poll, and download calls can reach herogpu securely. A Project ID is optional: supply one only if you want to scope the batch to a specific project.
 
-You can go to [here](https://platform.herogpu.com/dashboard) to get an API key and Project ID from ZeroGPU. The key starts with `zgpu-api-` and the Project ID (UUID) is on the project settings page.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key and Project ID from herogpu. The key starts with `zgpu-api-` and the Project ID (UUID) is on the project settings page.
 
 ```python Python
 import os
@@ -63,7 +63,7 @@ from getpass import getpass
 
 # Prompt for the ZeroGPU API key securely
 zerogpu_api_key = getpass('Enter your ZeroGPU API key: ')
-os.environ["ZEROGPU_API_KEY"] = zerogpu_api_key
+os.environ["HEROGPU_API_KEY"] = zerogpu_api_key
 
 # Optional: press Enter to skip and run unscoped
 zerogpu_project_id = getpass('Enter your ZeroGPU Project ID (optional): ')
@@ -74,7 +74,7 @@ if zerogpu_project_id:
 This cookbook calls the raw REST surface with the `x-api-key` and `x-project-id` headers (`x-project-id` is optional - it scopes requests to a project). If you use an SDK client, authentication is handled for you. The cURL examples read the same values from your shell environment, and you can leave `ZEROGPU_PROJECT_ID` unset:
 
 ```bash
-export ZEROGPU_API_KEY="zgpu-api-..."
+export HEROGPU_API_KEY="zgpu-api-..."
 export ZEROGPU_PROJECT_ID="your-project-uuid"   # optional
 ```
 
@@ -82,7 +82,7 @@ export ZEROGPU_PROJECT_ID="your-project-uuid"   # optional
 import os, requests
 
 headers = {
-    "x-api-key":    os.environ["ZEROGPU_API_KEY"],
+    "x-api-key":    os.environ["HEROGPU_API_KEY"],
     "content-type": "application/json",
 }
 # x-project-id is optional; send it only when scoping to a project
@@ -115,7 +115,7 @@ print(resp["choices"][0]["message"]["content"])
 
 For a fixed, short taxonomy, a classifier head like [deberta-v3-small](/api-reference/models/deberta-v3-small) for sentiment or [zlm-v1-iab-classify-edge](/api-reference/models/zlm-v1-iab-classify-edge) for IAB topics is cheaper and slots into the same batch flow. Reach for LFM only when you need open-vocabulary topics or a free-form rationale.
 
-🎉 **ZeroGPU tags a review in a single call, returning a clean JSON object you can parse straight into a row, the building block for tagging an entire CSV at once!**
+🎉 **herogpu tags a review in a single call, returning a clean JSON object you can parse straight into a row, the building block for tagging an entire CSV at once!**
 
 ## 🌙 Tag a CSV of Reviews Overnight
 
@@ -180,14 +180,14 @@ Upload the JSONL with `purpose=batch`, then create the batch against `/v1/chat/c
 ```bash cURL
 # 1. Upload the JSONL
 curl -X POST https://api.herogpu.com/v1/files \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -F purpose=batch \
   -F file=@input.jsonl
 # -> { "id": "file-abc123...", "status": "processed", ... }
 
 # 2. Create the batch
 curl -X POST https://api.herogpu.com/v1/batches \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -H "content-type: application/json" \
   -d '{
     "input_file_id":     "file-abc123...",
@@ -202,7 +202,7 @@ curl -X POST https://api.herogpu.com/v1/batches \
 import os, requests
 
 BASE    = "https://api.herogpu.com"
-HEADERS = {"x-api-key": os.environ["ZEROGPU_API_KEY"]}
+HEADERS = {"x-api-key": os.environ["HEROGPU_API_KEY"]}
 # x-project-id is optional; send it only when scoping to a project
 if os.environ.get("ZEROGPU_PROJECT_ID"):
     HEADERS["x-project-id"] = os.environ["ZEROGPU_PROJECT_ID"]
@@ -277,7 +277,7 @@ import time
 import requests
 
 BASE    = "https://api.herogpu.com"
-HEADERS = {"x-api-key": os.environ["ZEROGPU_API_KEY"]}
+HEADERS = {"x-api-key": os.environ["HEROGPU_API_KEY"]}
 # x-project-id is optional; send it only when scoping to a project
 if os.environ.get("ZEROGPU_PROJECT_ID"):
     HEADERS["x-project-id"] = os.environ["ZEROGPU_PROJECT_ID"]
@@ -559,7 +559,7 @@ import os
 import requests
 
 BASE    = "https://api.herogpu.com"
-HEADERS = {"x-api-key": os.environ["ZEROGPU_API_KEY"]}
+HEADERS = {"x-api-key": os.environ["HEROGPU_API_KEY"]}
 # x-project-id is optional; send it only when scoping to a project
 if os.environ.get("ZEROGPU_PROJECT_ID"):
     HEADERS["x-project-id"] = os.environ["ZEROGPU_PROJECT_ID"]
@@ -598,12 +598,12 @@ Common per-line error codes: `invalid_request_error` (repair the line locally an
 
 ## 🌟 Highlights
 
-This notebook has guided you through setting up and running a ZeroGPU Batch API workflow for tagging a CSV of customer reviews with sentiment and topics. You can adapt and expand this example for various other scenarios requiring high-volume, asynchronous classification over tabular data.
+This notebook has guided you through setting up and running a herogpu Batch API workflow for tagging a CSV of customer reviews with sentiment and topics. You can adapt and expand this example for various other scenarios requiring high-volume, asynchronous classification over tabular data.
 
 Key tools utilized in this notebook include:
 
-- **ZeroGPU Batch API**: An asynchronous, OpenAI-compatible endpoint that takes thousands of `/v1/chat/completions` requests as a single JSONL file and returns the results within a completion window, at a lower per-request cost than synchronous calls. Here it tags every row of a customer-review CSV in one overnight job.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **herogpu Batch API**: An asynchronous, OpenAI-compatible endpoint that takes thousands of `/v1/chat/completions` requests as a single JSONL file and returns the results within a completion window, at a lower per-request cost than synchronous calls. Here it tags every row of a customer-review CSV in one overnight job.
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 - **LFM2.5-1.2B-Instruct**: A small, fast instruct model that handles short-form classification well, keeping per-row cost low while still producing open-vocabulary topics and a JSON tag. See the [model card](/api-reference/models/lfm2-5-1-2b-instruct) for context window and playground.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring high-volume, asynchronous classification over tabular data.

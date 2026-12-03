@@ -1,12 +1,12 @@
 ---
 title: "Android"
 icon: "android"
-description: "Turn devices running your Android app into ZeroGPU edge inference nodes with the ZeroGPU Android SDK."
+description: "Turn devices running your Android app into herogpu edge inference nodes with the herogpu Android SDK."
 ---
 
 ## Overview
 
-The ZeroGPU Android SDK (`ai.zerogpu:android-sdk`) turns the devices running your app into on-device inference nodes on the ZeroGPU network. Once started, it registers the device, downloads the model the network assigns, and serves inference tasks locally with ONNX Runtime (and a bundled llama.cpp for GGUF models).
+The herogpu Android SDK (`ai.zerogpu:android-sdk`) turns the devices running your app into on-device inference nodes on the herogpu network. Once started, it registers the device, downloads the model the network assigns, and serves inference tasks locally with ONNX Runtime (and a bundled llama.cpp for GGUF models).
 
 The SDK follows your app's lifecycle: it contributes compute while the app is in the foreground and disconnects when the app goes to the background.
 
@@ -92,7 +92,7 @@ Optional constructor parameters:
 | Parameter | Default | Description |
 |---|---|---|
 | `enableLogs` | `false` | Write the SDK's logcat output. Turn on while integrating. |
-| `enableTelemetry` | `true` | Send lifecycle and error events to ZeroGPU. |
+| `enableTelemetry` | `true` | Send lifecycle and error events to herogpu. |
 | `resourcePolicy` | `ResourcePolicy()` | Local limits: `maxModelBytes`, `memoryBudgetFraction`, `disableGuardrails`. |
 | `listener` | `null` | A `ZeroGpuListener` for lifecycle callbacks (see [Device lifecycle](#device-lifecycle)). |
 | `customParams` | `emptyMap()` | Up to three reporting slots, `cust_param1`–`cust_param3`. Values only; no personal data. |
@@ -112,7 +112,7 @@ zeroGpu = ZeroGpuSdk(
 )
 ```
 
-Both are optional and need SDK 0.5.0 or later. Leaving them unset never affects registration or inference; ZeroGPU then uses the app your SDK key belongs to.
+Both are optional and need SDK 0.5.0 or later. Leaving them unset never affects registration or inference; herogpu then uses the app your SDK key belongs to.
 
 ## Authentication
 
@@ -146,7 +146,7 @@ zerogpu.operatorKey=zgpu-sdk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 Registration is automatic. After `start()`, while the app is in the foreground, the SDK:
 
-1. Connects the device to ZeroGPU with your SDK key.
+1. Connects the device to herogpu with your SDK key.
 2. Downloads a model and caches it on the device. Models are only downloaded again when they change.
 3. Marks the device ready to serve tasks.
 

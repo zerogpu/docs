@@ -1,7 +1,7 @@
 ---
 title: "🎯 Turn Raw Content into Targeted Copy with the IAB Classifier and Claude"
 sidebarTitle: "Turn Raw Content into Targeted Copy with the IAB Classifier and Claude"
-description: "Connect the ZeroGPU MCP server in Claude Desktop so Claude can call the zlm-v1-iab-classify-edge model, then turn the returned IAB categories, audience segments, and confidence scores into three targeted outputs: an ad brief, a newsletter blurb, and a content pitch."
+description: "Connect the herogpu MCP server in Claude Desktop so Claude can call the zlm-v1-iab-classify-edge model, then turn the returned IAB categories, audience segments, and confidence scores into three targeted outputs: an ad brief, a newsletter blurb, and a content pitch."
 integration: mcp
 tag: "MCP Server"
 ---
@@ -9,21 +9,21 @@ tag: "MCP Server"
 import { AgentRecipe } from "/snippets/agent-recipe.jsx";
 
 <AgentRecipe
-  goal="Connect the ZeroGPU MCP server so Claude can classify content with zlm-v1-iab-classify-edge, then turn the IAB categories into an ad brief, a newsletter blurb and a content pitch."
-  stack="The ZeroGPU MCP server in an MCP client such as Claude Desktop or Claude Code."
+  goal="Connect the herogpu MCP server so Claude can classify content with zlm-v1-iab-classify-edge, then turn the IAB categories into an ad brief, a newsletter blurb and a content pitch."
+  stack="The herogpu MCP server in an MCP client such as Claude Desktop or Claude Code."
   verify="Classify one sample article and show me the three targeted outputs."
 />
 
-This guide shows how to combine ZeroGPU's `zlm-v1-iab-classify-edge` model with Claude entirely inside Claude Desktop, with no code to write or run. You connect the hosted ZeroGPU MCP server once, then Claude reads your article, calls the IAB classifier as a tool to get hard signals (IAB content categories, audience segments, and confidence scores), and uses those signals to write an Ad Brief, a Newsletter Blurb, and a Content Pitch, each in a distinct voice. By pairing ZeroGPU's edge classifier with Claude's writing, this guide walks you through a transparent, reproducible pipeline where the classification numbers visibly drive every line of copy, all from a chat window.
+This guide shows how to combine herogpu's `zlm-v1-iab-classify-edge` model with Claude entirely inside Claude Desktop, with no code to write or run. You connect the hosted herogpu MCP server once, then Claude reads your article, calls the IAB classifier as a tool to get hard signals (IAB content categories, audience segments, and confidence scores), and uses those signals to write an Ad Brief, a Newsletter Blurb, and a Content Pitch, each in a distinct voice. By pairing herogpu's edge classifier with Claude's writing, this guide walks you through a transparent, reproducible pipeline where the classification numbers visibly drive every line of copy, all from a chat window.
 
-For the full reference, see the [zlm-v1-iab-classify-edge model card](/api-reference/models/zlm-v1-iab-classify-edge) and the [ZeroGPU MCP server guide](/integrations/mcp).
+For the full reference, see the [zlm-v1-iab-classify-edge model card](/api-reference/models/zlm-v1-iab-classify-edge) and the [herogpu MCP server guide](/integrations/mcp).
 
 In this guide, you'll explore:
 
-- **ZeroGPU IAB Classifier (`zlm-v1-iab-classify-edge`)**: An edge-served model that maps any text straight to the IAB Content Taxonomy, returning content categories, audience segments, and a per-label confidence score in a single call. No instructions or prompt engineering needed, you send text and get structured signals back. See the [model card](/api-reference/models/zlm-v1-iab-classify-edge).
-- **ZeroGPU MCP Server**: The hosted Model Context Protocol server at `https://mcp.zerogpu.ai/mcp` that exposes ZeroGPU's edge models, including the IAB classifier as `zerogpu_classify_iab`, as MCP tools any client can call. Connect it once and Claude Desktop can reach the classifier directly. See the [MCP server guide](/integrations/mcp).
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Claude Desktop**: Anthropic's desktop app for Claude. Here it orchestrates the pipeline: it connects to the ZeroGPU MCP server, calls the classifier as a tool, reads the returned IAB categories, audience segments, and confidence scores, and writes three distinct outputs grounded in those numbers.
+- **herogpu IAB Classifier (`zlm-v1-iab-classify-edge`)**: An edge-served model that maps any text straight to the IAB Content Taxonomy, returning content categories, audience segments, and a per-label confidence score in a single call. No instructions or prompt engineering needed, you send text and get structured signals back. See the [model card](/api-reference/models/zlm-v1-iab-classify-edge).
+- **herogpu MCP Server**: The hosted Model Context Protocol server at `https://mcp.zerogpu.ai/mcp` that exposes herogpu's edge models, including the IAB classifier as `zerogpu_classify_iab`, as MCP tools any client can call. Connect it once and Claude Desktop can reach the classifier directly. See the [MCP server guide](/integrations/mcp).
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Claude Desktop**: Anthropic's desktop app for Claude. Here it orchestrates the pipeline: it connects to the herogpu MCP server, calls the classifier as a tool, reads the returned IAB categories, audience segments, and confidence scores, and writes three distinct outputs grounded in those numbers.
 
 This setup not only demonstrates a practical application of signal-driven copywriting, but also provides a flexible framework that can be adapted to other real-world scenarios requiring classification signals to steer content generation.
 
@@ -33,21 +33,21 @@ Prefer a quick walkthrough? Watch the full demo here:
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/KR4W-9Y_9dw?si=iJIDtH_zbZqIqcjW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## 🔑 Get Your ZeroGPU API Key
+## 🔑 Get Your herogpu API Key
 
-You'll need a ZeroGPU API key so Claude Desktop can authenticate to the MCP server. This is the only credential setup required, there are no packages to install and no keys to paste into code.
+You'll need a herogpu API key so Claude Desktop can authenticate to the MCP server. This is the only credential setup required, there are no packages to install and no keys to paste into code.
 
-You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from herogpu. The key starts with `zgpu-api-`.
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
+1. Sign in to the [herogpu dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`).
 
-Keep it handy for the next step. The classifier is reached through the hosted ZeroGPU MCP server, so no Anthropic API key or SDK is required, you just need the desktop app.
+Keep it handy for the next step. The classifier is reached through the hosted herogpu MCP server, so no Anthropic API key or SDK is required, you just need the desktop app.
 
-## 🔌 Connect the ZeroGPU MCP Server in Claude Desktop
+## 🔌 Connect the herogpu MCP Server in Claude Desktop
 
-The ZeroGPU MCP server is hosted at `https://mcp.zerogpu.ai/mcp` and authenticates with the `x-api-key` header (your API key) on every request; the `x-project-id` header (your Project ID) is optional. To make its tools available to Claude, add the server to Claude Desktop's MCP configuration.
+The herogpu MCP server is hosted at `https://mcp.zerogpu.ai/mcp` and authenticates with the `x-api-key` header (your API key) on every request; the `x-project-id` header (your Project ID) is optional. To make its tools available to Claude, add the server to Claude Desktop's MCP configuration.
 
 In Claude Desktop, open **Settings → Developer → Edit Config**, then add the `zerogpu` entry to `mcpServers` (substitute your real key):
 
@@ -65,11 +65,11 @@ In Claude Desktop, open **Settings → Developer → Edit Config**, then add the
 }
 ```
 
-Save the file and restart Claude Desktop. Once it reconnects, the ZeroGPU tools (including `zerogpu_classify_iab`) appear in the tools menu of any chat, and Claude can call them on its own. For the request and response shape behind the tool, see the [model card](/api-reference/models/zlm-v1-iab-classify-edge); for the full tool catalog, see the [MCP server guide](/integrations/mcp).
+Save the file and restart Claude Desktop. Once it reconnects, the herogpu tools (including `zerogpu_classify_iab`) appear in the tools menu of any chat, and Claude can call them on its own. For the request and response shape behind the tool, see the [model card](/api-reference/models/zlm-v1-iab-classify-edge); for the full tool catalog, see the [MCP server guide](/integrations/mcp).
 
-## 🏷️ Classify Content with the ZeroGPU MCP Server
+## 🏷️ Classify Content with the herogpu MCP Server
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will classify a short snippet of content against the IAB Content Taxonomy as a standalone example, straight from the Claude Desktop chat.
+herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will classify a short snippet of content against the IAB Content Taxonomy as a standalone example, straight from the Claude Desktop chat.
 
 `zlm-v1-iab-classify-edge` maps your input directly to the taxonomy, so you only send text and get back `audience` segments and `content` categories (in both `iab_1_0` and `iab_2_2` versions), each with a confidence `score`. To try it, just ask Claude to classify a sentence:
 
@@ -115,11 +115,11 @@ The tool result is a content block whose body parses to the structured signals:
 }
 ```
 
-🎉 **ZeroGPU effortlessly turns a sentence into IAB categories, audience segments, and confidence scores in one call, the structured signal layer your copy pipeline runs on!**
+🎉 **herogpu effortlessly turns a sentence into IAB categories, audience segments, and confidence scores in one call, the structured signal layer your copy pipeline runs on!**
 
 ## 🎯 Turn One Article into Three Targeted Outputs
 
-This section hands Claude a full article and one plain prompt, lets it call the ZeroGPU classifier as a tool, and turns the returned signals into three clearly different pieces of copy.
+This section hands Claude a full article and one plain prompt, lets it call the herogpu classifier as a tool, and turns the returned signals into three clearly different pieces of copy.
 
 For the classifier to be more than decoration, Claude has to actually call it and then let the numbers steer the writing. The cleanest way to lock that behavior in is a Claude Desktop **Project**: create one and paste the following into its custom instructions, so every chat in the project follows the same steps.
 
@@ -158,7 +158,7 @@ Classify it and return:
 3. Content Pitch
 ```
 
-If you'd rather not create a project, you can paste the strategist instructions at the top of the same message instead, just keep them above the article. Either way Claude reaches the classifier through the `zerogpu_classify_iab` tool, so the model never touches your ZeroGPU keys, it just asks for a classification and gets the structured result back.
+If you'd rather not create a project, you can paste the strategist instructions at the top of the same message instead, just keep them above the article. Either way Claude reaches the classifier through the `zerogpu_classify_iab` tool, so the model never touches your herogpu keys, it just asks for a classification and gets the structured result back.
 
 For the example, here is one real article, a product announcement, pasted in place of `[article text]`:
 
@@ -245,7 +245,7 @@ health-and-fitness newsletters where the Healthy Living segment over-indexes.
 
 ## 🧩 Plug In Your Content Source and Output Destinations
 
-The example above pastes one article into the chat and reads the outputs back. In a real workflow you'll want to pull content from somewhere and push the results somewhere, and because everything runs through MCP, you can do both without writing code, just by adding more MCP servers to Claude Desktop alongside ZeroGPU.
+The example above pastes one article into the chat and reads the outputs back. In a real workflow you'll want to pull content from somewhere and push the results somewhere, and because everything runs through MCP, you can do both without writing code, just by adding more MCP servers to Claude Desktop alongside herogpu.
 
 - **Sending content in**: Connect an MCP server for your content source (a CMS, a Google Drive, an RSS or web-fetch server) and ask Claude to grab the latest article, then run it through the same strategist steps. The IAB classifier sees whatever text Claude hands it.
 - **Sending outputs out**: Connect MCP servers for your destinations (an email tool, an ads platform, a docs or CMS server) and tell Claude where each section goes, for example "send the Ad Brief to the campaign draft, the Newsletter Blurb to the email block, and the Content Pitch to a new doc."
@@ -272,17 +272,17 @@ This pipeline is a foundation. A few directions to extend it:
 - **Personalization pipelines**: Run every incoming article through the classifier, then store the `audience` segments per piece. When a reader arrives, match their on-site behavior to those segments and let Claude rewrite the same blurb in the voice that segment responds to, turning one article into many audience-specific variants.
 - **Audience segmentation workflows**: Batch-classify your whole content library and cluster pieces by their `iab_2_2` categories and audience segments. The clusters become ready-made segments for email lists, ad campaigns, and editorial calendars, and Claude can draft a tailored pitch for each cluster from its dominant signals.
 
-For high-volume runs, pair this with the [ZeroGPU Batch API](/docs/batch/getting-started) to classify thousands of articles in one asynchronous job before the copy step.
+For high-volume runs, pair this with the [herogpu Batch API](/docs/batch/getting-started) to classify thousands of articles in one asynchronous job before the copy step.
 
 ## 🌟 Highlights
 
-This guide has walked you through combining ZeroGPU's IAB classifier with Claude inside Claude Desktop to turn one article into three targeted outputs driven by real classification signals, with no code to write or run. You can adapt and expand this example for various other scenarios requiring classification signals to steer content generation.
+This guide has walked you through combining herogpu's IAB classifier with Claude inside Claude Desktop to turn one article into three targeted outputs driven by real classification signals, with no code to write or run. You can adapt and expand this example for various other scenarios requiring classification signals to steer content generation.
 
 Key tools utilized in this guide include:
 
-- **ZeroGPU IAB Classifier (`zlm-v1-iab-classify-edge`)**: An edge-served model that maps any text straight to the IAB Content Taxonomy, returning content categories, audience segments, and a per-label confidence score in a single call. No instructions or prompt engineering needed, you send text and get structured signals back. See the [model card](/api-reference/models/zlm-v1-iab-classify-edge).
-- **ZeroGPU MCP Server**: The hosted Model Context Protocol server at `https://mcp.zerogpu.ai/mcp` that exposes ZeroGPU's edge models, including the IAB classifier as `zerogpu_classify_iab`, as MCP tools any client can call. Connect it once and Claude Desktop can reach the classifier directly. See the [MCP server guide](/integrations/mcp).
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Claude Desktop**: Anthropic's desktop app for Claude. Here it orchestrates the pipeline: it connects to the ZeroGPU MCP server, calls the classifier as a tool, reads the returned IAB categories, audience segments, and confidence scores, and writes three distinct outputs grounded in those numbers.
+- **herogpu IAB Classifier (`zlm-v1-iab-classify-edge`)**: An edge-served model that maps any text straight to the IAB Content Taxonomy, returning content categories, audience segments, and a per-label confidence score in a single call. No instructions or prompt engineering needed, you send text and get structured signals back. See the [model card](/api-reference/models/zlm-v1-iab-classify-edge).
+- **herogpu MCP Server**: The hosted Model Context Protocol server at `https://mcp.zerogpu.ai/mcp` that exposes herogpu's edge models, including the IAB classifier as `zerogpu_classify_iab`, as MCP tools any client can call. Connect it once and Claude Desktop can reach the classifier directly. See the [MCP server guide](/integrations/mcp).
+- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Claude Desktop**: Anthropic's desktop app for Claude. Here it orchestrates the pipeline: it connects to the herogpu MCP server, calls the classifier as a tool, reads the returned IAB categories, audience segments, and confidence scores, and writes three distinct outputs grounded in those numbers.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring classification signals to steer content generation.

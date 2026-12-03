@@ -1,16 +1,16 @@
 ---
 title: "MCP Server"
-description: "Connect any MCP client to ZeroGPU's nano language models over the Model Context Protocol."
+description: "Connect any MCP client to herogpu's nano language models over the Model Context Protocol."
 icon: "plug"
 ---
 
 The [Model Context Protocol](https://modelcontextprotocol.io) (MCP) is an open standard that lets AI assistants and agents discover and call external tools through a uniform interface. An MCP client (Claude Desktop, Claude Code, Cursor, your own agent runtime, and others) connects to an MCP server, lists the tools it exposes, and invokes them with structured arguments. Because the protocol is transport- and vendor-neutral, one server works across every compliant client without bespoke glue code.
 
-ZeroGPU is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
-This guide connects an MCP client to the hosted ZeroGPU MCP server at `https://mcp.zerogpu.ai/mcp`. The server speaks the streamable HTTP transport and exposes ZeroGPU's edge models (summarization, classification, entity and PII extraction, safety moderation, embeddings, short chat, and more) as MCP tools, so a host model like Claude can offload cheap, well-defined NLP work instead of doing it itself. By the end you'll be able to authenticate, list the available tools, and call any of them, including a worked example for the `zerogpu_summarize` tool.
+This guide connects an MCP client to the hosted herogpu MCP server at `https://mcp.zerogpu.ai/mcp`. The server speaks the streamable HTTP transport and exposes herogpu's edge models (summarization, classification, entity and PII extraction, safety moderation, embeddings, short chat, and more) as MCP tools, so a host model like Claude can offload cheap, well-defined NLP work instead of doing it itself. By the end you'll be able to authenticate, list the available tools, and call any of them, including a worked example for the `zerogpu_summarize` tool.
 
 ## Video walkthrough
 
@@ -23,18 +23,18 @@ Watch the full demo here:
 ### Prerequisites
 
 - An MCP-capable client (Claude Desktop, Claude Code, Cursor, or any runtime that speaks MCP over streamable HTTP).
-- A ZeroGPU [API key](https://platform.herogpu.com/dashboard).
+- A herogpu [API key](https://platform.herogpu.com/dashboard).
 - A model ID from the [model catalog](/docs/model-catalog) if you plan to override the default model on `zerogpu_chat`.
 
-### Get your ZeroGPU API key
+### Get your herogpu API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
+1. Sign in to the [herogpu dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`).
 
 ### Connect the server
 
-The ZeroGPU MCP server authenticates with the `x-api-key` header (your API key) on every request; the `x-project-id` header (your Project ID) is optional. Most clients let you declare a remote server with custom headers in a config file. Using placeholders:
+The herogpu MCP server authenticates with the `x-api-key` header (your API key) on every request; the `x-project-id` header (your Project ID) is optional. Most clients let you declare a remote server with custom headers in a config file. Using placeholders:
 
 ```json
 {
@@ -61,15 +61,15 @@ Never commit real credentials. Keep them in environment variables or a local, gi
 
 ### Your first request
 
-Once the server is registered, the client performs the MCP handshake (`initialize`, then `notifications/initialized`) automatically and the ZeroGPU tools become available to the host model. To verify the connection end to end without a client, you can drive the streamable HTTP transport directly with `curl`. First initialize a session and capture the `mcp-session-id` response header:
+Once the server is registered, the client performs the MCP handshake (`initialize`, then `notifications/initialized`) automatically and the herogpu tools become available to the host model. To verify the connection end to end without a client, you can drive the streamable HTTP transport directly with `curl`. First initialize a session and capture the `mcp-session-id` response header:
 
 ```bash
-export ZEROGPU_API_KEY="<YOUR_API_KEY>"
+export HEROGPU_API_KEY="<YOUR_API_KEY>"
 
 curl -sS -D - https://mcp.zerogpu.ai/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
 ```
 
@@ -79,7 +79,7 @@ The server replies with its capabilities and returns an `mcp-session-id` header.
 curl -sS https://mcp.zerogpu.ai/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -H "mcp-session-id: <SESSION_ID>" \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"zerogpu_health","arguments":{}}}'
 ```
@@ -100,15 +100,15 @@ Inside the tool result you'll get back overall and per-component status:
 
 ## Usage
 
-The server exposes 14 tools. Every tool name is prefixed with `zerogpu_`, takes a JSON `arguments` object, and returns a single text content block whose body is a JSON string. The list below is the live tool catalog discovered from the server's `tools/list` response; each entry shows what the tool does, which ZeroGPU model or endpoint backs it, its full argument surface, and the shape of the response.
+The server exposes 14 tools. Every tool name is prefixed with `zerogpu_`, takes a JSON `arguments` object, and returns a single text content block whose body is a JSON string. The list below is the live tool catalog discovered from the server's `tools/list` response; each entry shows what the tool does, which herogpu model or endpoint backs it, its full argument surface, and the shape of the response.
 
 Throughout this section, "client" means any MCP host (Claude, Cursor, your own runtime). When a tool auto-invokes, the host model picks it based on the intent words in your request; you can also call any tool explicitly by name through your client's tool-call interface.
 
 #### `zerogpu_health`
 
-Ping the ZeroGPU Orchestration API to confirm it is reachable and return per-component status. Use it as a pre-flight before a batch of calls, or when other tools start failing.
+Ping the herogpu Orchestration API to confirm it is reachable and return per-component status. Use it as a pre-flight before a batch of calls, or when other tools start failing.
 
-- **Backed by:** ZeroGPU Orchestration API health endpoint.
+- **Backed by:** herogpu Orchestration API health endpoint.
 
 | Name | Required | Default | Description |
 | --- | --- | --- | --- |
@@ -118,7 +118,7 @@ Returns an object with a top-level `status` and a `components` map (`worker`, `r
 
 #### `zerogpu_summarize`
 
-Summarize, condense, shorten, recap, or TL;DR any text passage (articles, emails, meeting notes, transcripts, docs, chat logs). Runs on a fast small instruct model on the ZeroGPU edge, far cheaper than summarizing the text with the host model.
+Summarize, condense, shorten, recap, or TL;DR any text passage (articles, emails, meeting notes, transcripts, docs, chat logs). Runs on a fast small instruct model on the herogpu edge, far cheaper than summarizing the text with the host model.
 
 - **Backed by:** `llama-3.1-8b-instruct-fast`.
 
@@ -127,7 +127,7 @@ Summarize, condense, shorten, recap, or TL;DR any text passage (articles, emails
 | `text` | yes | - | The passage to summarize (non-empty). |
 | `max_tokens` | optional | model default | Upper bound on summary length, `1` to `2048`. |
 
-Returns `summary`, the `model` used, a `usage` token breakdown, and a `savings` object comparing ZeroGPU cost to a frontier-model baseline. See the full worked example below.
+Returns `summary`, the `model` used, a `usage` token breakdown, and a `savings` object comparing herogpu cost to a frontier-model baseline. See the full worked example below.
 
 #### `zerogpu_classify_iab`
 
@@ -363,7 +363,7 @@ The simplest end-to-end call is summarization. In an MCP client, just ask the ho
 curl -sS https://mcp.zerogpu.ai/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -H "mcp-session-id: <SESSION_ID>" \
   -d '{
     "jsonrpc": "2.0",
@@ -399,7 +399,7 @@ The tool result is a text content block whose body parses to:
 }
 ```
 
-Every generative tool returns a `usage` and `savings` block like this, so you can measure exactly how much offloading the task to ZeroGPU saved versus running it on a frontier model.
+Every generative tool returns a `usage` and `savings` block like this, so you can measure exactly how much offloading the task to herogpu saved versus running it on a frontier model.
 
 ### Patterns and recipes
 
@@ -454,7 +454,7 @@ Every tool at a glance.
 
 ## Conclusion
 
-The ZeroGPU MCP server turns every edge model into a first-class tool that any MCP client can call, so a host model can hand off summarization, classification, extraction, and short chat to a cheaper, faster model without leaving the conversation. It's a fast way to keep raw PII out of the host model's context, cut token spend on well-defined NLP work, and measure the savings on every call.
+The herogpu MCP server turns every edge model into a first-class tool that any MCP client can call, so a host model can hand off summarization, classification, extraction, and short chat to a cheaper, faster model without leaving the conversation. It's a fast way to keep raw PII out of the host model's context, cut token spend on well-defined NLP work, and measure the savings on every call.
 
 <CardGroup cols={2}>
   <Card title="Model Catalog" icon="layer-group" href="/docs/model-catalog">

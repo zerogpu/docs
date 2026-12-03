@@ -1,21 +1,21 @@
 ---
 title: "Production patterns"
-description: "What to get right when you move ZeroGPU from a first call into production."
+description: "What to get right when you move herogpu from a first call into production."
 ---
 
-Keep API keys in environment variables, never in source or client-side code. Handle the common status codes explicitly: 401 (missing API key), 403 (invalid API key), and 429 (rate limit). Set sensible timeouts and retries with backoff on 429 and 5xx. For large, non-real-time jobs, use the Batch and Files API instead of the synchronous endpoint - streaming is not supported in batch mode. Already on the OpenAI SDK? The drop-in client shown in the [Introduction](/) is the recommended way to call ZeroGPU from application code.
+Keep API keys in environment variables, never in source or client-side code. Handle the common status codes explicitly: 401 (missing API key), 403 (invalid API key), and 429 (rate limit). Set sensible timeouts and retries with backoff on 429 and 5xx. For large, non-real-time jobs, use the Batch and Files API instead of the synchronous endpoint - streaming is not supported in batch mode. Already on the OpenAI SDK? The drop-in client shown in the [Introduction](/) is the recommended way to call herogpu from application code.
 
 ## Keep secrets out of source
 
 Read your `x-api-key` (and `x-project-id`, if you scope requests to a project) from the environment (or a secrets manager) and inject them at deploy time. Never commit them, never ship them in a browser bundle or mobile app - a key embedded in client-side code is a public key.
 
 <Warning>
-  ZeroGPU calls authenticate from your backend. If you need to call from a browser or mobile client, proxy the request through a server you control so the key stays server-side.
+  herogpu calls authenticate from your backend. If you need to call from a browser or mobile client, proxy the request through a server you control so the key stays server-side.
 </Warning>
 
 ```bash
 # .env (git-ignored) - load with your process manager or dotenv
-export ZEROGPU_API_KEY="zgpu-..."
+export HEROGPU_API_KEY="zgpu-..."
 ```
 
 ## Handle status codes explicitly
@@ -92,7 +92,7 @@ Three rules cover almost every case:
 
 ### Using the OpenAI SDK (recommended)
 
-If you call ZeroGPU through the [drop-in OpenAI client](/), timeouts and retries are built in - set `timeout` and `max_retries` once on the client. The SDK retries `408`, `409`, `429`, and `5xx` with exponential backoff and respects `Retry-After` automatically.
+If you call herogpu through the [drop-in OpenAI client](/), timeouts and retries are built in - set `timeout` and `max_retries` once on the client. The SDK retries `408`, `409`, `429`, and `5xx` with exponential backoff and respects `Retry-After` automatically.
 
 <CodeGroup>
 
@@ -104,7 +104,7 @@ client = OpenAI(
     base_url="https://api.herogpu.com/v1",
     api_key="unused",  # ZeroGPU authenticates via the header below
     default_headers={
-        "x-api-key": os.environ["ZEROGPU_API_KEY"],
+        "x-api-key": os.environ["HEROGPU_API_KEY"],
     },
     timeout=30.0,    # seconds, per request
     max_retries=5,   # exponential backoff on 408 / 409 / 429 / 5xx
@@ -124,7 +124,7 @@ const client = new OpenAI({
   baseURL: 'https://api.herogpu.com/v1',
   apiKey: 'unused', // ZeroGPU authenticates via the header below
   defaultHeaders: {
-    'x-api-key': process.env.ZEROGPU_API_KEY,
+    'x-api-key': process.env.HEROGPU_API_KEY,
   },
   timeout: 30_000, // ms, per request
   maxRetries: 5,   // exponential backoff on 408 / 409 / 429 / 5xx
@@ -153,7 +153,7 @@ When you call the HTTP API directly, implement the loop yourself: a per-request 
 curl --retry 5 --retry-delay 1 --max-time 30 \
   https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
-  -H "x-api-key: $ZEROGPU_API_KEY" \
+  -H "x-api-key: $HEROGPU_API_KEY" \
   -d '{
     "model": "llama-3.1-8b-instruct-fast",
     "input": "Your input text here..."
@@ -170,7 +170,7 @@ URL = "https://api.herogpu.com/v1/responses"
 RETRIABLE = {408, 429, 500, 502, 503, 504}
 HEADERS = {
     "content-type": "application/json",
-    "x-api-key": os.environ["ZEROGPU_API_KEY"],
+    "x-api-key": os.environ["HEROGPU_API_KEY"],
 }
 
 
@@ -202,7 +202,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function createResponse(payload, { maxRetries = 5, timeoutMs = 30_000 } = {}) {
   const headers = {
     'content-type': 'application/json',
-    'x-api-key': process.env.ZEROGPU_API_KEY,
+    'x-api-key': process.env.HEROGPU_API_KEY,
   };
 
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
@@ -248,7 +248,7 @@ const RETRIABLE: [u16; 6] = [408, 429, 500, 502, 503, 504];
 
 async fn create_response(payload: Value, max_retries: u32) -> Result<Value, Box<dyn std::error::Error>> {
     let client = Client::builder().timeout(Duration::from_secs(30)).build()?;
-    let api_key = std::env::var("ZEROGPU_API_KEY")?;
+    let api_key = std::env::var("HEROGPU_API_KEY")?;
 
     for attempt in 0..=max_retries {
         let mut retry_after: Option<u64> = None;
@@ -319,7 +319,7 @@ func createResponse(payload map[string]any, maxRetries int) ([]byte, error) {
 	for attempt := 0; ; attempt++ {
 		req, _ := http.NewRequest("POST", "https://api.herogpu.com/v1/responses", bytes.NewReader(body))
 		req.Header.Set("content-type", "application/json")
-		req.Header.Set("x-api-key", os.Getenv("ZEROGPU_API_KEY"))
+		req.Header.Set("x-api-key", os.Getenv("HEROGPU_API_KEY"))
 
 		res, err := client.Do(req)
 		if err == nil && !retriable[res.StatusCode] {
@@ -369,7 +369,7 @@ def create_response(payload, max_retries: 5, timeout: 30)
 
   request = Net::HTTP::Post.new(ENDPOINT.request_uri)
   request['content-type'] = 'application/json'
-  request['x-api-key'] = ENV.fetch('ZEROGPU_API_KEY')
+  request['x-api-key'] = ENV.fetch('HEROGPU_API_KEY')
   request.body = payload.to_json
 
   (0..max_retries).each do |attempt|
