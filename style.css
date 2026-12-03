@@ -56,7 +56,7 @@ pre *,
   color: var(--hg-ink) !important;
 }
 
-/* Mintlify renders the products switcher as a small text-sm link; make it read as the primary Developers / Edge Providers toggle. */
+/* Mintlify renders the products switcher as a small text-sm link; make it read as the primary Builders / Monetize toggle. */
 .nav-dropdown-products-selector-trigger {
   height: 2.5rem !important;
   padding: 0.5rem 0.875rem !important;

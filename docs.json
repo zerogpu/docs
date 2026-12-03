@@ -64,7 +64,7 @@
   "navigation": {
     "products": [
       {
-        "product": "Developers",
+        "product": "Builders",
         "description": "Inference API, models, SDKs and integrations",
         "icon": "code",
         "tabs": [
@@ -272,7 +272,7 @@
         ]
       },
       {
-        "product": "Edge Providers",
+        "product": "Monetize",
         "description": "Earn from idle device compute",
         "icon": "microchip",
         "groups": [

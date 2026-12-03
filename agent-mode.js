@@ -4,7 +4,7 @@
  * right side, beside the icon links, and, in Agent mode, replaces
  * the page body with a plain-text view: key URLs, a hand-off prompt, and the page's Markdown
  * (Mintlify serves it at <path>.md). It also advertises that Markdown with <link rel=alternate>,
- * mirrors the mode into ?view=agent, and relabels the navbar button as Edge Portal inside Edge Providers.
+ * mirrors the mode into ?view=agent, and relabels the navbar button as Edge Portal inside Monetize.
  * Cookbook recipes add their own goal/stack/verify through <AgentRecipe> (snippets/agent-recipe.jsx).
  */
 (function () {
@@ -266,7 +266,7 @@
 
   var EDGE_PORTAL = { label: "Edge Portal", href: "https://edge.zerogpu.ai" };
 
-  // The navbar's primary button is global in docs.json; inside Edge Providers it points at the Edge portal instead.
+  // The navbar's primary button is global in docs.json; inside Monetize it points at the Edge portal instead.
   function relabelPrimaryButton() {
     var onEdge = pagePath().indexOf("/edge") === 0;
     document.querySelectorAll("#navbar a[data-zg-primary], #navbar a[href='https://platform.zerogpu.ai/']").forEach(function (a) {
