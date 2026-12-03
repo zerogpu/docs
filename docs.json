@@ -336,12 +336,12 @@
       },
       {
         "label": "",
-        "href": "https://discord.gg/58XZuxKyq6",
+        "href": "https://discord.gg/Ad5KZvAyky",
         "icon": "discord"
       },
       {
         "label": "",
-        "href": "https://x.com/ZeroGPU_AI",
+        "href": "https://x.com/herogpu",
         "icon": "x-twitter"
       }
     ],
@@ -640,7 +640,13 @@
   "footer": {
     "socials": {
       "website": "https://herogpu.com",
-      "github": "https://github.com/zerogpu"
+      "github": "https://github.com/zerogpu",
+      "discord": "https://discord.gg/Ad5KZvAyky",
+      "x": "https://x.com/herogpu",
+      "linkedin": "https://www.linkedin.com/company/herogpu",
+      "youtube": "https://www.youtube.com/@herogpu",
+      "medium": "https://medium.com/@herogpu",
+      "instagram": "https://www.instagram.com/herogpuai"
     }
   }
 }

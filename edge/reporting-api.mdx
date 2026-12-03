@@ -6,7 +6,7 @@ description: "Pull your apps' requests, token usage, devices, and earnings into 
 The Reporting API gives Edge Providers server-to-server access to the same numbers the [Edge Operator Portal](https://edge.herogpu.com) shows: requests and tokens served, devices registered, and estimated earnings for each app, overall, per device, or per end user.
 
 ```
-https://api-analytics.zerogpu.ai
+https://api-analytics.herogpu.com
 ```
 
 Every endpoint is a `GET` scoped to one of your apps. The endpoints come in two groups, the same as the **Try it** panel on the portal's Reporting page:
@@ -67,7 +67,7 @@ Totals for an app, and the same usage broken down by device.
 <CodeGroup>
 
 ```bash cURL
-curl "https://api-analytics.zerogpu.ai/app/edge-operator?appId=YOUR_APP_ID&range=30d" \
+curl "https://api-analytics.herogpu.com/app/edge-operator?appId=YOUR_APP_ID&range=30d" \
   -H "Authorization: Bearer $ZGPU_REPORTING_KEY"
 ```
 
@@ -75,7 +75,7 @@ curl "https://api-analytics.zerogpu.ai/app/edge-operator?appId=YOUR_APP_ID&range
 import os, requests
 
 r = requests.get(
-    "https://api-analytics.zerogpu.ai/app/edge-operator",
+    "https://api-analytics.herogpu.com/app/edge-operator",
     params={"appId": "YOUR_APP_ID", "range": "30d"},
     headers={"Authorization": f"Bearer {os.environ['ZGPU_REPORTING_KEY']}"},
 )
@@ -85,7 +85,7 @@ print(r.json())
 
 ```javascript Node.js
 const params = new URLSearchParams({ appId: "YOUR_APP_ID", range: "30d" });
-const res = await fetch(`https://api-analytics.zerogpu.ai/app/edge-operator?${params}`, {
+const res = await fetch(`https://api-analytics.herogpu.com/app/edge-operator?${params}`, {
   headers: { Authorization: `Bearer ${process.env.ZGPU_REPORTING_KEY}` },
 });
 if (!res.ok) throw new Error(`Reporting API ${res.status}`);
@@ -124,7 +124,7 @@ console.log(await res.json());
 | `cust_param1`, `cust_param2`, `cust_param3` | none | Count only usage that carried these values, with the same rules as [By custom param](#by-custom-param). For example, pass your user ID to see which devices served that user. |
 
 ```bash
-curl "https://api-analytics.zerogpu.ai/app/devices?appId=YOUR_APP_ID&range=7d&limit=100&offset=0" \
+curl "https://api-analytics.herogpu.com/app/devices?appId=YOUR_APP_ID&range=7d&limit=100&offset=0" \
   -H "Authorization: Bearer $ZGPU_REPORTING_KEY"
 ```
 
@@ -155,7 +155,7 @@ Your app can tag the work its devices serve with up to three custom params (`cus
 `GET /app/earnings` returns requests, tokens, and earnings for usage that carried the custom param values you pass.
 
 ```bash
-curl "https://api-analytics.zerogpu.ai/app/earnings?appId=YOUR_APP_ID&range=30d&cust_param1=user-123" \
+curl "https://api-analytics.herogpu.com/app/earnings?appId=YOUR_APP_ID&range=30d&cust_param1=user-123" \
   -H "Authorization: Bearer $ZGPU_REPORTING_KEY"
 ```
 

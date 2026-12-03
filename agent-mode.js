@@ -164,7 +164,7 @@
       isEdge
         ? [
             ["portal", "https://edge.herogpu.com"],
-            ["agent", "https://apps.zerogpu.ai/edge"],
+            ["agent", "https://apps.herogpu.com/edge"],
             ["key", "SDK key zgpu-sdk-… (env HEROGPU_SDK_KEY)"],
           ]
         : [
