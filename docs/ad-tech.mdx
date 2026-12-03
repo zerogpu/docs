@@ -3,7 +3,7 @@ title: "Ad Tech"
 description: "Edge IAB classifiers that map content to taxonomy, audience, and intent signals for programmatic advertising."
 ---
 
-Ad tech models map content to the IAB Content Taxonomy and the audience signals that programmatic advertising runs on. herogpu offers a base IAB classifier tuned for real-time categorization at the edge, an enriched variant that adds topics, keywords, and inferred intent, and a signal extractor that turns free text into structured targeting signals. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions).
+Ad tech models map content to the IAB Content Taxonomy and the audience signals that programmatic advertising runs on. Herogpu offers a base IAB classifier tuned for real-time categorization at the edge, an enriched variant that adds topics, keywords, and inferred intent, and a signal extractor that turns free text into structured targeting signals. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions).
 
 | Model | Input /1M | Output /1M | Max tokens |
 | --- | ---: | ---: | ---: |
@@ -14,7 +14,7 @@ Ad tech models map content to the IAB Content Taxonomy and the audience signals 
 
 ## zlm-v1-iab-classify-edge
 
-> herogpu's IAB classifier maps any text to the industry-standard IAB Content Taxonomy in a single, fast inference call. Each call returns categories across both the 1.0 and 2.2 taxonomies plus matched audience segments, every result scored for confidence. With support for 50+ languages, it classifies multilingual content without a translation step. At 90M parameters on ONNX, it's built for the high-volume, sub-millisecond classification that ad tech and content platforms demand, right at the edge. When you need clean category and audience signals on every request, this is the model — and when you need the full profile, reach for the enriched variant.
+> Herogpu's IAB classifier maps any text to the industry-standard IAB Content Taxonomy in a single, fast inference call. Each call returns categories across both the 1.0 and 2.2 taxonomies plus matched audience segments, every result scored for confidence. With support for 50+ languages, it classifies multilingual content without a translation step. At 90M parameters on ONNX, it's built for the high-volume, sub-millisecond classification that ad tech and content platforms demand, right at the edge. When you need clean category and audience signals on every request, this is the model — and when you need the full profile, reach for the enriched variant.
 
 **References:** [Model docs](https://docs.herogpu.com/) • [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
 
@@ -150,7 +150,7 @@ In addition to scored `audience` and `content` categories, the enriched model re
 
 ## zlm-v1-iab-domain-classifier
 
-> herogpu's Domain IAB Classifier maps a raw domain name straight to the IAB Content Taxonomy in a single, fast inference call, returning content categories, topics, keywords, and user-intent signals. Because it needs only the domain as input, it reduces payload size by up to 10x compared to page-level classification workflows while still surfacing the contextual signals that bidstream enrichment, contextual targeting, and domain-level intelligence pipelines run on. At 149M parameters on ONNX, it's built for the high-volume, sub-millisecond classification that ad tech and content platforms demand, right at the edge.
+> Herogpu's Domain IAB Classifier maps a raw domain name straight to the IAB Content Taxonomy in a single, fast inference call, returning content categories, topics, keywords, and user-intent signals. Because it needs only the domain as input, it reduces payload size by up to 10x compared to page-level classification workflows while still surfacing the contextual signals that bidstream enrichment, contextual targeting, and domain-level intelligence pipelines run on. At 149M parameters on ONNX, it's built for the high-volume, sub-millisecond classification that ad tech and content platforms demand, right at the edge.
 
 **References:** [Model docs](https://docs.herogpu.com/) • [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
 
@@ -222,7 +222,7 @@ Returns scored `content` categories across taxonomy versions plus `topics`, `key
 
 ## zlm-v1-signal-extract
 
-> herogpu's signal extractor turns unstructured text into structured signals that downstream systems can act on. One inference call returns topics, keywords, intent, and other contextual attributes as structured output, so content enrichment, contextual intelligence, ad targeting, agent routing, recommendation systems, and analytics pipelines all read from the same pass. At 80M parameters it is built for high-volume workloads where a general-purpose LLM is more machinery than the job needs.
+> Herogpu's signal extractor turns unstructured text into structured signals that downstream systems can act on. One inference call returns topics, keywords, intent, and other contextual attributes as structured output, so content enrichment, contextual intelligence, ad targeting, agent routing, recommendation systems, and analytics pipelines all read from the same pass. At 80M parameters it is built for high-volume workloads where a general-purpose LLM is more machinery than the job needs.
 
 **References:** [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
 

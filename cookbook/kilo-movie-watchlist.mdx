@@ -21,8 +21,8 @@ For the full reference, see the [Kilo CLI integration guide](/integrations/kilo-
 In this notebook, you'll explore:
 
 - **Kilo CLI**: The terminal edition of Kilo Code, an open-source coding agent that reads your code, edits files, and runs commands. It's a fork of OpenCode and builds its provider list from models.dev, so herogpu shows up in `/connect` and `/models` with no extra setup. Here it reads the app, writes the watchlist feature across four files, and builds the project to check its work.
-- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Kilo reads its providers from. herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Kilo reads its providers from. Herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
 
 This setup not only demonstrates a practical application of agentic feature work on a low-cost model, but also provides a flexible framework that can be adapted to other real-world scenarios requiring fast, inexpensive, multi-file code changes driven by plain-language requests.
 
@@ -56,7 +56,7 @@ kilo --version
 
 Prefer another installer? `curl -fsSL https://kilo.ai/cli/install | bash` or `brew install Kilo-Org/tap/kilo` installs the same `kilo` command.
 
-herogpu needs no SDK here. Kilo already knows herogpu's endpoint and models from models.dev, so all it needs is your key. You'll also need Node.js 20 or newer for the app, plus `jq` for one optional catalog lookup. See the [Kilo CLI integration guide](/integrations/kilo-cli) for every way to connect.
+Herogpu needs no SDK here. Kilo already knows herogpu's endpoint and models from models.dev, so all it needs is your key. You'll also need Node.js 20 or newer for the app, plus `jq` for one optional catalog lookup. See the [Kilo CLI integration guide](/integrations/kilo-cli) for every way to connect.
 
 ## 🔑 Setting Up API Keys
 
@@ -332,7 +332,7 @@ You should see the header with **♡ Watchlist 0**, "Movie night, sorted.", and 
 
 ## 🔌 Access Agentic Coding with herogpu
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will connect herogpu in Kilo, pick DeepSeek V4.1 Flash, and ask it one question about the app as an example.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will connect herogpu in Kilo, pick DeepSeek V4.1 Flash, and ask it one question about the app as an example.
 
 Start Kilo in the `marquee` folder:
 
@@ -632,7 +632,7 @@ This notebook has guided you through setting up and running a Kilo CLI workflow 
 Key tools utilized in this notebook include:
 
 - **Kilo CLI**: The terminal edition of Kilo Code, an open-source coding agent that reads your code, edits files, and runs commands. It's a fork of OpenCode and builds its provider list from models.dev, so herogpu shows up in `/connect` and `/models` with no extra setup. Here it reads the app, writes the watchlist feature across four files, and builds the project to check its work.
-- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Kilo reads its providers from. herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Kilo reads its providers from. Herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring fast, inexpensive, multi-file code changes driven by plain-language requests.

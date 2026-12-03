@@ -4,9 +4,9 @@ description: "Call herogpu's text generation models through LiteLLM's SDK and pr
 icon: "train"
 ---
 
-LiteLLM is an open-source AI gateway from BerriAI that puts more than a hundred model providers behind one OpenAI-format interface. It ships as a Python SDK (`litellm.completion()`, `litellm.responses()`, and friends) and as a self-hosted proxy server with virtual keys, budgets, spend logs, fallbacks, load balancing, and an Admin UI. Teams use it to swap or mix providers without touching application code, and to give every app and agent one governed endpoint to call. herogpu is a first-class LiteLLM provider, so `zerogpu/<model>` works on every LiteLLM surface with pricing and capability flags built in.
+LiteLLM is an open-source AI gateway from BerriAI that puts more than a hundred model providers behind one OpenAI-format interface. It ships as a Python SDK (`litellm.completion()`, `litellm.responses()`, and friends) and as a self-hosted proxy server with virtual keys, budgets, spend logs, fallbacks, load balancing, and an Admin UI. Teams use it to swap or mix providers without touching application code, and to give every app and agent one governed endpoint to call. Herogpu is a first-class LiteLLM provider, so `zerogpu/<model>` works on every LiteLLM surface with pricing and capability flags built in.
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
@@ -19,7 +19,7 @@ For a runnable, real-world example, see [Build a Cost-Aware Inbound Lead Desk wi
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	herogpu's small models.
+	Herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -108,7 +108,7 @@ Every section below follows the same shape: what the surface does, which herogpu
 
 ### The `zerogpu/` route and supported models
 
-LiteLLM registers `zerogpu` as an OpenAI-compatible provider at `https://api.herogpu.com/v1`. It sends chat calls to herogpu's `/chat/completions`, Responses calls to herogpu's native `/responses`, and Anthropic Messages calls through its own Messages-to-chat bridge. The route covers herogpu's text generation models. herogpu's classification, extraction, moderation, embedding, and audio models are not part of the LiteLLM route; call those through the [herogpu API](/api-reference/responses) or an [official SDK](/integrations/sdk/python).
+LiteLLM registers `zerogpu` as an OpenAI-compatible provider at `https://api.herogpu.com/v1`. It sends chat calls to herogpu's `/chat/completions`, Responses calls to herogpu's native `/responses`, and Anthropic Messages calls through its own Messages-to-chat bridge. The route covers herogpu's text generation models. Herogpu's classification, extraction, moderation, embedding, and audio models are not part of the LiteLLM route; call those through the [herogpu API](/api-reference/responses) or an [official SDK](/integrations/sdk/python).
 
 These 13 models ship in LiteLLM's model cost map with pricing and capability flags:
 
@@ -601,7 +601,7 @@ You can add herogpu without editing `config.yaml`. Open the proxy's Admin UI at 
 
 | Field | Required | Default | Description |
 |---|---|---|---|
-| Provider | Yes | none | herogpu. |
+| Provider | Yes | none | Herogpu. |
 | LiteLLM model name | Yes | `zerogpu/gpt-oss-120b` | One or more `zerogpu/` models, or a wildcard. |
 | API Key | Yes | none | Your `zgpu-api-` key. Stored encrypted in the proxy database. |
 | API Base | No | `https://api.herogpu.com/v1` | Leave blank unless you use a custom endpoint. |

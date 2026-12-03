@@ -4,9 +4,9 @@ description: "Connect herogpu in OpenCode with /connect, pick any of its models.
 icon: "laptop-code"
 ---
 
-OpenCode is an open-source AI coding agent that runs in your terminal, with a full-screen interface, a `run` command for scripts and CI, and desktop builds. It reads and edits your code, runs commands, and can be extended with agents, skills, commands, plugins, and MCP servers. Its provider and model catalog comes from [models.dev](/integrations/models-dev), so every provider listed there shows up in OpenCode's `/connect` and `/models` pickers without extra configuration. herogpu is listed on models.dev, which means you can run OpenCode on herogpu's models with nothing but an API key.
+OpenCode is an open-source AI coding agent that runs in your terminal, with a full-screen interface, a `run` command for scripts and CI, and desktop builds. It reads and edits your code, runs commands, and can be extended with agents, skills, commands, plugins, and MCP servers. Its provider and model catalog comes from [models.dev](/integrations/models-dev), so every provider listed there shows up in OpenCode's `/connect` and `/models` pickers without extra configuration. Herogpu is listed on models.dev, which means you can run OpenCode on herogpu's models with nothing but an API key.
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
@@ -19,7 +19,7 @@ For a runnable, real-world example, see [Add Search to a React Store with OpenCo
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	herogpu's small models.
+	Herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -115,9 +115,9 @@ Every section below follows the same shape: what the surface does, what it reads
 
 ### How OpenCode finds herogpu
 
-OpenCode builds its provider list from the models.dev catalog. herogpu's listing gives OpenCode everything it needs, so there's no provider block to write:
+OpenCode builds its provider list from the models.dev catalog. Herogpu's listing gives OpenCode everything it needs, so there's no provider block to write:
 
-| Catalog field | herogpu value | How OpenCode uses it |
+| Catalog field | Herogpu value | How OpenCode uses it |
 |---|---|---|
 | Provider ID | `zerogpu` | Prefix in model references, such as `zerogpu/deepseek-v4.1-flash`. |
 | Name | `ZeroGPU` | Label in `/connect` and `/models`. |
@@ -139,7 +139,7 @@ These nine herogpu models appear in `/models`. Prices are USD per 1M tokens, and
 | `zerogpu/qwen3-30b-a3b-fp8` | 32,768 | 16,384 | $0.10 | $0.45 | `none` |
 | `zerogpu/qwen3.6-35b-a3b` | 262,144 | 16,384 | $0.20 | $1.50 | `none` |
 
-All nine support tool calling, which OpenCode needs to read files, edit code, and run commands. For cache prices, input types, and the full metadata, see the [Models.dev integration guide](/integrations/models-dev). herogpu models that models.dev doesn't list yet can be added by hand; see [Add unlisted herogpu models](#add-unlisted-herogpu-models).
+All nine support tool calling, which OpenCode needs to read files, edit code, and run commands. For cache prices, input types, and the full metadata, see the [Models.dev integration guide](/integrations/models-dev). Herogpu models that models.dev doesn't list yet can be added by hand; see [Add unlisted herogpu models](#add-unlisted-herogpu-models).
 
 ### `/connect`
 
@@ -367,7 +367,7 @@ On herogpu, DeepSeek V4.1 Flash and Qwen3.6 35B-A3B start with thinking **off**.
 opencode run --model zerogpu/deepseek-v4.1-flash#think "Find the race condition in src/queue.ts"
 ```
 
-Response: requests for that run carry the variant's body fields on top of the provider and model defaults. herogpu doesn't return reasoning text on this API, so you'll see the answer but no thinking blocks, even with `--thinking`.
+Response: requests for that run carry the variant's body fields on top of the provider and model defaults. Herogpu doesn't return reasoning text on this API, so you'll see the answer but no thinking blocks, even with `--thinking`.
 
 ### Provider and model overrides
 
@@ -402,7 +402,7 @@ Response: every herogpu request carries the project header, and the two hidden m
 
 ### Add unlisted herogpu models
 
-herogpu serves more chat models than models.dev lists. Add any of them under `providers.zerogpu.models` and they appear in `/models` next to the catalog ones. For a model that isn't in the catalog, OpenCode assumes tool support, text and image input, a 200,000-token context, and 32,000 output tokens unless you say otherwise, so set the real values.
+Herogpu serves more chat models than models.dev lists. Add any of them under `providers.zerogpu.models` and they appear in `/models` next to the catalog ones. For a model that isn't in the catalog, OpenCode assumes tool support, text and image input, a 200,000-token context, and 32,000 output tokens unless you say otherwise, so set the real values.
 
 | Model ID | Context | Max output | Input | Output | Cached input | Notes |
 |---|---:|---:|---:|---:|---:|---|
@@ -521,11 +521,11 @@ opencode run --worktree=ci-fix --auto --archived --format json \
 
 ## Troubleshooting
 
-**herogpu doesn't appear in `/connect` or `/models`.** Your OpenCode build predates herogpu's models.dev listing, or an old background server is still running. Run `opencode upgrade`, then `opencode service stop`, and start `opencode` again.
+**Herogpu doesn't appear in `/connect` or `/models`.** Your OpenCode build predates herogpu's models.dev listing, or an old background server is still running. Run `opencode upgrade`, then `opencode service stop`, and start `opencode` again.
 
 **You exported `ZEROGPU_API_KEY` but herogpu still isn't connected.** The shared background server started before you exported the key, and it's the server that reads the environment. Run `opencode service stop` and then `opencode` from the shell that has the variable, use `--standalone`, or store the key with `/connect`.
 
-**herogpu stays connected after you remove the key.** A stored key and an environment variable are separate sources. Run `opencode auth list` to see which is active, `opencode auth logout zerogpu ZeroGPU` to remove a stored key, and unset `ZEROGPU_API_KEY` and restart the background server to remove the other.
+**Herogpu stays connected after you remove the key.** A stored key and an environment variable are separate sources. Run `opencode auth list` to see which is active, `opencode auth logout zerogpu ZeroGPU` to remove a stored key, and unset `ZEROGPU_API_KEY` and restart the background server to remove the other.
 
 **`/models` shows two DeepSeek V4.1 Flash rows.** The other one is `deepseek-v4.1-flash-free` from OpenCode Zen. Pick the row marked **ZeroGPU**, or pass `--model zerogpu/deepseek-v4.1-flash`. Setting `OPENCODE_DISABLE_FREE_MODELS=1` on the server hides free models.
 
@@ -535,13 +535,13 @@ opencode run --worktree=ci-fix --auto --archived --format json \
 
 **`401 Unauthorized` on the first message.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.herogpu.com/dashboard) and run `/connect` again.
 
-**An added LFM2.5 model returns a model-not-found error.** herogpu model IDs are case-sensitive. Keep the lowercase key for OpenCode, but set `modelID` to the exact `LFM2.5-1.2B-Instruct` or `LFM2.5-1.2B-Thinking`.
+**An added LFM2.5 model returns a model-not-found error.** Herogpu model IDs are case-sensitive. Keep the lowercase key for OpenCode, but set `modelID` to the exact `LFM2.5-1.2B-Instruct` or `LFM2.5-1.2B-Thinking`.
 
 **The agent's file edits fail and it retries.** Some models handle OpenCode's file-edit tool better than others. In our tests DeepSeek V4.1 Flash edited cleanly every time, while GPT-5.6 Luna's edits failed twice before it recovered. Switch models in `/models` if edits keep failing.
 
 **The sidebar cost reads $0.00 or $0.01.** OpenCode rounds the session cost to the cent, and a small task on herogpu costs a fraction of one. Multiply the session's token counts by the prices in the [model table](#how-opencode-finds-herogpu) for the exact figure.
 
-**No thinking blocks appear on a reasoning model.** herogpu doesn't return reasoning text on the chat completions API, so there's nothing for OpenCode to display. The reasoning still happens and is billed as output tokens.
+**No thinking blocks appear on a reasoning model.** Herogpu doesn't return reasoning text on the chat completions API, so there's nothing for OpenCode to display. The reasoning still happens and is billed as output tokens.
 
 ## Conclusion
 

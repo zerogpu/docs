@@ -21,7 +21,7 @@ For the full reference, see the [LFM2.5-1.2B-Thinking model card](/api-reference
 In this guide, you'll explore:
 
 - **Claude with the herogpu Skill**: Claude follows the `SKILL.md` contract for herogpu. It reads the skill, requires an API key before doing anything, builds the exact `/v1/responses` request for the right model, and reports the response. It does not fabricate or simulate model outputs.
-- **herogpu**: An OpenAI-compatible inference provider that serves small, purpose-built language models over a serverless, auto-scaling API. It targets high-volume, narrow tasks and does not require you to provision or manage GPU infrastructure.
+- **Herogpu**: An OpenAI-compatible inference provider that serves small, purpose-built language models over a serverless, auto-scaling API. It targets high-volume, narrow tasks and does not require you to provision or manage GPU infrastructure.
 - **LFM2.5-1.2B-Thinking**: Liquid AI's 1.2B-parameter reasoning model. It reasons step by step internally before producing a final answer and is small enough to run on edge hardware.
 
 This setup demonstrates automated ticket triage and can be adapted to other scenarios that require classifying short text into fixed categories.
@@ -40,7 +40,7 @@ The goal is a routing step that reads each ticket, returns a team and a priority
 
 Triage is a high-volume, narrow classification task. The `LFM2.5-1.2B-Thinking` model is a 1.2B-parameter reasoning model that runs on edge hardware, which keeps per-ticket cost and latency low and removes the need to manage your own servers.
 
-It is a reasoning model, so it works through the ticket internally before committing to a decision, which suits cases where the team and priority depend on context (impact, urgency, number of accounts affected). herogpu serves it over an OpenAI-compatible, serverless API, so the same `/v1/responses` call handles one ticket or many.
+It is a reasoning model, so it works through the ticket internally before committing to a decision, which suits cases where the team and priority depend on context (impact, urgency, number of accounts affected). Herogpu serves it over an OpenAI-compatible, serverless API, so the same `/v1/responses` call handles one ticket or many.
 
 ## 🔑 Setting Up Your API Key
 
@@ -114,7 +114,7 @@ This guide has walked you through using Claude and the herogpu Skill to triage s
 Key tools utilized in this guide include:
 
 - **Claude with the herogpu Skill**: Claude follows the `SKILL.md` contract for herogpu. It reads the skill, requires an API key before doing anything, builds the exact `/v1/responses` request for the right model, and reports the response. It does not fabricate or simulate model outputs.
-- **herogpu**: An OpenAI-compatible inference provider that serves small, purpose-built language models over a serverless, auto-scaling API. It targets high-volume, narrow tasks and does not require you to provision or manage GPU infrastructure.
+- **Herogpu**: An OpenAI-compatible inference provider that serves small, purpose-built language models over a serverless, auto-scaling API. It targets high-volume, narrow tasks and does not require you to provision or manage GPU infrastructure.
 - **LFM2.5-1.2B-Thinking**: Liquid AI's 1.2B-parameter reasoning model. It reasons step by step internally before producing a final answer and is small enough to run on edge hardware.
 
 This setup can be adapted to other scenarios that require classifying short text into fixed categories.

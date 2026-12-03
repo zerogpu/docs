@@ -21,7 +21,7 @@ For the full reference, see the [Vercel AI SDK integration guide](/integrations/
 In this cookbook, you'll explore:
 
 - **Vercel AI SDK**: Vercel's open-source TypeScript toolkit for building AI applications and agents, with one set of functions (`generateText`, `transcribe`, `generateSpeech`, and more) that work the same across every model provider. Here it handles the audio in and out and validates the ticket against a zod schema.
-- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 This setup not only demonstrates a practical application of speech-to-ticket triage for support teams, but also provides a flexible framework that can be adapted to other real-world scenarios requiring fast, low-cost voice processing with structured, typed outputs.
 
@@ -39,7 +39,7 @@ npm init -y && npm pkg set type=module
 npm i ai @zerogpu/ai-sdk-provider zod tsx
 ```
 
-herogpu plugs into the AI SDK as a provider package, so there's no separate client to set up. See the [Vercel AI SDK integration guide](/integrations/vercel-ai-sdk) for every option the provider supports.
+Herogpu plugs into the AI SDK as a provider package, so there's no separate client to set up. See the [Vercel AI SDK integration guide](/integrations/vercel-ai-sdk) for every option the provider supports.
 
 ## 🔑 Setting Up API Keys
 
@@ -56,7 +56,7 @@ The provider reads `ZEROGPU_API_KEY` from the environment automatically, so the 
 
 ## 🎙️ Access Speech Generation with herogpu
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will generate the sample voicemail that the rest of the cookbook triages, so you don't need an audio file of your own.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will generate the sample voicemail that the rest of the cookbook triages, so you don't need an audio file of your own.
 
 Save this as `make-voicemail.ts`:
 
@@ -228,6 +228,6 @@ This cookbook has guided you through setting up and running a Vercel AI SDK work
 Key tools utilized in this cookbook include:
 
 - **Vercel AI SDK**: Vercel's open-source TypeScript toolkit for building AI applications and agents, with one set of functions (`generateText`, `transcribe`, `generateSpeech`, and more) that work the same across every model provider. Here it handles the audio in and out and validates the ticket against a zod schema.
-- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring fast, low-cost voice processing with structured, typed outputs.

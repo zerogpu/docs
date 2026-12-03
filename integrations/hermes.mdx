@@ -6,7 +6,7 @@ icon: "robot"
 
 Hermes Agent is an open-source agent from Nous Research that runs in your terminal, a TUI, a desktop app, or a self-hosted web UI. It ships with file, terminal, web, and memory toolsets, a skills system built on the `agentskills.io` standard, and a built-in MCP client that discovers and calls tools from any external MCP server at startup. Because Hermes lets you point it at any OpenAI-compatible endpoint, you can choose which model does the agent's reasoning and which models do everything else.
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
@@ -19,7 +19,7 @@ For a runnable, real-world example, see [Raise Your Seed Round with a Hermes Age
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	herogpu's small models.
+	Herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -215,7 +215,7 @@ Skills are also auto-discovered from the skills directory, so dropping a folder 
 
 **Hermes rejects the model at startup.** The context window is under 64,000 tokens. Use `deepseek-v4.1-flash` or `gpt-oss-120b`, and set `context_length` explicitly if auto-detection fails.
 
-**A tool call returns an error inside a normal-looking result.** herogpu MCP failures come back as `isError: true` in the payload, not as a transport error. Check the tool output, not just the HTTP status.
+**A tool call returns an error inside a normal-looking result.** Herogpu MCP failures come back as `isError: true` in the payload, not as a transport error. Check the tool output, not just the HTTP status.
 
 **`zerogpu_embed` rejects the model name.** The `model` argument is a strict, case-sensitive enum: `bge-small-en-v1.5` or `all-minilm-l6-v2`. `BGE-Small-EN-v1.5` fails schema validation before the call is made.
 

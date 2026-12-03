@@ -4,9 +4,9 @@ description: "Connect herogpu in Kilo CLI with /connect or kilo auth login, pick
 icon: "code"
 ---
 
-Kilo CLI is the terminal edition of Kilo Code, an open-source (MIT) coding agent that also ships as VS Code and JetBrains extensions. It's a fork of OpenCode, with a full-screen terminal interface, a `kilo run` command for scripts and CI, five built-in agents (Code, Ask, Plan, Debug, and Orchestrator), and support for skills, commands, MCP servers, and plugins. Kilo builds its provider and model list from the [models.dev](/integrations/models-dev) catalog, which it caches locally and refreshes in the background, so every provider listed there shows up in `/connect` and `/models` without extra configuration. herogpu is listed on models.dev, which means you can run Kilo on herogpu's models with nothing but an API key.
+Kilo CLI is the terminal edition of Kilo Code, an open-source (MIT) coding agent that also ships as VS Code and JetBrains extensions. It's a fork of OpenCode, with a full-screen terminal interface, a `kilo run` command for scripts and CI, five built-in agents (Code, Ask, Plan, Debug, and Orchestrator), and support for skills, commands, MCP servers, and plugins. Kilo builds its provider and model list from the [models.dev](/integrations/models-dev) catalog, which it caches locally and refreshes in the background, so every provider listed there shows up in `/connect` and `/models` without extra configuration. Herogpu is listed on models.dev, which means you can run Kilo on herogpu's models with nothing but an API key.
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
@@ -19,7 +19,7 @@ For a runnable, real-world example, see [Build a Movie Watchlist with Kilo CLI a
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	herogpu's small models.
+	Herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -110,9 +110,9 @@ Every section below follows the same shape: what the surface does, what it reads
 
 ### How Kilo finds herogpu
 
-Kilo builds its provider list from the models.dev catalog, which it caches at `~/.cache/kilo/models.json` and refreshes in the background. herogpu's listing gives Kilo everything it needs, so there's no provider block to write:
+Kilo builds its provider list from the models.dev catalog, which it caches at `~/.cache/kilo/models.json` and refreshes in the background. Herogpu's listing gives Kilo everything it needs, so there's no provider block to write:
 
-| Catalog field | herogpu value | How Kilo uses it |
+| Catalog field | Herogpu value | How Kilo uses it |
 |---|---|---|
 | Provider ID | `zerogpu` | Prefix in model references, such as `zerogpu/deepseek-v4.1-flash`. |
 | Name | `ZeroGPU` | Label in `/connect`, `/models`, and the footer. |
@@ -134,7 +134,7 @@ These nine herogpu models appear in `/models`. Prices are USD per 1M tokens, and
 | `zerogpu/qwen3-30b-a3b-fp8` | 32,768 | 16,384 | \$0.10 | \$0.45 | n/a | n/a |
 | `zerogpu/qwen3.6-35b-a3b` | 262,144 | 16,384 | \$0.20 | \$1.50 | \$0.20 | n/a |
 
-All nine support tool calling, which Kilo needs to read files, edit code, and run commands, and all nine answered a [`kilo roll-call`](#kilo-roll-call) in 1.1 to 3.9 seconds. For input types and the full metadata, see the [Models.dev integration guide](/integrations/models-dev). herogpu models that models.dev doesn't list yet can be added by hand; see [Add unlisted herogpu models](#add-unlisted-herogpu-models).
+All nine support tool calling, which Kilo needs to read files, edit code, and run commands, and all nine answered a [`kilo roll-call`](#kilo-roll-call) in 1.1 to 3.9 seconds. For input types and the full metadata, see the [Models.dev integration guide](/integrations/models-dev). Herogpu models that models.dev doesn't list yet can be added by hand; see [Add unlisted herogpu models](#add-unlisted-herogpu-models).
 
 ### `/connect`
 
@@ -494,7 +494,7 @@ On herogpu, DeepSeek V4.1 Flash and Qwen3.6 35B-A3B start with thinking **off**.
 kilo run --model zerogpu/deepseek-v4.1-flash --variant think "Find the race condition in src/queue.ts"
 ```
 
-Response: requests for that run carry `"thinking": {"type": "enabled"}` and `"reasoning_effort": "high"`. A variant name the model doesn't have is ignored without an error, so a typo silently runs with no reasoning setting. herogpu doesn't return reasoning text on this API, so you'll see the answer but no thinking blocks, even with `--thinking`.
+Response: requests for that run carry `"thinking": {"type": "enabled"}` and `"reasoning_effort": "high"`. A variant name the model doesn't have is ignored without an error, so a typo silently runs with no reasoning setting. Herogpu doesn't return reasoning text on this API, so you'll see the answer but no thinking blocks, even with `--thinking`.
 
 ### Provider overrides and filters
 
@@ -528,14 +528,14 @@ Response: every herogpu request carries the project header, and the two hidden m
 
 ### Add unlisted herogpu models
 
-herogpu serves more chat models than models.dev lists. Add one under `provider.zerogpu.models` and it appears in `/models` next to the catalog ones. Kilo sends its tool definitions with every request, so only models that accept tool calls can run a Kilo session. Of herogpu's unlisted chat models, that's GPT-6 Luna:
+Herogpu serves more chat models than models.dev lists. Add one under `provider.zerogpu.models` and it appears in `/models` next to the catalog ones. Kilo sends its tool definitions with every request, so only models that accept tool calls can run a Kilo session. Of herogpu's unlisted chat models, that's GPT-6 Luna:
 
 | Model ID | Context | Max output | Input | Output | Cached input | Works in Kilo |
 |---|---:|---:|---:|---:|---:|---|
 | `gpt-6-luna` | 272,000 | 128,000 | \$0.10 | \$0.50 | \$0.01 | Yes. Text and image input, tool calling, adjustable reasoning. |
-| `gpt-oss-20b` | 131,072 | not listed | \$0.02 | \$0.10 | \$0.01 | No. herogpu rejects tool calls for this model. |
-| `llama-3.2-3b-instruct-fast` | 131,072 | 8,192 | \$0.05 | \$0.30 | \$0.025 | No. herogpu rejects tool calls for this model. |
-| `LFM2.5-1.2B-Instruct`, `LFM2.5-1.2B-Thinking` | 32,768 | 8,192 | \$0.02 | \$0.05 | n/a | No. herogpu rejects tool calls for these models. |
+| `gpt-oss-20b` | 131,072 | not listed | \$0.02 | \$0.10 | \$0.01 | No. Herogpu rejects tool calls for this model. |
+| `llama-3.2-3b-instruct-fast` | 131,072 | 8,192 | \$0.05 | \$0.30 | \$0.025 | No. Herogpu rejects tool calls for this model. |
+| `LFM2.5-1.2B-Instruct`, `LFM2.5-1.2B-Thinking` | 32,768 | 8,192 | \$0.02 | \$0.05 | n/a | No. Herogpu rejects tool calls for these models. |
 
 | Key | Required | Default | Description |
 |---|---|---|---|
@@ -633,7 +633,7 @@ kilo run --auto --format json --title "ci: fix failing tests" \
 
 ## Troubleshooting
 
-**herogpu doesn't appear in `/connect` or `/models`.** Kilo's cached copy of the models.dev catalog predates herogpu's listing. Run `kilo models --refresh` to update it (and `kilo upgrade` for an older Kilo), then start `kilo` again.
+**Herogpu doesn't appear in `/connect` or `/models`.** Kilo's cached copy of the models.dev catalog predates herogpu's listing. Run `kilo models --refresh` to update it (and `kilo upgrade` for an older Kilo), then start `kilo` again.
 
 **The key is readable on screen while you paste it into `/connect`.** Kilo doesn't mask that field. Store the key with `kilo auth login --provider zerogpu` instead, which shows it as ▪▪▪▪, or export `ZEROGPU_API_KEY`.
 
@@ -655,7 +655,7 @@ kilo run --auto --format json --title "ci: fix failing tests" \
 
 **The sidebar with the session cost doesn't show, or reads \$0.01.** The sidebar needs a terminal about 125 columns wide or more; widen the terminal or press **Ctrl + X**, then **B** to toggle it. Kilo rounds the sidebar cost to the cent, and a feature on herogpu often costs less than one; `kilo stats --models` shows the exact figure. The sidebar's **Balance** line is your Kilo account's credit, not herogpu usage, which is billed to your herogpu account.
 
-**No thinking blocks appear on a reasoning model.** herogpu doesn't return reasoning text on the chat completions API, so there's nothing for Kilo to display. The reasoning still happens and is billed as output tokens.
+**No thinking blocks appear on a reasoning model.** Herogpu doesn't return reasoning text on the chat completions API, so there's nothing for Kilo to display. The reasoning still happens and is billed as output tokens.
 
 ## Conclusion
 

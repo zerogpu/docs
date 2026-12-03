@@ -78,8 +78,8 @@ Every tool (and the toolkit) accepts the same constructor arguments. Pass nothin
 
 | Argument | Required | Default | Description |
 | --- | --- | --- | --- |
-| `api_key` | no | `ZEROGPU_API_KEY` env var | herogpu API key. Must start with `zgpu-api-`. Stored as a `pydantic.SecretStr`, never logged. |
-| `project_id` | no | `ZEROGPU_PROJECT_ID` env var | herogpu Project ID (UUID). |
+| `api_key` | no | `ZEROGPU_API_KEY` env var | Herogpu API key. Must start with `zgpu-api-`. Stored as a `pydantic.SecretStr`, never logged. |
+| `project_id` | no | `ZEROGPU_PROJECT_ID` env var | Herogpu Project ID (UUID). |
 | `base_url` | no | production API | Optional base URL override for the herogpu API. |
 | `client` | no | built from the above | A shared `ZeroGPUClient`; this is how the toolkit wires one client (and one connection pool) across all tools. |
 
@@ -515,7 +515,7 @@ agent.invoke({"messages": [{"role": "user", "content": redacted}]})
 
 Every tool at a glance.
 
-| Tool class | Tool name | herogpu model | Purpose | Returns |
+| Tool class | Tool name | Herogpu model | Purpose | Returns |
 | --- | --- | --- | --- | --- |
 | `ZeroGPUChatTool` | `zerogpu_chat` | `LFM2.5-1.2B-Instruct` | Short single-turn chat reply | `str` |
 | `ZeroGPUChatThinkingTool` | `zerogpu_chat_thinking` | `LFM2.5-1.2B-Thinking` | Chat with a visible reasoning trace | `str` |

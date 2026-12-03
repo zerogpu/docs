@@ -80,7 +80,7 @@ Returned by upload and retrieve, and inside `data[]` on list.
 | `purpose` | string | `"batch"` for uploads; `"batch_output"` for both result and error files the service writes. |
 | `status` | string | `"processed"` today. The wider `uploaded` / `processed` / `error` union matches OpenAI's published type for forward compatibility. |
 | `expires_at` | integer \| omitted | When the file is removed. Uploads expire 30 days after upload; may be absent on server-written files. |
-| `is_error` | boolean \| omitted | herogpu extension. Present and `true` only on the error file referenced by `Batch.error_file_id`. OpenAI SDKs ignore it unless explicitly read. |
+| `is_error` | boolean \| omitted | Herogpu extension. Present and `true` only on the error file referenced by `Batch.error_file_id`. OpenAI SDKs ignore it unless explicitly read. |
 
 Output and error files are both written with `purpose: "batch_output"`; the
 `is_error: true` flag is what distinguishes the error file when you

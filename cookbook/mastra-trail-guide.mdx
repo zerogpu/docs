@@ -21,8 +21,8 @@ For the full reference, see the [Mastra integration guide](/integrations/mastra)
 In this notebook, you'll explore:
 
 - **Mastra**: An open-source TypeScript framework for building AI agents and workflows, with tools, memory, and Mastra Studio for chatting with agents locally. Its model router generates its providers from models.dev, so `zerogpu/<model-id>` works with no extra setup. Here it runs the Trail Guide agent, its two tools, and the chat in Studio.
-- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Mastra builds its model router from. herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from in Studio.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Mastra builds its model router from. Herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from in Studio.
 - **Open-Meteo**: A free, open weather forecast API that needs no key. The agent's forecast tool calls it for a live 3-day forecast of wherever the customer is hiking.
 
 This setup not only demonstrates a practical application of tool-calling agents on a low-cost model, but also provides a flexible framework that can be adapted to other real-world scenarios requiring agents that combine live data, your own catalog, and conversation memory to give grounded recommendations.
@@ -56,7 +56,7 @@ npm install -D mastra typescript @types/node
 
 That's every package. `@mastra/core` brings agents, tools, and the model router, `@mastra/memory` and `@mastra/libsql` let the agent remember the conversation, and the `mastra` CLI runs Mastra Studio. This cookbook was built with `@mastra/core` 1.85.0 and `mastra` 1.40.1; you need `@mastra/core` 1.85.0 or later, the first release that includes herogpu.
 
-herogpu needs no SDK here. Mastra already knows herogpu's endpoint and models from models.dev, so all it needs is your key. Add a TypeScript config so imports with `.ts` extensions resolve:
+Herogpu needs no SDK here. Mastra already knows herogpu's endpoint and models from models.dev, so all it needs is your key. Add a TypeScript config so imports with `.ts` extensions resolve:
 
 ```json tsconfig.json
 {
@@ -133,7 +133,7 @@ Mastra publishes the result as its own [herogpu provider page](https://mastra.ai
 
 ## 🔌 Access Tool-Calling Agents with herogpu
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will make one call to a Mastra agent on DeepSeek V4.1 Flash as an example.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will make one call to a Mastra agent on DeepSeek V4.1 Flash as an example.
 
 Create a throwaway `check.ts` in the project root. The only herogpu-specific part is the `model` string:
 
@@ -454,8 +454,8 @@ This notebook has guided you through setting up and running a Mastra workflow wi
 Key tools utilized in this notebook include:
 
 - **Mastra**: An open-source TypeScript framework for building AI agents and workflows, with tools, memory, and Mastra Studio for chatting with agents locally. Its model router generates its providers from models.dev, so `zerogpu/<model-id>` works with no extra setup. Here it runs the Trail Guide agent, its two tools, and the chat in Studio.
-- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Mastra builds its model router from. herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from in Studio.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that Mastra builds its model router from. Herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from in Studio.
 - **Open-Meteo**: A free, open weather forecast API that needs no key. The agent's forecast tool calls it for a live 3-day forecast of wherever the customer is hiking.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring agents that combine live data, your own catalog, and conversation memory to give grounded recommendations.

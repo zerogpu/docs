@@ -4,9 +4,9 @@ description: "Install the official ZeroGPU community nodes in n8n to run AI Agen
 icon: "circle-nodes"
 ---
 
-n8n is a fair-code workflow automation platform that you can self-host or use as a managed cloud service. You build workflows on a visual canvas by connecting nodes, choose from hundreds of built-in integrations, and drop into JavaScript or Python whenever a step needs custom logic. Its AI nodes, built on LangChain, let you put AI Agents, chains, conversation memory, vector stores, and tools into any workflow, and community nodes let anyone add new services to that canvas. herogpu ships an official community node package, [`@zerogpu/n8n-nodes-zerogpu`](https://github.com/zerogpu/n8n-nodes-zerogpu), that adds a chat model for AI Agents, an embeddings model for vector stores, and a ZeroGPU node that runs herogpu's task models as a workflow step or as an agent tool.
+n8n is a fair-code workflow automation platform that you can self-host or use as a managed cloud service. You build workflows on a visual canvas by connecting nodes, choose from hundreds of built-in integrations, and drop into JavaScript or Python whenever a step needs custom logic. Its AI nodes, built on LangChain, let you put AI Agents, chains, conversation memory, vector stores, and tools into any workflow, and community nodes let anyone add new services to that canvas. Herogpu ships an official community node package, [`@zerogpu/n8n-nodes-zerogpu`](https://github.com/zerogpu/n8n-nodes-zerogpu), that adds a chat model for AI Agents, an embeddings model for vector stores, and a ZeroGPU node that runs herogpu's task models as a workflow step or as an agent tool.
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
@@ -23,7 +23,7 @@ For retrieval-augmented generation with ZeroGPU Embeddings, see [Build an HR Pol
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	herogpu's small models.
+	Herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -153,11 +153,11 @@ Every section below follows the same shape: what the node or operation does, whi
 
 The package adds one credential and three nodes. n8n also offers the ZeroGPU node as **ZeroGPU Tool** under an AI Agent's **Tool** input, so there are four ways to use herogpu on the canvas:
 
-| Node | n8n node type | Where it connects | herogpu endpoint | Default model |
+| Node | n8n node type | Where it connects | Herogpu endpoint | Default model |
 |---|---|---|---|---|
 | ZeroGPU Chat Model | `@zerogpu/n8n-nodes-zerogpu.zeroGpuChatModel` | **Chat Model** input of an AI Agent, Basic LLM Chain, or other AI node | `POST /v1/chat/completions` | `deepseek-v4.1-flash` |
 | ZeroGPU Embeddings | `@zerogpu/n8n-nodes-zerogpu.zeroGpuEmbeddings` | **Embedding** input of a vector store | `POST /v1/embeddings` | `all-minilm-l6-v2` |
-| herogpu | `@zerogpu/n8n-nodes-zerogpu.zeroGpu` | Any step in a workflow | `/v1/chat/completions`, `/v1/moderations`, `/v1/embeddings`, `/v1/audio/*` | Set per operation |
+| Herogpu | `@zerogpu/n8n-nodes-zerogpu.zeroGpu` | Any step in a workflow | `/v1/chat/completions`, `/v1/moderations`, `/v1/embeddings`, `/v1/audio/*` | Set per operation |
 | ZeroGPU Tool | `@zerogpu/n8n-nodes-zerogpu.zeroGpuTool` | **Tool** input of an AI Agent | Same as herogpu | Set per operation |
 
 Every model list in these nodes loads live from herogpu's public model catalog, `https://api-dashboard.zerogpu.ai/api/models`, filtered to the models that can run the node or operation. New herogpu models show up without a package update. Loading the list sends no credentials. To use a model that isn't listed, switch **Model** to an expression and enter its ID; model IDs are case-sensitive.
@@ -240,7 +240,7 @@ Connects a herogpu embedding model to n8n's vector stores, such as the Simple Ve
 | `all-minilm-l6-v2` | \$0.004 | 384 | 256 tokens per text |
 | `bge-small-en-v1.5` | \$0.004 | 384 | 512 tokens per text |
 
-Use the same model on the vector store that inserts your documents and on the one that searches them; vectors from different models don't match. Both models return 384-dimensional vectors, so create external indexes (Pinecone, Supabase, Qdrant) with 384 dimensions. Text past a model's limit isn't embedded, so split long documents into chunks that fit, for example with the Default Data Loader's simple splitter or a **Recursive Character Text Splitter**. herogpu embeds up to 256 texts per request, and the node splits larger batches for you and puts every vector back in input order.
+Use the same model on the vector store that inserts your documents and on the one that searches them; vectors from different models don't match. Both models return 384-dimensional vectors, so create external indexes (Pinecone, Supabase, Qdrant) with 384 dimensions. Text past a model's limit isn't embedded, so split long documents into chunks that fit, for example with the Default Data Loader's simple splitter or a **Recursive Character Text Splitter**. Herogpu embeds up to 256 texts per request, and the node splits larger batches for you and puts every vector back in input order.
 
 This snippet loads two policies into a Simple Vector Store under the memory key `policies`:
 
@@ -767,7 +767,7 @@ Response: each time the agent calls `Redact_PII`, the tool returns the same `tex
 
 ## Troubleshooting
 
-**herogpu doesn't appear in the nodes panel after installing.** Reload the n8n editor in your browser. If you installed from a shell, restart n8n, and check that **Settings** > **Community Nodes** lists `@zerogpu/n8n-nodes-zerogpu`. If n8n runs in queue mode, install the package from a shell, as n8n's docs require for that setup.
+**Herogpu doesn't appear in the nodes panel after installing.** Reload the n8n editor in your browser. If you installed from a shell, restart n8n, and check that **Settings** > **Community Nodes** lists `@zerogpu/n8n-nodes-zerogpu`. If n8n runs in queue mode, install the package from a shell, as n8n's docs require for that setup.
 
 **There's no Community Nodes page, or the install is refused.** Only owners and admins can install community nodes. On self-hosted n8n, `N8N_COMMUNITY_PACKAGES_ENABLED` must be `true`, and n8n's environment variable reference lists `N8N_UNVERIFIED_PACKAGES_ENABLED`, which controls installing unverified packages, with a default of `false`; set it to `true` and restart if installs are blocked. n8n's docs note that unverified community nodes aren't available on n8n Cloud.
 

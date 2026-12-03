@@ -21,7 +21,7 @@ For the full reference, see the [n8n integration guide](/integrations/n8n). Just
 In this notebook, you'll explore:
 
 - **n8n**: A fair-code workflow automation platform with a visual canvas, hundreds of built-in integrations, and AI nodes for agents, memory, and tools. Here it runs the chat, the AI Agent, and the four tools it can call.
-- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 - **ZeroGPU nodes for n8n**: The official community node package, `@zerogpu/n8n-nodes-zerogpu`, which adds a ZeroGPU Chat Model, ZeroGPU Embeddings, and a ZeroGPU node to n8n, also available to agents as ZeroGPU Tool. Here the ZeroGPU Chat Model runs the agent, and four ZeroGPU Tools do the redaction, moderation, classification, and summarization.
 
 This setup not only demonstrates a practical application of agents that delegate work to specialist models, but also provides a flexible framework that can be adapted to other real-world scenarios requiring privacy-safe triage, moderation, and routing of incoming messages.
@@ -88,7 +88,7 @@ This workflow has five ZeroGPU nodes (the chat model and four tools), and all fi
 
 ## 🔐 Access PII Redaction with herogpu
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will redact the personal data from a customer email with a single ZeroGPU node as an example.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will redact the personal data from a customer email with a single ZeroGPU node as an example.
 
 Create a new workflow, click an empty spot on the canvas, and paste this (**Cmd + V** on a Mac, **Ctrl + V** elsewhere). It's a manual trigger and one ZeroGPU node set to **Extraction** > **Redact PII**:
 
@@ -284,7 +284,7 @@ This notebook has guided you through setting up and running an n8n workflow with
 Key tools utilized in this notebook include:
 
 - **n8n**: A fair-code workflow automation platform with a visual canvas, hundreds of built-in integrations, and AI nodes for agents, memory, and tools. Here it runs the chat, the AI Agent, and the four tools it can call.
-- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 - **ZeroGPU nodes for n8n**: The official community node package, `@zerogpu/n8n-nodes-zerogpu`, which adds a ZeroGPU Chat Model, ZeroGPU Embeddings, and a ZeroGPU node to n8n, also available to agents as ZeroGPU Tool. Here the ZeroGPU Chat Model runs the agent, and four ZeroGPU Tools do the redaction, moderation, classification, and summarization.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring privacy-safe triage, moderation, and routing of incoming messages.

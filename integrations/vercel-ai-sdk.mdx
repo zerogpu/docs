@@ -4,9 +4,9 @@ description: "Call herogpu's text, classification, extraction, embedding, speech
 icon: "triangle"
 ---
 
-The [AI SDK](https://ai-sdk.dev/docs) is Vercel's open-source TypeScript toolkit for building AI-powered applications and agents. It gives you one set of functions, `generateText`, `streamText`, `embed`, `generateSpeech`, `transcribe`, and more, that work the same across every model provider, plus typed tool calling, schema-validated structured output, and UI hooks for React, Next.js, Svelte, and Vue. Providers plug in as small packages, so switching models is a one-line change. herogpu ships an official community provider, [`@zerogpu/ai-sdk-provider`](https://github.com/zerogpu/ai-sdk-provider), listed in the [AI SDK provider docs](https://ai-sdk.dev/providers/community-providers/zerogpu).
+The [AI SDK](https://ai-sdk.dev/docs) is Vercel's open-source TypeScript toolkit for building AI-powered applications and agents. It gives you one set of functions, `generateText`, `streamText`, `embed`, `generateSpeech`, `transcribe`, and more, that work the same across every model provider, plus typed tool calling, schema-validated structured output, and UI hooks for React, Next.js, Svelte, and Vue. Providers plug in as small packages, so switching models is a one-line change. Herogpu ships an official community provider, [`@zerogpu/ai-sdk-provider`](https://github.com/zerogpu/ai-sdk-provider), listed in the [AI SDK provider docs](https://ai-sdk.dev/providers/community-providers/zerogpu).
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
@@ -19,7 +19,7 @@ For a runnable, real-world example, see [Triage Voice Notes with the Vercel AI S
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	herogpu's small models.
+	Herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -105,14 +105,14 @@ const zerogpu = createZeroGPU({
 
 The provider exposes one factory per model type. Each has an alias, so you can use whichever name you prefer:
 
-| Factory | Alias | Model type | herogpu endpoint |
+| Factory | Alias | Model type | Herogpu endpoint |
 |---|---|---|---|
 | `zerogpu(id)`, `zerogpu.languageModel(id)` | `zerogpu.chat(id)` | Language model | `POST /v1/chat/completions` |
 | `zerogpu.embeddingModel(id)` | `zerogpu.embedding(id)` | Embedding model | `POST /v1/embeddings` |
 | `zerogpu.speech(id)` | `zerogpu.speechModel(id)` | Speech model | `POST /v1/audio/speech` |
 | `zerogpu.transcription(id)` | `zerogpu.transcriptionModel(id)` | Transcription model | `POST /v1/audio/transcriptions` |
 
-Model IDs are autocompleted in your editor and are case-sensitive: `LFM2.5-1.2B-Instruct` works, `lfm2.5-1.2b-instruct` does not. Any other herogpu model ID also works as a plain string. herogpu has no image generation models, so `zerogpu.imageModel()` throws `NoSuchModelError`.
+Model IDs are autocompleted in your editor and are case-sensitive: `LFM2.5-1.2B-Instruct` works, `lfm2.5-1.2b-instruct` does not. Any other herogpu model ID also works as a plain string. Herogpu has no image generation models, so `zerogpu.imageModel()` throws `NoSuchModelError`.
 
 ### `generateText`
 
@@ -310,11 +310,11 @@ console.log(text, usage.outputTokenDetails);
 25 { textTokens: 10, reasoningTokens: 15 }
 ```
 
-Response: a normal result. herogpu reports the reasoning token count in `usage.outputTokenDetails.reasoningTokens` when the model exposes it, but doesn't return the reasoning text, so `reasoningText` is `undefined`. Models without adjustable reasoning, such as `gpt-4.1-mini`, the Llama models, and the LFM2.5 models, reject `reasoning_effort`; leave the option off for them.
+Response: a normal result. Herogpu reports the reasoning token count in `usage.outputTokenDetails.reasoningTokens` when the model exposes it, but doesn't return the reasoning text, so `reasoningText` is `undefined`. Models without adjustable reasoning, such as `gpt-4.1-mini`, the Llama models, and the LFM2.5 models, reject `reasoning_effort`; leave the option off for them.
 
 ### Classification and extraction models
 
-herogpu's task models run through `generateText` like any other model. They return their result as a JSON string in `text`, so `JSON.parse(text)` it. They don't stream, and they don't take tools or `Output.object`. Model-specific settings go in `providerOptions.zerogpu`:
+Herogpu's task models run through `generateText` like any other model. They return their result as a JSON string in `text`, so `JSON.parse(text)` it. They don't stream, and they don't take tools or `Output.object`. Model-specific settings go in `providerOptions.zerogpu`:
 
 | Provider option | Used by | Description |
 |---|---|---|
@@ -673,7 +673,7 @@ Test your labels on real samples before you rely on a gate. Here, `gliner2.5-dec
 
 **Install fails or the provider won't load on an older Node.js.** The provider requires Node.js 22 or newer. Check with `node -v` and upgrade.
 
-**`AI_APICallError` with status 403 `Forbidden`.** The API key is wrong or revoked. herogpu returns 403, not 401, for an invalid key. Copy a fresh key from the [dashboard](https://platform.herogpu.com/dashboard).
+**`AI_APICallError` with status 403 `Forbidden`.** The API key is wrong or revoked. Herogpu returns 403, not 401, for an invalid key. Copy a fresh key from the [dashboard](https://platform.herogpu.com/dashboard).
 
 **404 `Model not found`.** The model ID has a typo or the wrong case. IDs are case-sensitive, so check them against the [model catalog](/docs/model-catalog).
 
@@ -685,7 +685,7 @@ Test your labels on real samples before you rely on a gate. Here, `gliner2.5-dec
 
 **`reasoning_effort` rejected with a 400.** The model doesn't support adjustable reasoning. Drop `reasoning` and `reasoningEffort` for `gpt-4.1-mini`, the Llama models, and the LFM2.5 models.
 
-**`Error while downloading file` on an image URL.** herogpu fetches `https` image URLs itself, and some hosts block that download. Read the image yourself and pass the bytes as `data` instead.
+**`Error while downloading file` on an image URL.** Herogpu fetches `https` image URLs itself, and some hosts block that download. Read the image yourself and pass the bytes as `data` instead.
 
 **400 on `generateSpeech` mentioning the 2,000 character limit.** `chatterbox-nano` accepts up to 2,000 characters per call. Split long text into sentences or paragraphs and concatenate the audio. If you see `unsupported` warnings for `instructions` or `speed`, remove those options; use inline tags like `[laugh]` to shape delivery.
 

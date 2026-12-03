@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "herogpu API",
+    "title": "Herogpu API",
     "version": "1.0",
     "description": "REST API for herogpu model inference: `POST /v1/responses` and `POST /v1/chat/completions` (model-dependent).\nAuthenticate every request with the `x-api-key` header or, OpenAI-compatible, `Authorization: Bearer <key>`. The `x-project-id` header is optional.\nDocumentation: https://docs.herogpu.com\n\n**Per-model playgrounds** are listed on [Model playgrounds](/api-reference/models) with request examples for each model's use cases.\nThese endpoint pages show a generic shape only."
   },

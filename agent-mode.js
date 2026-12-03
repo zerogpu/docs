@@ -95,7 +95,7 @@
       mdUrl,
       "",
       "Context:",
-      "- herogpu is an OpenAI-compatible inference API. Base URL: https://api.herogpu.com/v1",
+      "- Herogpu is an OpenAI-compatible inference API. Base URL: https://api.herogpu.com/v1",
       "- Read my API key from the HEROGPU_API_KEY environment variable. Never hard-code or print it.",
       "- Models, endpoints and parameters: " + PUBLIC_DOCS + "/llms.txt (full docs: " + PUBLIC_DOCS + "/llms-full.txt)",
       "- Stack: " + recipe.getAttribute("data-stack"),
@@ -116,8 +116,8 @@
       "",
       "Context:",
       isEdge
-        ? "- herogpu Edge connects devices to the herogpu network to serve inference and earn. My Edge SDK key (zgpu-sdk-…) is in the HEROGPU_SDK_KEY environment variable. Never hard-code or print it."
-        : "- herogpu is an OpenAI-compatible inference API. Base URL: https://api.herogpu.com/v1. Read my API key from the HEROGPU_API_KEY environment variable. Never hard-code or print it.",
+        ? "- Herogpu Edge connects devices to the herogpu network to serve inference and earn. My Edge SDK key (zgpu-sdk-…) is in the HEROGPU_SDK_KEY environment variable. Never hard-code or print it."
+        : "- Herogpu is an OpenAI-compatible inference API. Base URL: https://api.herogpu.com/v1. Read my API key from the HEROGPU_API_KEY environment variable. Never hard-code or print it.",
       "- Docs index: " + PUBLIC_DOCS + "/llms.txt (full docs: " + PUBLIC_DOCS + "/llms-full.txt)",
       "",
       "Read the page first, then do what I ask using only what the docs describe.",

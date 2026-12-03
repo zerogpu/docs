@@ -4,9 +4,9 @@ description: "Find herogpu's models, prices, and limits in the open models.dev c
 icon: "database"
 ---
 
-Models.dev is an open-source database of AI model specifications, pricing, and capabilities, created by the maintainers of SST and used to power the [OpenCode](/integrations/opencode) coding agent. Every provider is described in TOML files in the public [anomalyco/models.dev](https://github.com/anomalyco/models.dev) repository, and the site publishes them as browsable provider pages and JSON endpoints such as `api.json`. Agents, frameworks, and CLIs read this catalog to learn which providers exist, which environment variable holds each provider's key, which base URL to call, and what every model can do and costs. herogpu is listed as a provider (added in [anomalyco/models.dev#9460](https://github.com/anomalyco/models.dev/pull/9460)), so tools built on models.dev already know how to reach herogpu's models.
+Models.dev is an open-source database of AI model specifications, pricing, and capabilities, created by the maintainers of SST and used to power the [OpenCode](/integrations/opencode) coding agent. Every provider is described in TOML files in the public [anomalyco/models.dev](https://github.com/anomalyco/models.dev) repository, and the site publishes them as browsable provider pages and JSON endpoints such as `api.json`. Agents, frameworks, and CLIs read this catalog to learn which providers exist, which environment variable holds each provider's key, which base URL to call, and what every model can do and costs. Herogpu is listed as a provider (added in [anomalyco/models.dev#9460](https://github.com/anomalyco/models.dev/pull/9460)), so tools built on models.dev already know how to reach herogpu's models.
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
 
 ## Overview
 
@@ -23,7 +23,7 @@ For a TypeScript agent built on the same listing, see [Build a Trail Gear Agent 
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
 	end-to-end walkthroughs of classification, extraction, and PII workflows on
-	herogpu's small models.
+	Herogpu's small models.
 </Note>
 
 ## Video walkthrough
@@ -152,7 +152,7 @@ All nine chat models are flagged for tool calling, structured output, and temper
 | `gpt-oss-120b` | Always on, no caller control | none | n/a |
 | `qwen3-30b-a3b-fp8`, `qwen3.6-35b-a3b` | Toggle | `chat_template_kwargs.enable_thinking` | `true`, `false` |
 
-The [model catalog](/docs/model-catalog) is the source of truth for herogpu pricing and limits. Models.dev is updated by pull request, so see [Troubleshooting](#troubleshooting) if the two drift. herogpu also serves chat models that models.dev doesn't list yet, such as `gpt-6-luna` and `LFM2.5-1.2B-Instruct`; you can call them directly, or [add them to OpenCode by hand](/integrations/opencode#add-unlisted-herogpu-models).
+The [model catalog](/docs/model-catalog) is the source of truth for herogpu pricing and limits. Models.dev is updated by pull request, so see [Troubleshooting](#troubleshooting) if the two drift. Herogpu also serves chat models that models.dev doesn't list yet, such as `gpt-6-luna` and `LFM2.5-1.2B-Instruct`; you can call them directly, or [add them to OpenCode by hand](/integrations/opencode#add-unlisted-herogpu-models).
 
 ### Provider page
 
@@ -175,11 +175,11 @@ Response: the page lists **Models 9**, **Package** `@ai-sdk/openai-compatible`, 
 
 ### `api.json` (v1 API)
 
-The main machine-readable endpoint, and the one most tools read. `GET https://models.dev/api.json` returns one object keyed by provider ID. herogpu's entry holds the provider fields above plus a `models` map of the nine chat models.
+The main machine-readable endpoint, and the one most tools read. `GET https://models.dev/api.json` returns one object keyed by provider ID. Herogpu's entry holds the provider fields above plus a `models` map of the nine chat models.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
-| `type` | No | chat models only | Comma-separated specialized model types to include. `decision` is the currently supported value, and `all` returns every type v1 publishes. herogpu's embedding, transcription, and speech models are v2 only and never appear in v1. |
+| `type` | No | chat models only | Comma-separated specialized model types to include. `decision` is the currently supported value, and `all` returns every type v1 publishes. Herogpu's embedding, transcription, and speech models are v2 only and never appear in v1. |
 
 ```bash
 curl -s https://models.dev/api.json | jq '.zerogpu.models["deepseek-v4.1-flash"]'
@@ -297,7 +297,7 @@ Use the right-hand IDs to look up lab-level facts in `models.json`, or to compar
 
 ### Logo
 
-herogpu's mark, served for any tool that shows provider logos. `GET https://models.dev/logos/{provider}.svg` with `zerogpu` as the provider returns a single-colour SVG drawn with `currentColor`, so it takes on the surrounding text colour when inlined.
+Herogpu's mark, served for any tool that shows provider logos. `GET https://models.dev/logos/{provider}.svg` with `zerogpu` as the provider returns a single-colour SVG drawn with `currentColor`, so it takes on the surrounding text colour when inlined.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -358,7 +358,7 @@ Response: `text` is the model's reply and `usage` holds token counts, which mult
 
 These tools read the models.dev catalog to decide which providers and models they offer, so herogpu becomes available in them without a dedicated integration. How soon it shows up depends on whether the tool fetches the catalog at runtime or bundles a snapshot at release time.
 
-| Tool | Kind | How it gets the catalog | herogpu status (November 2026) |
+| Tool | Kind | How it gets the catalog | Herogpu status (November 2026) |
 |---|---|---|---|
 | [OpenCode](#opencode) | Coding agent CLI | Built on models.dev | Available. Full guide on the [OpenCode integration page](/integrations/opencode). |
 | [Mastra](#mastra) | TypeScript agent framework | Provider registry generated from models.dev | Available in `@mastra/core` 1.85.0 and later. Full guide on the [Mastra integration page](/integrations/mastra). |
@@ -372,7 +372,7 @@ Every tool below uses the same model IDs as the [chat model table](#what-the-cat
 
 ### OpenCode
 
-OpenCode, the open-source coding agent from the team behind models.dev, reads its providers straight from the catalog. herogpu appears in `/connect` and `/models` with no configuration.
+OpenCode, the open-source coding agent from the team behind models.dev, reads its providers straight from the catalog. Herogpu appears in `/connect` and `/models` with no configuration.
 
 | Setting | Value |
 |---|---|
@@ -574,7 +574,7 @@ Cheapest isn't always best for agent work. In the [OpenCode cookbook](/cookbook/
 
 ## Troubleshooting
 
-**herogpu doesn't appear in a models.dev-based tool.** The tool is using a catalog snapshot from before herogpu was listed on 2026-11-14. Upgrade Mastra to `@mastra/core` 1.85.0 or later, run `kit update-models` for Kit, run `/provider refresh` in Kimi Code CLI, and run `kilo models --refresh` in Kilo CLI. VoltAgent needs a newer release for production use.
+**Herogpu doesn't appear in a models.dev-based tool.** The tool is using a catalog snapshot from before herogpu was listed on 2026-11-14. Upgrade Mastra to `@mastra/core` 1.85.0 or later, run `kit update-models` for Kit, run `/provider refresh` in Kimi Code CLI, and run `kilo models --refresh` in Kilo CLI. VoltAgent needs a newer release for production use.
 
 **The tool can't find your key.** Most models.dev-based tools read `ZEROGPU_API_KEY` from the environment of the process that makes the request. Export it before starting the tool, or store it with the tool's own login command (`/connect`, `kilo auth login --provider zerogpu`, `kit auth login zerogpu`). Kimi Code CLI doesn't read the variable; enter the key in `/provider`.
 
@@ -594,7 +594,7 @@ Cheapest isn't always best for agent work. In the [OpenCode cookbook](/cookbook/
 
 **A tokenlens lookup for a herogpu model misses.** tokenlens normalizes version dots to dashes in model IDs. Look the model up by its normalized form, or read the provider entry returned by `fetchModels({ provider: 'zerogpu' })` directly.
 
-**No reasoning text shows up in a tool.** herogpu doesn't return reasoning text on the chat completions API, so the listing doesn't mark any model as interleaved and tools have nothing to display. The model still reasons, and reasoning tokens are billed as output.
+**No reasoning text shows up in a tool.** Herogpu doesn't return reasoning text on the chat completions API, so the listing doesn't mark any model as interleaved and tools have nothing to display. The model still reasons, and reasoning tokens are billed as output.
 
 ## Conclusion
 

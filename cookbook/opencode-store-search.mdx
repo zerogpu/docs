@@ -21,8 +21,8 @@ For the full reference, see the [OpenCode integration guide](/integrations/openc
 In this notebook, you'll explore:
 
 - **OpenCode**: An open-source AI coding agent for the terminal that reads your code, edits files, and runs commands. Its provider catalog comes from models.dev, so herogpu shows up in `/connect` and `/models` with no extra setup. Here it reads the store's code, writes the search feature, and type-checks its own work.
-- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that OpenCode reads its providers from. herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that OpenCode reads its providers from. Herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
 
 This setup not only demonstrates a practical application of agentic feature work on a low-cost model, but also provides a flexible framework that can be adapted to other real-world scenarios requiring fast, inexpensive code changes driven by plain-language requests.
 
@@ -56,7 +56,7 @@ opencode v2.3.0
 
 Prefer a package manager? `brew install anomalyco/tap/opencode-v2` or `npm install -g @opencode/cli` installs the same CLI.
 
-herogpu needs no SDK here. OpenCode already knows herogpu's endpoint and models from models.dev, so all it needs is your key. You'll also need Node.js 20 or newer for the store, plus `jq` for one optional catalog lookup. See the [OpenCode integration guide](/integrations/opencode) for every way to connect.
+Herogpu needs no SDK here. OpenCode already knows herogpu's endpoint and models from models.dev, so all it needs is your key. You'll also need Node.js 20 or newer for the store, plus `jq` for one optional catalog lookup. See the [OpenCode integration guide](/integrations/opencode) for every way to connect.
 
 ## 🔑 Setting Up API Keys
 
@@ -299,7 +299,7 @@ You should see the header, "Gear for every trail", and eight product cards, with
 
 ## 🔌 Access Agentic Coding with herogpu
 
-herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will connect herogpu in OpenCode, pick DeepSeek V4.1 Flash, and ask it one question about the store as an example.
+Herogpu is a compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live. In this section, we will connect herogpu in OpenCode, pick DeepSeek V4.1 Flash, and ask it one question about the store as an example.
 
 Start OpenCode in the `trail-shop` folder:
 
@@ -456,7 +456,7 @@ This notebook has guided you through setting up and running an OpenCode workflow
 Key tools utilized in this notebook include:
 
 - **OpenCode**: An open-source AI coding agent for the terminal that reads your code, edits files, and runs commands. Its provider catalog comes from models.dev, so herogpu shows up in `/connect` and `/models` with no extra setup. Here it reads the store's code, writes the search feature, and type-checks its own work.
-- **herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that OpenCode reads its providers from. herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Models.dev**: An open-source database of AI model specifications, pricing, and capabilities that OpenCode reads its providers from. Herogpu's listing supplies the endpoint, the API key variable, and the nine chat models you'll pick from.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring fast, inexpensive code changes driven by plain-language requests.

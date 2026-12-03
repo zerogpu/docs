@@ -36,7 +36,7 @@ This is the **official documentation** repository for [herogpu](https://herogpu.
 
 The [Model Context Protocol (MCP)](https://modelcontextprotocol.io) lets AI applications connect to external data sources in a standard way. Connecting your AI coding tool to herogpu docs via MCP gives it live search over the full documentation. Updates to the docs are reflected automatically.
 
-herogpu docs hosts an MCP server at:
+Herogpu docs hosts an MCP server at:
 
 ```
 https://docs.herogpu.com/mcp

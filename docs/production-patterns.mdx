@@ -10,7 +10,7 @@ Keep API keys in environment variables, never in source or client-side code. Han
 Read your `x-api-key` (and `x-project-id`, if you scope requests to a project) from the environment (or a secrets manager) and inject them at deploy time. Never commit them, never ship them in a browser bundle or mobile app - a key embedded in client-side code is a public key.
 
 <Warning>
-  herogpu calls authenticate from your backend. If you need to call from a browser or mobile client, proxy the request through a server you control so the key stays server-side.
+  Herogpu calls authenticate from your backend. If you need to call from a browser or mobile client, proxy the request through a server you control so the key stays server-side.
 </Warning>
 
 ```bash
