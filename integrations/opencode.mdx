@@ -30,14 +30,14 @@ For a runnable, real-world example, see [Add Search to a React Store with OpenCo
 
 ### Prerequisites
 
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - OpenCode v2. This guide uses the v2 configuration format (`providers`, `settings`, `agents`).
 - A project directory to run OpenCode in.
 - A chat model from the [model catalog](/docs/model-catalog). This guide uses `deepseek-v4.1-flash`, which handled OpenCode's file edits cleanly in our tests.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`). You'll paste it into `/connect`, or export it as `ZEROGPU_API_KEY`, the variable models.dev lists for ZeroGPU.
 
@@ -107,7 +107,7 @@ export ZEROGPU_API_KEY="zgpu-api-..."
 opencode run --standalone --model zerogpu/deepseek-v4.1-flash "Reply with the word ok"
 ```
 
-Either way, OpenCode sends requests to `https://api.zerogpu.ai/v1`, the endpoint models.dev lists for ZeroGPU.
+Either way, OpenCode sends requests to `https://api.herogpu.com/v1`, the endpoint models.dev lists for ZeroGPU.
 
 ## Usage
 
@@ -121,7 +121,7 @@ OpenCode builds its provider list from the models.dev catalog. ZeroGPU's listing
 |---|---|---|
 | Provider ID | `zerogpu` | Prefix in model references, such as `zerogpu/deepseek-v4.1-flash`. |
 | Name | `ZeroGPU` | Label in `/connect` and `/models`. |
-| Endpoint | `https://api.zerogpu.ai/v1` | Base URL for every request. |
+| Endpoint | `https://api.herogpu.com/v1` | Base URL for every request. |
 | Key variable | `ZEROGPU_API_KEY` | Environment variable OpenCode checks for a key. |
 | Runtime package | `@opencode/ai/providers/openai-compatible` | Sends OpenAI-format chat completions to ZeroGPU. |
 
@@ -375,7 +375,7 @@ Customizes how OpenCode calls ZeroGPU without redefining the provider. The model
 
 | Key | Required | Default | Description |
 |---|---|---|---|
-| `settings.baseURL` | No | `https://api.zerogpu.ai/v1` | Send ZeroGPU traffic through a proxy or gateway. |
+| `settings.baseURL` | No | `https://api.herogpu.com/v1` | Send ZeroGPU traffic through a proxy or gateway. |
 | `headers` | No | none | Extra HTTP headers, such as `x-project-id` to scope usage to a ZeroGPU project. |
 | `body` | No | none | JSON fields merged into every request body. |
 | `settings.headerTimeout` | No | 5 minutes | Milliseconds to wait for response headers, or `false` to disable. |
@@ -533,7 +533,7 @@ opencode run --worktree=ci-fix --auto --archived --format json \
 
 **A `#variant` fails with a model-resolution error.** Variant names come from each model's catalog data, so `#medium` exists on `gpt-5.6-luna` but not on `deepseek-v4.1-flash`, and `gpt-oss-120b` has none. Check the [model table](#how-opencode-finds-zerogpu) or define the variant yourself.
 
-**`401 Unauthorized` on the first message.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.zerogpu.ai/dashboard) and run `/connect` again.
+**`401 Unauthorized` on the first message.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.herogpu.com/dashboard) and run `/connect` again.
 
 **An added LFM2.5 model returns a model-not-found error.** ZeroGPU model IDs are case-sensitive. Keep the lowercase key for OpenCode, but set `modelID` to the exact `LFM2.5-1.2B-Instruct` or `LFM2.5-1.2B-Thinking`.
 

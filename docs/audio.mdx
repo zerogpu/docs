@@ -59,7 +59,7 @@ Audio is billed per minute, rounded up to the next whole minute with a one-minut
 <CodeGroup>
 
 ```bash cURL
-curl --location 'https://api.zerogpu.ai/v1/audio/transcriptions' \
+curl --location 'https://api.herogpu.com/v1/audio/transcriptions' \
   --header 'x-api-key: YOUR_API_KEY' \
   --form 'model="whisper-tiny"' \
   --form 'file=@"/path/to/audio.mp3"'
@@ -69,7 +69,7 @@ curl --location 'https://api.zerogpu.ai/v1/audio/transcriptions' \
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://api.zerogpu.ai/v1",
+    base_url="https://api.herogpu.com/v1",
     api_key="YOUR_API_KEY",  # sent as Authorization: Bearer
 )
 
@@ -101,7 +101,7 @@ See [Transcriptions](/api-reference/audio-transcriptions) for all fields, respon
 <CodeGroup>
 
 ```bash cURL (voice cloning)
-curl --location 'https://api.zerogpu.ai/v1/audio/speech' \
+curl --location 'https://api.herogpu.com/v1/audio/speech' \
   --header 'x-api-key: YOUR_API_KEY' \
   --form 'model="chatterbox-nano"' \
   --form 'input="Testing model to generate voice. Hey how are you today?"' \
@@ -115,7 +115,7 @@ curl --location 'https://api.zerogpu.ai/v1/audio/speech' \
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://api.zerogpu.ai/v1",
+    base_url="https://api.herogpu.com/v1",
     api_key="YOUR_API_KEY",  # sent as Authorization: Bearer
 )
 
@@ -151,7 +151,7 @@ To clone a voice, attach a 6 to 30 second reference clip as `voice_sample` in a 
 <CodeGroup>
 
 ```bash cURL
-curl --location 'https://api.zerogpu.ai/v1/audio/speech' \
+curl --location 'https://api.herogpu.com/v1/audio/speech' \
   --header 'content-type: application/json' \
   --header 'x-api-key: YOUR_API_KEY' \
   --data '{
@@ -168,7 +168,7 @@ curl --location 'https://api.zerogpu.ai/v1/audio/speech' \
 ```
 
 ```bash cURL (voice cloning)
-curl --location 'https://api.zerogpu.ai/v1/audio/speech' \
+curl --location 'https://api.herogpu.com/v1/audio/speech' \
   --header 'x-api-key: YOUR_API_KEY' \
   --form 'model="chatterbox"' \
   --form 'input="Testing model to generate voice. Hey how are you today?"' \
@@ -182,7 +182,7 @@ curl --location 'https://api.zerogpu.ai/v1/audio/speech' \
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://api.zerogpu.ai/v1",
+    base_url="https://api.herogpu.com/v1",
     api_key="YOUR_API_KEY",  # sent as Authorization: Bearer
 )
 

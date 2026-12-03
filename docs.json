@@ -58,7 +58,7 @@
       "autogenerate": true
     },
     "mdx": {
-      "server": "https://api.zerogpu.ai/v1"
+      "server": "https://api.herogpu.com/v1"
     }
   },
   "navigation": {
@@ -326,7 +326,7 @@
     "links": [
       {
         "label": "",
-        "href": "https://zerogpu.ai",
+        "href": "https://herogpu.com",
         "icon": "globe"
       },
       {
@@ -348,7 +348,7 @@
     "primary": {
       "type": "button",
       "label": "Platform",
-      "href": "https://platform.zerogpu.ai/"
+      "href": "https://platform.herogpu.com/"
     }
   },
   "redirects": [
@@ -639,7 +639,7 @@
   ],
   "footer": {
     "socials": {
-      "website": "https://zerogpu.ai",
+      "website": "https://herogpu.com",
       "github": "https://github.com/zerogpu"
     }
   }

@@ -46,7 +46,7 @@ It is a reasoning model, so it works through the ticket internally before commit
 
 The ZeroGPU Skill requires an API key before it builds any request. If the key is not available, Claude asks you for it and waits. Per the Skill contract, it does not proceed, does not build a `curl` request, and does not generate or describe any model output until you supply the key.
 
-You can go to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard) to get an API key. The key starts with `zgpu-api-`.
+You can go to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard) to get an API key. The key starts with `zgpu-api-`.
 
 Export the key so Claude can reference it in the request:
 
@@ -54,7 +54,7 @@ Export the key so Claude can reference it in the request:
 export ZEROGPU_API_KEY="zgpu-api-..."
 ```
 
-Requests authenticate with the `x-api-key` header, and all calls go to the `/v1/responses` endpoint at `https://api.zerogpu.ai/v1`.
+Requests authenticate with the `x-api-key` header, and all calls go to the `/v1/responses` endpoint at `https://api.herogpu.com/v1`.
 
 ## 🧠 The Workflow: How Claude Routes a Ticket
 
@@ -83,7 +83,7 @@ already and one is threatening to churn."
 Claude builds and runs this request. The `instructions` field encodes the routing rubric so the model returns a single, parseable decision line:
 
 ```bash
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: $ZEROGPU_API_KEY" \
   -d '{

@@ -44,23 +44,23 @@ For retrieval-augmented generation with ZeroGPU Embeddings, see [Build an HR Pol
 
 ### Prerequisites
 
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - A self-hosted n8n 2.x instance where you're the owner or an admin, since only those roles can install community nodes. The package is built against n8n 2.x, and n8n's docs note that unverified community nodes aren't available on n8n Cloud.
 - Node.js 20.19 to 24.x if you run n8n with `npx`, or Docker.
 - A chat model from the [model catalog](/docs/model-catalog). This guide uses `deepseek-v4.1-flash`, the ZeroGPU Chat Model's default, which called tools reliably in every test.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`). You'll paste it into an n8n credential in a moment.
 
-To check the key before you touch n8n, export it as `ZEROGPU_API_KEY` and call the same endpoint the ZeroGPU Chat Model uses, `https://api.zerogpu.ai/v1`:
+To check the key before you touch n8n, export it as `ZEROGPU_API_KEY` and call the same endpoint the ZeroGPU Chat Model uses, `https://api.herogpu.com/v1`:
 
 ```bash
 export ZEROGPU_API_KEY="zgpu-api-..."
 
-curl -s https://api.zerogpu.ai/v1/chat/completions \
+curl -s https://api.herogpu.com/v1/chat/completions \
   -H "Authorization: Bearer $ZEROGPU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model": "deepseek-v4.1-flash", "messages": [{"role": "user", "content": "Reply with the word ok"}]}' \
@@ -143,7 +143,7 @@ What is 23 times 47?
 23 times 47 is 1,081.
 ```
 
-The **Logs** panel next to the chat lists each step with its time and token count: **AI Agent**, then **ZeroGPU Chat Model**, **Calculator**, and **ZeroGPU Chat Model** again. The model decided to call the tool, read its result, and wrote the answer. Every model call went to `https://api.zerogpu.ai/v1/chat/completions` with your key.
+The **Logs** panel next to the chat lists each step with its time and token count: **AI Agent**, then **ZeroGPU Chat Model**, **Calculator**, and **ZeroGPU Chat Model** again. The model decided to call the tool, read its result, and wrote the answer. Every model call went to `https://api.herogpu.com/v1/chat/completions` with your key.
 
 ## Usage
 
@@ -170,9 +170,9 @@ Stores your ZeroGPU key for every node in the package.
 
 | Field | Required | Default | Description |
 |---|---|---|---|
-| API Key | Yes | none | Your `zgpu-api-...` key, from the **API Keys** page of the [dashboard](https://platform.zerogpu.ai/dashboard). Stored encrypted and shown masked. |
+| API Key | Yes | none | Your `zgpu-api-...` key, from the **API Keys** page of the [dashboard](https://platform.herogpu.com/dashboard). Stored encrypted and shown masked. |
 
-The nodes send the key in the `x-api-key` header to `https://api.zerogpu.ai/v1`. When you save, n8n tests the key with `GET /v1/files`, which needs authentication, because the public model list would accept any key. The test runs no inference and costs nothing. Create one credential per ZeroGPU key; to separate usage by team or project, create a key per team in the dashboard and a credential for each.
+The nodes send the key in the `x-api-key` header to `https://api.herogpu.com/v1`. When you save, n8n tests the key with `GET /v1/files`, which needs authentication, because the public model list would accept any key. The test runs no inference and costs nothing. Create one credential per ZeroGPU key; to separate usage by team or project, create a key per team in the dashboard and a credential for each.
 
 ### ZeroGPU Chat Model
 
@@ -773,7 +773,7 @@ Response: each time the agent calls `Redact_PII`, the tool returns the same `tex
 
 **ZeroGPU Tool is missing from the agent's Tool list.** Make sure you click **+** under the AI Agent's **Tool** input, not the canvas, and search for `ZeroGPU`. Some self-hosted n8n versions only offer community nodes as agent tools when `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE` is `true`; set it and restart n8n.
 
-**The credential test fails, or a node stops with `Invalid credentials`.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.zerogpu.ai/dashboard), paste it into the **ZeroGPU API** credential, and save again.
+**The credential test fails, or a node stops with `Invalid credentials`.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.herogpu.com/dashboard), paste it into the **ZeroGPU API** credential, and save again.
 
 **The agent stops with `Tool calling is not supported for model`.** The chat model can't call tools, and the agent sends its tools with every request. Pick a model from the "Yes" rows of the [Chat Model table](#zerogpu-chat-model), such as `deepseek-v4.1-flash`, or use that model in a Basic LLM Chain, which sends no tools.
 

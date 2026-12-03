@@ -17,7 +17,7 @@ The SDK follows your app's lifecycle: it contributes compute while the app is in
 | **Android version** | Android 8.0+ (`minSdk 26`); built against `compileSdk 36` |
 | **Language** | Kotlin with coroutines |
 | **ABIs** | `arm64-v8a` (physical devices) and `x86_64` (emulators) |
-| **Credentials** | An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.zerogpu.ai) |
+| **Credentials** | An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.herogpu.com) |
 
 The SDK's manifest declares `INTERNET` and `ACCESS_NETWORK_STATE` and sets `android:largeHeap="true"`. These merge into your app automatically.
 
@@ -101,7 +101,7 @@ Optional constructor parameters:
 
 ### App ID and app name (optional)
 
-Pass the app ID and name from the [Edge Operator Portal](https://edge.zerogpu.ai) so the inference this device serves is attributed to your app. Copy the ID from your app's row on **My Apps**. The SDK also sends your package name (`context.packageName`) as the app's native ID.
+Pass the app ID and name from the [Edge Operator Portal](https://edge.herogpu.com) so the inference this device serves is attributed to your app. Copy the ID from your app's row on **My Apps**. The SDK also sends your package name (`context.packageName`) as the app's native ID.
 
 ```kotlin
 zeroGpu = ZeroGpuSdk(

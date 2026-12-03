@@ -101,7 +101,7 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://api.zerogpu.ai/v1",
+    base_url="https://api.herogpu.com/v1",
     api_key="unused",  # ZeroGPU authenticates via the header below
     default_headers={
         "x-api-key": os.environ["ZEROGPU_API_KEY"],
@@ -121,7 +121,7 @@ print(resp.output)
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  baseURL: 'https://api.zerogpu.ai/v1',
+  baseURL: 'https://api.herogpu.com/v1',
   apiKey: 'unused', // ZeroGPU authenticates via the header below
   defaultHeaders: {
     'x-api-key': process.env.ZEROGPU_API_KEY,
@@ -151,7 +151,7 @@ When you call the HTTP API directly, implement the loop yourself: a per-request 
 # curl's built-in --retry handles 408/429/500/502/503/504 with exponential
 # backoff and honors Retry-After. It does NOT retry 401/403/400 - exactly right.
 curl --retry 5 --retry-delay 1 --max-time 30 \
-  https://api.zerogpu.ai/v1/responses \
+  https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: $ZEROGPU_API_KEY" \
   -d '{
@@ -166,7 +166,7 @@ import random
 import time
 import requests
 
-URL = "https://api.zerogpu.ai/v1/responses"
+URL = "https://api.herogpu.com/v1/responses"
 RETRIABLE = {408, 429, 500, 502, 503, 504}
 HEADERS = {
     "content-type": "application/json",
@@ -195,7 +195,7 @@ def create_response(payload, max_retries=5, timeout=30):
 ```
 
 ```javascript JavaScript wrap
-const URL = 'https://api.zerogpu.ai/v1/responses';
+const URL = 'https://api.herogpu.com/v1/responses';
 const RETRIABLE = new Set([408, 429, 500, 502, 503, 504]);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -254,7 +254,7 @@ async fn create_response(payload: Value, max_retries: u32) -> Result<Value, Box<
         let mut retry_after: Option<u64> = None;
 
         match client
-            .post("https://api.zerogpu.ai/v1/responses")
+            .post("https://api.herogpu.com/v1/responses")
             .header("content-type", "application/json")
             .header("x-api-key", &api_key)
             .json(&payload)
@@ -317,7 +317,7 @@ func createResponse(payload map[string]any, maxRetries int) ([]byte, error) {
 	client := &http.Client{Timeout: 30 * time.Second}
 
 	for attempt := 0; ; attempt++ {
-		req, _ := http.NewRequest("POST", "https://api.zerogpu.ai/v1/responses", bytes.NewReader(body))
+		req, _ := http.NewRequest("POST", "https://api.herogpu.com/v1/responses", bytes.NewReader(body))
 		req.Header.Set("content-type", "application/json")
 		req.Header.Set("x-api-key", os.Getenv("ZEROGPU_API_KEY"))
 
@@ -358,7 +358,7 @@ require 'net/http'
 require 'uri'
 require 'json'
 
-ENDPOINT = URI('https://api.zerogpu.ai/v1/responses')
+ENDPOINT = URI('https://api.herogpu.com/v1/responses')
 RETRIABLE = [408, 429, 500, 502, 503, 504].freeze
 
 def create_response(payload, max_retries: 5, timeout: 30)

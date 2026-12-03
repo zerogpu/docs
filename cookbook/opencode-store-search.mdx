@@ -62,7 +62,7 @@ ZeroGPU needs no SDK here. OpenCode already knows ZeroGPU's endpoint and models 
 
 You'll need to set up your API key for ZeroGPU. This ensures that OpenCode can reach ZeroGPU's models securely.
 
-You can go to [here](https://platform.zerogpu.ai/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
 
 Copy the key now; you'll paste it into OpenCode's `/connect` in a moment, which stores it for every OpenCode session on your machine. If you'd rather keep it in your environment instead, export it under the name models.dev lists for ZeroGPU:
 
@@ -84,7 +84,7 @@ curl -s https://models.dev/api.json | jq '.zerogpu | {name, api, env, models: (.
 ```json
 {
   "name": "ZeroGPU",
-  "api": "https://api.zerogpu.ai/v1",
+  "api": "https://api.herogpu.com/v1",
   "env": [
     "ZEROGPU_API_KEY"
   ],

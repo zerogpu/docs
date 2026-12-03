@@ -22,12 +22,12 @@ This guide walks through installing the `zerogpu-router` plugin, which exposes e
 
 - Node.js 20 or newer.
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) installed: `npm install -g @anthropic-ai/claude-code`.
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) and Project ID.
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) and Project ID.
 - A model ID from the [model catalog](/docs/model-catalog) if you plan to call models by name.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`) and grab your Project ID (UUID) from the project settings page.
 
@@ -495,7 +495,7 @@ For full flag reference on any command, run `zerogpu <command> --help` outside t
 
 **`Request failed with status 401`** - no API key was sent. Re-run `/zerogpu-router:signin` to save your key.
 
-**`Request failed with status 403`** - your API key is invalid, revoked, or mistyped, or it doesn't have access to the requested model. Rotate the key in the [dashboard](https://platform.zerogpu.ai/dashboard) and re-run `/zerogpu-router:signin`. Keys must start with `zgpu-api-`.
+**`Request failed with status 403`** - your API key is invalid, revoked, or mistyped, or it doesn't have access to the requested model. Rotate the key in the [dashboard](https://platform.herogpu.com/dashboard) and re-run `/zerogpu-router:signin`. Keys must start with `zgpu-api-`.
 
 **`Request failed with status 429`** - you're being rate-limited. Back off and retry with exponential delay, or switch heavy workloads to the [Batch API](/docs/batch), which has separate quotas tuned for bulk jobs.
 

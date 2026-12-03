@@ -33,9 +33,9 @@ This tutorial walks through **three production-style use cases** for structured 
 | 3    | Job description      | Labeled skill/tool spans (`ner`)             |
 
 **Model (steps 1-3):** `gliner2.5-base-v1`  
-**Endpoint:** `POST https://api.zerogpu.ai/v1/responses`
+**Endpoint:** `POST https://api.herogpu.com/v1/responses`
 
-Get your **API key** from the [dashboard](https://zerogpu.ai). See the [quickstart](/docs/quickstart).
+Get your **API key** from the [dashboard](https://herogpu.com). See the [quickstart](/docs/quickstart).
 
 ## Before you start
 
@@ -58,7 +58,7 @@ Open `dataset/resumes.jsonl` and pick `resume-001` (synthetic). Define a schema 
 <CodeGroup>
 
 ```bash cURL
-curl --location 'https://api.zerogpu.ai/v1/responses' \
+curl --location 'https://api.herogpu.com/v1/responses' \
   --header 'content-type: application/json' \
   --header 'x-api-key: YOUR_API_KEY' \
   --data '{
@@ -85,7 +85,7 @@ curl --location 'https://api.zerogpu.ai/v1/responses' \
 import json
 import requests
 
-url = "https://api.zerogpu.ai/v1/responses"
+url = "https://api.herogpu.com/v1/responses"
 headers = {
     "content-type": "application/json",
     "x-api-key": "YOUR_API_KEY",
@@ -152,7 +152,7 @@ When you need **categories** instead of fixed columns, set `metadata.usecase` to
 <CodeGroup>
 
 ```bash cURL
-curl --location 'https://api.zerogpu.ai/v1/responses' \
+curl --location 'https://api.herogpu.com/v1/responses' \
   --header 'content-type: application/json' \
   --header 'x-api-key: YOUR_API_KEY' \
   --data '{
@@ -210,7 +210,7 @@ Before storing user-submitted resumes, run PII extraction with the [gliner2.5-mu
 - **Start small:** 5-8 schema fields beat 20 vague ones.
 - **Golden set:** Keep 10-20 labeled examples from your real text shapes; re-run after schema changes.
 - **Text only:** PDF and image pipelines are out of scope for this tutorial; convert to text upstream.
-- **Monitor:** Use Logs and Usage in the [dashboard](https://platform.zerogpu.ai/dashboard).
+- **Monitor:** Use Logs and Usage in the [dashboard](https://platform.herogpu.com/dashboard).
 
 ## Go deeper
 

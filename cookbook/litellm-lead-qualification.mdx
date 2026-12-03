@@ -38,13 +38,13 @@ First, install the LiteLLM package with all its dependencies:
 !pip install -U litellm
 ```
 
-ZeroGPU doesn't need its own SDK here. LiteLLM ships a native `zerogpu/` provider route that points at ZeroGPU's OpenAI-compatible endpoint at `https://api.zerogpu.ai/v1`. See the [LiteLLM integration guide](/integrations/litellm) for every option the route supports.
+ZeroGPU doesn't need its own SDK here. LiteLLM ships a native `zerogpu/` provider route that points at ZeroGPU's OpenAI-compatible endpoint at `https://api.herogpu.com/v1`. See the [LiteLLM integration guide](/integrations/litellm) for every option the route supports.
 
 ## 🔑 Setting Up API Keys
 
 You'll need to set up your API keys for ZeroGPU and OpenAI. This ensures that the tools can interact with external services securely.
 
-You can go to [here](https://platform.zerogpu.ai/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
 
 ```python Python
 import os
@@ -494,7 +494,7 @@ cost:            $0.0014320
 
 The reply still went out, `reasoning_effort` was quietly dropped for GPT-4.1 thanks to `litellm.drop_params`, and the higher cost shows up in the same place as every other call, so a spike in fallback traffic is visible the moment it starts.
 
-🎉 You just ran a full inbound lead desk through one LiteLLM Router: thirteen of fourteen calls ran on ZeroGPU's small models, the only frontier call went to the deal that justified it, and the whole batch cost about a sixth of the all-GPT-4.1 baseline, with fallbacks proven to keep replies flowing if a ZeroGPU step fails. The costs above come from LiteLLM's cost map; the authoritative charges are on your own [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard) and OpenAI account.
+🎉 You just ran a full inbound lead desk through one LiteLLM Router: thirteen of fourteen calls ran on ZeroGPU's small models, the only frontier call went to the deal that justified it, and the whole batch cost about a sixth of the all-GPT-4.1 baseline, with fallbacks proven to keep replies flowing if a ZeroGPU step fails. The costs above come from LiteLLM's cost map; the authoritative charges are on your own [ZeroGPU dashboard](https://platform.herogpu.com/dashboard) and OpenAI account.
 
 ## 🌟 Highlights
 

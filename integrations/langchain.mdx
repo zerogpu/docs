@@ -27,12 +27,12 @@ Prefer to learn by running real code? A worked, end-to-end example is available 
 ### Prerequisites
 
 - Python 3.10 or newer.
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - A look at the [model catalog](/docs/model-catalog) if you want to see what each tool routes to.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`).
 4. Export both so every tool can pick them up automatically:
@@ -47,7 +47,7 @@ export ZEROGPU_API_KEY="zgpu-api-..."
 pip install langchain-zerogpu
 ```
 
-The package depends on `langchain-core` and the official [`zerogpu-api`](https://pypi.org/project/zerogpu-api/) Python SDK; every call goes through the SDK to ZeroGPU's Responses API at `https://api.zerogpu.ai/v1`. Source lives at [github.com/zerogpu/langchain-zerogpu](https://github.com/zerogpu/langchain-zerogpu).
+The package depends on `langchain-core` and the official [`zerogpu-api`](https://pypi.org/project/zerogpu-api/) Python SDK; every call goes through the SDK to ZeroGPU's Responses API at `https://api.herogpu.com/v1`. Source lives at [github.com/zerogpu/langchain-zerogpu](https://github.com/zerogpu/langchain-zerogpu).
 
 ### Your first request
 
@@ -534,7 +534,7 @@ Every tool at a glance.
 
 **`ZeroGPUAuthError: No ZeroGPU API key provided`** - no key was passed and `ZEROGPU_API_KEY` isn't set in the environment the Python process sees. Export it (`export ZEROGPU_API_KEY="zgpu-api-..."`) or pass `api_key=...` to the tool or toolkit. Remember that notebooks and IDE run configurations often don't inherit your shell profile.
 
-**`ZeroGPUAuthError: Invalid ZeroGPU API key`** - the key must start with `zgpu-api-`. You've likely pasted a truncated key or a different credential; copy it again from the [dashboard](https://platform.zerogpu.ai/dashboard).
+**`ZeroGPUAuthError: Invalid ZeroGPU API key`** - the key must start with `zgpu-api-`. You've likely pasted a truncated key or a different credential; copy it again from the [dashboard](https://platform.herogpu.com/dashboard).
 
 **`ZeroGPU authentication failed (401)`** - no API key reached ZeroGPU. Check that `ZEROGPU_API_KEY` is set in the environment the Python process sees, or pass `api_key=...`.
 

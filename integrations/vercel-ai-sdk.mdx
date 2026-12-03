@@ -32,12 +32,12 @@ Video walkthrough coming soon.
 
 - Node.js 22 or newer.
 - AI SDK 7 (`ai@7`). The provider implements the AI SDK's V4 model specification, which earlier major versions of `ai` don't accept.
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - A model from the [model catalog](/docs/model-catalog). This guide uses `gpt-oss-120b` for its first request.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`) and export it. The provider reads `ZEROGPU_API_KEY` automatically.
 
@@ -75,7 +75,7 @@ ok
 stop 72 36
 ```
 
-The default `zerogpu` instance reads `ZEROGPU_API_KEY` and sends requests to `https://api.zerogpu.ai/v1`. Every call returns the standard AI SDK result, so `text`, `usage`, `finishReason`, and `response` look the same as they do with any other provider.
+The default `zerogpu` instance reads `ZEROGPU_API_KEY` and sends requests to `https://api.herogpu.com/v1`. Every call returns the standard AI SDK result, so `text`, `usage`, `finishReason`, and `response` look the same as they do with any other provider.
 
 ## Usage
 
@@ -90,14 +90,14 @@ import { createZeroGPU } from '@zerogpu/ai-sdk-provider';
 
 const zerogpu = createZeroGPU({
   apiKey: process.env.ZEROGPU_API_KEY,
-  baseURL: 'https://api.zerogpu.ai/v1',
+  baseURL: 'https://api.herogpu.com/v1',
 });
 ```
 
 | Setting | Required | Default | Description |
 |---|---|---|---|
 | `apiKey` | No | `ZEROGPU_API_KEY` env var | Sent as `Authorization: Bearer <key>`. The call throws `LoadAPIKeyError` if neither is set. |
-| `baseURL` | No | `https://api.zerogpu.ai/v1` | URL prefix for every request, for example a proxy. A trailing slash is removed. |
+| `baseURL` | No | `https://api.herogpu.com/v1` | URL prefix for every request, for example a proxy. A trailing slash is removed. |
 | `projectId` | No | none | Sent as the optional `x-project-id` header. |
 | `headers` | No | none | Extra headers on every request. |
 | `fetch` | No | global `fetch` | Custom fetch implementation, for logging, retries, or tests. |
@@ -673,7 +673,7 @@ Test your labels on real samples before you rely on a gate. Here, `gliner2.5-dec
 
 **Install fails or the provider won't load on an older Node.js.** The provider requires Node.js 22 or newer. Check with `node -v` and upgrade.
 
-**`AI_APICallError` with status 403 `Forbidden`.** The API key is wrong or revoked. ZeroGPU returns 403, not 401, for an invalid key. Copy a fresh key from the [dashboard](https://platform.zerogpu.ai/dashboard).
+**`AI_APICallError` with status 403 `Forbidden`.** The API key is wrong or revoked. ZeroGPU returns 403, not 401, for an invalid key. Copy a fresh key from the [dashboard](https://platform.herogpu.com/dashboard).
 
 **404 `Model not found`.** The model ID has a typo or the wrong case. IDs are case-sensitive, so check them against the [model catalog](/docs/model-catalog).
 

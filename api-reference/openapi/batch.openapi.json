@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://api.zerogpu.ai",
+      "url": "https://api.herogpu.com",
       "description": "Production"
     }
   ],

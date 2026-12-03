@@ -42,12 +42,12 @@ Watch the `redact-pii` skill mask PII in-line inside an OpenClaw agent, live:
 
 - An OpenClaw install with plugin API `2026.4.0` or newer.
 - Node.js 20 or newer. The `zerogpu` CLI that every skill shells out to runs on Node.
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - Optional: a model ID from the [model catalog](/docs/model-catalog) if you want to call a model by name. The skills already route each task to the right model, so this is only needed for custom work.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (it starts with `zgpu-api-`). No Project ID is required - `zerogpu login` takes just the key.
 
@@ -523,7 +523,7 @@ For the full flag reference on any command, run `zerogpu <command> --help` in yo
 
 **`Request failed with status 401`** - no API key was sent. Re-run the `signin` skill to save your key.
 
-**`Request failed with status 403`** - your API key is invalid, revoked, or mistyped, or it doesn't have access to the model you're routing to. Rotate the key in the [dashboard](https://platform.zerogpu.ai/dashboard) and re-run the `signin` skill. Keys must start with `zgpu-api-`.
+**`Request failed with status 403`** - your API key is invalid, revoked, or mistyped, or it doesn't have access to the model you're routing to. Rotate the key in the [dashboard](https://platform.herogpu.com/dashboard) and re-run the `signin` skill. Keys must start with `zgpu-api-`.
 
 **`Request failed with status 429`** - you're being rate-limited. Back off and retry with exponential delay, or move heavy workloads to the [Batch API](/docs/batch), which has separate quotas tuned for bulk jobs.
 

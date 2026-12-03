@@ -15,7 +15,7 @@ Building a Chrome extension instead? See [Chrome Extension](/edge/sdk/chrome-ext
 ## Requirements
 
 - A modern desktop or mobile browser with WebAssembly, IndexedDB (for the model cache), and Web Workers.
-- An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.zerogpu.ai).
+- An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.herogpu.com).
 - **Websites with a strict Content Security Policy:** allow `blob:` workers, or host the worker yourself and set `overrides.inference.workerUrl`.
 
 ## Download
@@ -84,7 +84,7 @@ const zerogpu = await initZeroGpuSdk({
 
 ### App ID and app name (optional)
 
-Pass the app ID and name from the [Edge Operator Portal](https://edge.zerogpu.ai) so the inference this browser serves is attributed to your app. Copy the ID from your app's row on **My Apps**.
+Pass the app ID and name from the [Edge Operator Portal](https://edge.herogpu.com) so the inference this browser serves is attributed to your app. Copy the ID from your app's row on **My Apps**.
 
 ```html
 <script

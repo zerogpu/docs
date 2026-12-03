@@ -44,7 +44,7 @@ curl -O https://raw.githubusercontent.com/zerogpu/docs/main/skills/investor-outr
 Open the file and set the three values at the top. Only the first is required:
 
 ```bash
-ZEROGPU_API_KEY=""          # required - from platform.zerogpu.ai, starts with zgpu-api-
+ZEROGPU_API_KEY=""          # required - from platform.herogpu.com, starts with zgpu-api-
 DAPPIER_API_KEY=""          # optional - real-time web search, from dappier.com
 ZAPIER_MCP_URL=""           # optional - your personal Zapier MCP URL
 ```
@@ -74,7 +74,7 @@ bash zerogpu-setup.sh
     Provider:
       provider : custom:ZeroGPU
       model    : deepseek-v4.1-flash
-      endpoint : https://api.zerogpu.ai/v1
+      endpoint : https://api.herogpu.com/v1
 
     Testing the model provider...
   ok  model provider is live on ZeroGPU
@@ -89,7 +89,7 @@ The agent's own reasoning now runs on ZeroGPU's `deepseek-v4.1-flash`, and fourt
 
 You'll need keys for ZeroGPU, Dappier, and Zapier.
 
-You can go to [here](https://platform.zerogpu.ai/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
 
 The setup script writes your ZeroGPU key to Hermes' own `.env` and puts the other two into their MCP URLs. If you would rather set them by hand:
 

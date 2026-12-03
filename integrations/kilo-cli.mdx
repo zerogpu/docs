@@ -30,14 +30,14 @@ For a runnable, real-world example, see [Build a Movie Watchlist with Kilo CLI a
 
 ### Prerequisites
 
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - Kilo CLI. This guide was tested with version 7.8.32.
 - A project directory to run Kilo in, ideally a git repository so you can review and undo the agent's changes.
 - A chat model from the [model catalog](/docs/model-catalog). This guide uses `deepseek-v4.1-flash`, which built every feature cleanly in our tests.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`). You'll paste it into `/connect` or `kilo auth login`, or export it as `ZEROGPU_API_KEY`, the variable models.dev lists for ZeroGPU.
 
@@ -102,7 +102,7 @@ kilo run --model zerogpu/deepseek-v4.1-flash "Reply with the word ok"
 ok
 ```
 
-Prefer not to store the key? Export `ZEROGPU_API_KEY` and start Kilo from the same shell. Kilo reads the variable from its own environment, so there's no background server to restart. Either way, Kilo sends requests to `https://api.zerogpu.ai/v1`, the endpoint models.dev lists for ZeroGPU.
+Prefer not to store the key? Export `ZEROGPU_API_KEY` and start Kilo from the same shell. Kilo reads the variable from its own environment, so there's no background server to restart. Either way, Kilo sends requests to `https://api.herogpu.com/v1`, the endpoint models.dev lists for ZeroGPU.
 
 ## Usage
 
@@ -116,7 +116,7 @@ Kilo builds its provider list from the models.dev catalog, which it caches at `~
 |---|---|---|
 | Provider ID | `zerogpu` | Prefix in model references, such as `zerogpu/deepseek-v4.1-flash`. |
 | Name | `ZeroGPU` | Label in `/connect`, `/models`, and the footer. |
-| Endpoint | `https://api.zerogpu.ai/v1` | Base URL for every request. |
+| Endpoint | `https://api.herogpu.com/v1` | Base URL for every request. |
 | Key variable | `ZEROGPU_API_KEY` | Environment variable Kilo checks for a key. |
 | Runtime package | `@ai-sdk/openai-compatible` | Sends OpenAI-format chat completions to ZeroGPU. |
 
@@ -272,7 +272,7 @@ With `--verbose`, each reference is followed by its metadata. This is an excerpt
   "name": "DeepSeek V4.1 Flash",
   "api": {
     "id": "deepseek-v4.1-flash",
-    "url": "https://api.zerogpu.ai/v1",
+    "url": "https://api.herogpu.com/v1",
     "npm": "@ai-sdk/openai-compatible"
   },
   "cost": { "input": 0.3, "output": 1.2, "cache": { "read": 0.003, "write": 0 } },
@@ -502,7 +502,7 @@ Customizes how Kilo calls ZeroGPU, and which models and providers it shows, with
 
 | Key | Required | Default | Description |
 |---|---|---|---|
-| `provider.zerogpu.options.baseURL` | No | `https://api.zerogpu.ai/v1` | Send ZeroGPU traffic through a proxy or gateway. |
+| `provider.zerogpu.options.baseURL` | No | `https://api.herogpu.com/v1` | Send ZeroGPU traffic through a proxy or gateway. |
 | `provider.zerogpu.options.headers` | No | none | Extra HTTP headers, such as `x-project-id` to scope usage to a ZeroGPU project. |
 | `provider.zerogpu.options.timeout` | No | Kilo's default | Request timeout in milliseconds. |
 | `provider.zerogpu.whitelist` | No | all models | Only show these ZeroGPU model IDs. |
@@ -651,7 +651,7 @@ kilo run --auto --format json --title "ci: fix failing tests" \
 
 **`run ended with an auto-rejected permission; pass --auto for autonomous use`.** `kilo run` can't stop to ask, so any permission set to `ask`, such as reading files outside the project, ends the run. Pass `--auto`, or allow that permission in your config's `permission` block.
 
-**`401 Unauthorized` on the first message.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.zerogpu.ai/dashboard), run `kilo auth logout zerogpu`, and connect again.
+**`401 Unauthorized` on the first message.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.herogpu.com/dashboard), run `kilo auth logout zerogpu`, and connect again.
 
 **The sidebar with the session cost doesn't show, or reads \$0.01.** The sidebar needs a terminal about 125 columns wide or more; widen the terminal or press **Ctrl + X**, then **B** to toggle it. Kilo rounds the sidebar cost to the cent, and a feature on ZeroGPU often costs less than one; `kilo stats --models` shows the exact figure. The sidebar's **Balance** line is your Kilo account's credit, not ZeroGPU usage, which is billed to your ZeroGPU account.
 

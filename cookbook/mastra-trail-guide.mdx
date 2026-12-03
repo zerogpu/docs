@@ -83,7 +83,7 @@ See the [Mastra integration guide](/integrations/mastra) for every way to config
 
 You'll need to set up your API key for ZeroGPU. This ensures that Mastra can reach ZeroGPU's models securely. Open-Meteo is free and needs no key, so ZeroGPU's is the only one.
 
-You can go to [here](https://platform.zerogpu.ai/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
 
 Export it in the terminal you'll run Mastra from, under the name models.dev lists for ZeroGPU. Mastra picks it up automatically for every `zerogpu/*` model:
 
@@ -96,7 +96,7 @@ Prefer a file? `mastra dev` also loads a `.env` file from the project root. Keep
 
 ```bash .env.example
 # Mastra picks this up automatically for every zerogpu/* model.
-# Get a key at https://platform.zerogpu.ai
+# Get a key at https://platform.herogpu.com
 ZEROGPU_API_KEY=your-api-key
 ```
 
@@ -111,7 +111,7 @@ curl -s https://models.dev/api.json | jq '.zerogpu | {name, api, env, models: (.
 ```json
 {
   "name": "ZeroGPU",
-  "api": "https://api.zerogpu.ai/v1",
+  "api": "https://api.herogpu.com/v1",
   "env": [
     "ZEROGPU_API_KEY"
   ],
@@ -159,7 +159,7 @@ npx tsx check.ts
 A waterproof rain jacket with a hood, since staying dry is the best way to stay warm on a wet trail.
 ```
 
-Behind that one line, Mastra found `zerogpu` in its registry, read `ZEROGPU_API_KEY`, and sent the request to `https://api.zerogpu.ai/v1/chat/completions`. You can delete `check.ts` now.
+Behind that one line, Mastra found `zerogpu` in its registry, read `ZEROGPU_API_KEY`, and sent the request to `https://api.herogpu.com/v1/chat/completions`. You can delete `check.ts` now.
 
 🎉 **ZeroGPU effortlessly plugs into Mastra straight from its models.dev listing, providing a one-line, no-package model provider for AI integration!**
 

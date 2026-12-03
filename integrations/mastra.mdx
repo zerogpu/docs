@@ -30,14 +30,14 @@ For a runnable, real-world example, see [Build a Trail Gear Agent with Mastra an
 
 ### Prerequisites
 
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - Node.js 22.13 or later.
 - `@mastra/core` 1.85.0 or later, the first release whose provider registry includes ZeroGPU.
 - A chat model from the [model catalog](/docs/model-catalog) that models.dev lists. This guide uses `deepseek-v4.1-flash`, which called every tool reliably in our tests.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`) and export it as `ZEROGPU_API_KEY`, the variable models.dev lists for ZeroGPU. Mastra reads it automatically for every `zerogpu/*` model.
 
@@ -89,7 +89,7 @@ npx tsx hello.ts
 ok
 ```
 
-Mastra looked up `zerogpu` in its registry, read your key from `ZEROGPU_API_KEY`, and sent an OpenAI-compatible `POST /chat/completions` request to `https://api.zerogpu.ai/v1`, the endpoint models.dev lists for ZeroGPU.
+Mastra looked up `zerogpu` in its registry, read your key from `ZEROGPU_API_KEY`, and sent an OpenAI-compatible `POST /chat/completions` request to `https://api.herogpu.com/v1`, the endpoint models.dev lists for ZeroGPU.
 
 ## Usage
 
@@ -103,7 +103,7 @@ Mastra's model router ships a provider registry generated from the models.dev ca
 |---|---|---|
 | Provider ID | `zerogpu` | Prefix in model strings, such as `zerogpu/deepseek-v4.1-flash`. |
 | Name | `ZeroGPU` | Label in Mastra Studio's model picker and on the [mastra.ai provider page](https://mastra.ai/models/providers/zerogpu). |
-| URL | `https://api.zerogpu.ai/v1` | Base URL for every request. |
+| URL | `https://api.herogpu.com/v1` | Base URL for every request. |
 | API key variable | `ZEROGPU_API_KEY` | Read from the environment and sent as `Authorization: Bearer <key>`. |
 | Gateway | `models.dev` | Where the entry comes from. |
 | Client | OpenAI-compatible chat completions | Requests go to `POST /chat/completions`, with JSON-schema structured output enabled. |
@@ -162,7 +162,7 @@ Use an object instead of a string when one agent needs its own key, extra header
 |---|---|---|---|
 | `id` | Yes (or `providerId` and `modelId`) | none | `zerogpu/<model-id>`. |
 | `providerId`, `modelId` | Yes (or `id`) | none | The same reference split in two, for example `zerogpu` and `deepseek-v4.1-flash`. |
-| `url` | No | `https://api.zerogpu.ai/v1` from the registry | Send ZeroGPU traffic through a proxy or gateway. |
+| `url` | No | `https://api.herogpu.com/v1` from the registry | Send ZeroGPU traffic through a proxy or gateway. |
 | `apiKey` | No | `ZEROGPU_API_KEY` | A key for this agent only. |
 | `headers` | No | none | Extra HTTP headers, such as `x-project-id` to scope usage to a ZeroGPU project. |
 | `api` | No | `chat` | Keep `chat`; ZeroGPU serves OpenAI-compatible chat completions. |
@@ -200,7 +200,7 @@ ZeroGPU serves more chat models than models.dev lists. To use one, give Mastra t
 |---|---|---|---|
 | `providerId` | Yes | none | `zerogpu`. |
 | `modelId` | Yes | none | The exact ZeroGPU model ID from the table. |
-| `url` | Yes | none | `https://api.zerogpu.ai/v1`. |
+| `url` | Yes | none | `https://api.herogpu.com/v1`. |
 | `apiKey` | Yes | none | `process.env.ZEROGPU_API_KEY`. |
 
 ```typescript TypeScript
@@ -209,7 +209,7 @@ import { Agent } from '@mastra/core/agent';
 const zerogpu = (modelId: string) => ({
   providerId: 'zerogpu',
   modelId,
-  url: 'https://api.zerogpu.ai/v1',
+  url: 'https://api.herogpu.com/v1',
   apiKey: process.env.ZEROGPU_API_KEY,
 });
 
@@ -686,7 +686,7 @@ const reply = intent.object.intent === 'gear'
 
 **The agent replies with an error about a missing API key.** The process running Mastra can't see `ZEROGPU_API_KEY`. Export it in the same terminal before `npm run dev`, or put it in `.env` at the project root, then restart. Run `[ -n "$ZEROGPU_API_KEY" ] && echo set` to check without printing the key.
 
-**`401` or `403 invalid_api_key` on the first message.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.zerogpu.ai/dashboard) and update the variable or `.env`.
+**`401` or `403 invalid_api_key` on the first message.** The key is wrong, revoked, or picked up a stray space when pasted. Create a fresh key in the [dashboard](https://platform.herogpu.com/dashboard) and update the variable or `.env`.
 
 **Studio's model picker shows other providers as not connected.** That's expected. Studio lists every provider in Mastra's registry and marks only the ones whose key variable is set. With just `ZEROGPU_API_KEY` set, ZeroGPU is the only connected provider.
 

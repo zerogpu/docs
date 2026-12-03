@@ -17,11 +17,11 @@ The ZeroGPU connector gives any Sprite you allow access to ZeroGPU's OpenAI-comp
 ### Prerequisites
 
 - A Fly.io organization with [Sprites](https://fly.io/sprites), and a running Sprite to call from.
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (it starts with `zgpu-api-`). No Project ID is required: every key belongs to one project, and ZeroGPU reads the project from the key.
 
@@ -112,7 +112,7 @@ Inference through the connector is charged to your ZeroGPU account at the same p
 Whenever you save, replace, or test your key, Sprites sends one request to confirm it works:
 
 ```http
-GET https://api.zerogpu.ai/v1/me
+GET https://api.herogpu.com/v1/me
 x-api-key: <your key>
 ```
 
@@ -137,19 +137,19 @@ The check is free and read-only: it runs no inference, does not touch your balan
 
 ## Troubleshooting
 
-**Sprites rejects the key when you save it.** The key is wrong or has been revoked. Copy it again from the [dashboard](https://platform.zerogpu.ai/dashboard), or create a new one.
+**Sprites rejects the key when you save it.** The key is wrong or has been revoked. Copy it again from the [dashboard](https://platform.herogpu.com/dashboard), or create a new one.
 
 **403 from the gateway on every call.** Either the key was revoked after you saved it (replace it in the connection), or the calling Sprite is not allowed by the connection's access policy. Check the policy's name prefix and labels against the Sprite.
 
 **The request is refused before it reaches ZeroGPU.** Either the path is not one the connector forwards (only the three routes above are), or the connection's endpoint policy blocks it. Check the connection's allowed and blocked endpoints in Sprites first. For endpoints the connector does not forward, call ZeroGPU from outside the Sprite, so your key stays out of the sandbox.
 
-**402 Payment Required.** Your ZeroGPU balance is exhausted. Add credit or enable autopay in the [dashboard](https://platform.zerogpu.ai/dashboard).
+**402 Payment Required.** Your ZeroGPU balance is exhausted. Add credit or enable autopay in the [dashboard](https://platform.herogpu.com/dashboard).
 
 **404 `model_not_found`.** The model ID is wrong. Copy it from the [model catalog](/docs/model-catalog).
 
 **429 responses under load.** You are being rate limited. Honor the `retry-after` header the gateway passes back, and move bulk work to the [Batch API](/docs/batch/index) by calling ZeroGPU directly.
 
-**Calls fail from your laptop or CI.** Gateway URLs only accept requests from inside a running Sprite. Outside a Sprite, call `https://api.zerogpu.ai` directly with your key.
+**Calls fail from your laptop or CI.** Gateway URLs only accept requests from inside a running Sprite. Outside a Sprite, call `https://api.herogpu.com` directly with your key.
 
 ## Conclusion
 

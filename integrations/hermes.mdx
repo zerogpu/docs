@@ -31,12 +31,12 @@ Video walkthrough coming soon.
 ### Prerequisites
 
 - Hermes Agent installed and running. See the [Hermes Agent docs](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart).
-- A ZeroGPU API key from the [dashboard](https://platform.zerogpu.ai/dashboard).
+- A ZeroGPU API key from the [dashboard](https://platform.herogpu.com/dashboard).
 - A model with at least 64,000 tokens of context. Hermes rejects anything smaller at startup. See the [model catalog](/docs/model-catalog) for the options.
 
 ### Get your ZeroGPU API key
 
-Log in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard), open the API keys section, and copy your key. It starts with `zgpu-api-`.
+Log in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard), open the API keys section, and copy your key. It starts with `zgpu-api-`.
 
 ### Set ZeroGPU as the model provider
 
@@ -46,7 +46,7 @@ Hermes reads secrets from `.env` and settings from `config.yaml` in its home dir
 hermes config set ZEROGPU_API_KEY 'zgpu-api-...'
 
 hermes config set providers.ZeroGPU.name 'ZeroGPU'
-hermes config set providers.ZeroGPU.api 'https://api.zerogpu.ai/v1'
+hermes config set providers.ZeroGPU.api 'https://api.herogpu.com/v1'
 hermes config set providers.ZeroGPU.key_env 'ZEROGPU_API_KEY'
 hermes config set providers.ZeroGPU.transport 'chat_completions'
 hermes config set providers.ZeroGPU.default_model 'deepseek-v4.1-flash'
@@ -62,7 +62,7 @@ The equivalent `config.yaml` block, if you prefer editing the file:
 providers:
   ZeroGPU:
     name: ZeroGPU
-    api: https://api.zerogpu.ai/v1
+    api: https://api.herogpu.com/v1
     key_env: ZEROGPU_API_KEY
     transport: chat_completions
     default_model: deepseek-v4.1-flash
@@ -211,7 +211,7 @@ Skills are also auto-discovered from the skills directory, so dropping a folder 
 
 **`hermes mcp test zerogpu` returns no tools.** The key is wrong or missing. The endpoint returns 401 with a plain-text body naming both accepted auth methods. Re-add the server with a valid `zgpu-api-` key.
 
-**The agent's model fails to authenticate while the MCP tools work.** These are two different endpoints with two different credentials. `api.zerogpu.ai` reads `providers.ZeroGPU.key_env` from `.env`; `mcp.zerogpu.ai` reads the key in the MCP URL or header. Fix whichever one is failing.
+**The agent's model fails to authenticate while the MCP tools work.** These are two different endpoints with two different credentials. `api.herogpu.com` reads `providers.ZeroGPU.key_env` from `.env`; `mcp.zerogpu.ai` reads the key in the MCP URL or header. Fix whichever one is failing.
 
 **Hermes rejects the model at startup.** The context window is under 64,000 tokens. Use `deepseek-v4.1-flash` or `gpt-oss-120b`, and set `context_length` explicitly if auto-detection fails.
 

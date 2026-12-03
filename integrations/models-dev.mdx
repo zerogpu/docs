@@ -44,13 +44,13 @@ For a TypeScript agent built on the same listing, see [Build a Trail Gear Agent 
 
 ### Prerequisites
 
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - A chat model from the [model catalog](/docs/model-catalog) that models.dev lists. This guide uses `deepseek-v4.1-flash`.
 - `curl` and `jq`, to read the catalog from a terminal.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`) and export it. Models.dev lists `ZEROGPU_API_KEY` as ZeroGPU's key variable, so most tools that read the catalog look for it there.
 
@@ -90,7 +90,7 @@ curl -s "$BASE_URL/chat/completions" \
 ```
 
 ```
-https://api.zerogpu.ai/v1
+https://api.herogpu.com/v1
 ok
 ```
 
@@ -110,7 +110,7 @@ The ZeroGPU listing has one provider entry and thirteen model entries. Tools rea
 |---|---|---|
 | `id` | `zerogpu` | Provider prefix in model references, such as `zerogpu/deepseek-v4.1-flash`. |
 | `name` | `ZeroGPU` | Display name in provider pickers. |
-| `api` | `https://api.zerogpu.ai/v1` | OpenAI-compatible base URL. |
+| `api` | `https://api.herogpu.com/v1` | OpenAI-compatible base URL. |
 | `env` | `["ZEROGPU_API_KEY"]` | Environment variable the API key is read from. |
 | `npm` | `@ai-sdk/openai-compatible` | AI SDK package used to call the provider. |
 | `doc` | `https://docs.zerogpu.ai/docs/model-catalog` | Link to ZeroGPU's model catalog. |
@@ -171,7 +171,7 @@ The human-readable view of the listing. It renders the catalog at [models.dev/pr
 open https://models.dev/providers/zerogpu/
 ```
 
-Response: the page lists **Models 9**, **Package** `@ai-sdk/openai-compatible`, **API** `https://api.zerogpu.ai/v1`, and a **Provider docs** link. Type in the search box to filter rows by name or ID. Model pages on models.dev also list ZeroGPU among the providers that serve each model, which is how readers comparing hosts for, say, DeepSeek V4.1 Flash find ZeroGPU.
+Response: the page lists **Models 9**, **Package** `@ai-sdk/openai-compatible`, **API** `https://api.herogpu.com/v1`, and a **Provider docs** link. Type in the search box to filter rows by name or ID. Model pages on models.dev also list ZeroGPU among the providers that serve each model, which is how readers comparing hosts for, say, DeepSeek V4.1 Flash find ZeroGPU.
 
 ### `api.json` (v1 API)
 
@@ -316,7 +316,7 @@ The `npm` field in ZeroGPU's listing tells AI SDK-based tools which package to c
 | Option | Required | Default | Description |
 |---|---|---|---|
 | `name` | Yes | none | Provider name. Use the catalog `id`, `zerogpu`. |
-| `baseURL` | Yes | none | The catalog `api` value, `https://api.zerogpu.ai/v1`. |
+| `baseURL` | Yes | none | The catalog `api` value, `https://api.herogpu.com/v1`. |
 | `apiKey` | Yes | none | Read from the variable named in the catalog `env`, `ZEROGPU_API_KEY`. |
 | `headers` | No | none | Extra headers, such as `x-project-id`. |
 
@@ -580,11 +580,11 @@ Cheapest isn't always best for agent work. In the [OpenCode cookbook](/cookbook/
 
 **`404` or "model not found" when calling a catalog model on ZeroGPU.** You sent the canonical lab ID or the display name instead of the model ID. Send `llama-3.1-8b-instruct-fast`, not `meta/llama-3.1-8b-instruct` or `Llama-3.1-8B-Instruct`. In tools, prefix it with the provider: `zerogpu/llama-3.1-8b-instruct-fast`.
 
-**`401 Unauthorized`.** The key is wrong, revoked, or has a stray space from pasting. Create a fresh key in the [dashboard](https://platform.zerogpu.ai/dashboard) and send it as `Authorization: Bearer <key>`.
+**`401 Unauthorized`.** The key is wrong, revoked, or has a stray space from pasting. Create a fresh key in the [dashboard](https://platform.herogpu.com/dashboard) and send it as `Authorization: Bearer <key>`.
 
 **Embedding or audio models are missing from `api.json` or a tool's model list.** `all-minilm-l6-v2`, `bge-small-en-v1.5`, `whisper-tiny`, and `chatterbox-nano` are v2-only and aren't chat models, so v1 and chat-focused tools leave them out. Read them from the [experimental v2 API](#experimental-v2-api) and call them through the [ZeroGPU API](/api-reference/introduction) or the [AI SDK provider](/integrations/vercel-ai-sdk).
 
-**A model in ZeroGPU's catalog isn't on models.dev.** Models.dev lists nine of ZeroGPU's chat models; others, such as `gpt-6-luna`, `gpt-oss-20b`, and `LFM2.5-1.2B-Instruct`, aren't listed yet. Call them directly at `https://api.zerogpu.ai/v1`, or add them to OpenCode as [custom models](/integrations/opencode#add-unlisted-zerogpu-models).
+**A model in ZeroGPU's catalog isn't on models.dev.** Models.dev lists nine of ZeroGPU's chat models; others, such as `gpt-6-luna`, `gpt-oss-20b`, and `LFM2.5-1.2B-Instruct`, aren't listed yet. Call them directly at `https://api.herogpu.com/v1`, or add them to OpenCode as [custom models](/integrations/opencode#add-unlisted-zerogpu-models).
 
 **A price or limit on models.dev doesn't match ZeroGPU's catalog.** Models.dev is updated by pull request, so it can lag a pricing or limit change. The [model catalog](/docs/model-catalog) is authoritative; open an issue or pull request on [anomalyco/models.dev](https://github.com/anomalyco/models.dev) to update the listing.
 

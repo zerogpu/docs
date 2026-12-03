@@ -5,7 +5,7 @@ description: "First API call in minutes."
 
 ## 1. Grab your credentials
 
-Log into the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard) and copy these three values:
+Log into the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard) and copy these three values:
 
 | Credential | Where to find it |
 |------------|------------------|
@@ -27,7 +27,7 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://api.zerogpu.ai/v1",
+    base_url="https://api.herogpu.com/v1",
     api_key=os.environ["ZEROGPU_API_KEY"],  # sent as Authorization: Bearer
 )
 ```
@@ -37,7 +37,7 @@ client = OpenAI(
 import OpenAI from 'openai';
 
 const client = new OpenAI({
-  baseURL: 'https://api.zerogpu.ai/v1',
+  baseURL: 'https://api.herogpu.com/v1',
   apiKey: process.env.ZEROGPU_API_KEY, // sent as Authorization: Bearer
 });
 ```
@@ -65,7 +65,7 @@ request['Authorization'] = 'Bearer YOUR_API_KEY'
 <CodeGroup>
 
 ```bash cURL wrap
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: $ZEROGPU_API_KEY" \
   -d '{
@@ -120,7 +120,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     });
 
     let response = client
-        .post("https://api.zerogpu.ai/v1/responses")
+        .post("https://api.herogpu.com/v1/responses")
         .header("content-type", "application/json")
         .header("x-api-key", "YOUR_API_KEY")
         .json(&payload)
@@ -145,7 +145,7 @@ import (
 )
 
 func main() {
-  url := "https://api.zerogpu.ai/v1/responses"
+  url := "https://api.herogpu.com/v1/responses"
 
   payload := map[string]any{
     "model": "YOUR_MODEL",
@@ -182,7 +182,7 @@ require 'net/http'
 require 'uri'
 require 'json'
 
-uri = URI.parse('https://api.zerogpu.ai/v1/responses')
+uri = URI.parse('https://api.herogpu.com/v1/responses')
 http = Net::HTTP.new(uri.host, uri.port)
 http.use_ssl = (uri.scheme == 'https')
 
@@ -212,7 +212,7 @@ A full request - here the `llama-3.1-8b-instruct-fast` model summarizing a passa
 <CodeGroup>
 
 ```bash cURL wrap
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: $ZEROGPU_API_KEY" \
   -d '{
@@ -267,7 +267,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     });
 
     let response = client
-        .post("https://api.zerogpu.ai/v1/responses")
+        .post("https://api.herogpu.com/v1/responses")
         .header("content-type", "application/json")
         .header("x-api-key", "YOUR_API_KEY")
         .json(&payload)
@@ -292,7 +292,7 @@ import (
 )
 
 func main() {
-  url := "https://api.zerogpu.ai/v1/responses"
+  url := "https://api.herogpu.com/v1/responses"
 
   payload := map[string]any{
     "model": "llama-3.1-8b-instruct-fast",
@@ -329,7 +329,7 @@ require 'net/http'
 require 'uri'
 require 'json'
 
-uri = URI.parse('https://api.zerogpu.ai/v1/responses')
+uri = URI.parse('https://api.herogpu.com/v1/responses')
 http = Net::HTTP.new(uri.host, uri.port)
 http.use_ssl = (uri.scheme == 'https')
 

@@ -21,12 +21,12 @@ This guide shows how to add the ZeroGPU Skill to Claude (Desktop or Web) and wha
 ### Prerequisites
 
 - The [Claude Desktop](https://claude.ai/download) app, or access to [Claude Web](https://claude.ai).
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard).
 - A model ID from the [model catalog](/docs/model-catalog) if you want to call a specific model by name.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`).
 
@@ -391,9 +391,9 @@ Billing | High
 
 **Claude keeps asking for your API key** - no inference runs until the key is available. In Claude Web there's no settings store, so the key lives only in the current conversation; paste it again as its own message when Claude prompts. In Claude Desktop, re-add the Skill if the key didn't persist across sessions.
 
-**"Invalid API key" or the call is rejected** - the key must start with `zgpu-api-`. You've likely pasted a truncated key or a different credential; copy it again from the [dashboard](https://platform.zerogpu.ai/dashboard).
+**"Invalid API key" or the call is rejected** - the key must start with `zgpu-api-`. You've likely pasted a truncated key or a different credential; copy it again from the [dashboard](https://platform.herogpu.com/dashboard).
 
-**Network or "couldn't reach the API" errors** - the machine running Claude must be able to reach `api.zerogpu.ai`. Corporate proxies, VPNs, and firewalls are the usual blockers; allowlist the host or switch networks.
+**Network or "couldn't reach the API" errors** - the machine running Claude must be able to reach `api.herogpu.com`. Corporate proxies, VPNs, and firewalls are the usual blockers; allowlist the host or switch networks.
 
 **Claude references a model, parameter, or price that doesn't exist** - this shouldn't happen with the Skill active, since it pins Claude to the real [model catalog](/docs/model-catalog). If it does, the Skill probably isn't loaded - re-download `SKILL.md` from [zerogpu.ai/SKILL.md](https://zerogpu.ai/SKILL.md), re-upload it, and confirm Claude says it's following it.
 

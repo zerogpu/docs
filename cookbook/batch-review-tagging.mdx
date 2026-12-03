@@ -55,7 +55,7 @@ The cURL examples below also use `jq` to pretty-print JSON responses. For the fu
 
 You'll need to set up your ZeroGPU API key so that every Batch API call authenticates. This ensures the upload, create, poll, and download calls can reach ZeroGPU securely. A Project ID is optional: supply one only if you want to scope the batch to a specific project.
 
-You can go to [here](https://platform.zerogpu.ai/dashboard) to get an API key and Project ID from ZeroGPU. The key starts with `zgpu-api-` and the Project ID (UUID) is on the project settings page.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key and Project ID from ZeroGPU. The key starts with `zgpu-api-` and the Project ID (UUID) is on the project settings page.
 
 ```python Python
 import os
@@ -90,7 +90,7 @@ if os.environ.get("ZEROGPU_PROJECT_ID"):
     headers["x-project-id"] = os.environ["ZEROGPU_PROJECT_ID"]
 
 resp = requests.post(
-    "https://api.zerogpu.ai/v1/chat/completions",
+    "https://api.herogpu.com/v1/chat/completions",
     headers=headers,
     json={
         "model":       "LFM2.5-1.2B-Instruct",
@@ -179,14 +179,14 @@ Upload the JSONL with `purpose=batch`, then create the batch against `/v1/chat/c
 
 ```bash cURL
 # 1. Upload the JSONL
-curl -X POST https://api.zerogpu.ai/v1/files \
+curl -X POST https://api.herogpu.com/v1/files \
   -H "x-api-key: $ZEROGPU_API_KEY" \
   -F purpose=batch \
   -F file=@input.jsonl
 # -> { "id": "file-abc123...", "status": "processed", ... }
 
 # 2. Create the batch
-curl -X POST https://api.zerogpu.ai/v1/batches \
+curl -X POST https://api.herogpu.com/v1/batches \
   -H "x-api-key: $ZEROGPU_API_KEY" \
   -H "content-type: application/json" \
   -d '{
@@ -201,7 +201,7 @@ curl -X POST https://api.zerogpu.ai/v1/batches \
 ```python Python
 import os, requests
 
-BASE    = "https://api.zerogpu.ai"
+BASE    = "https://api.herogpu.com"
 HEADERS = {"x-api-key": os.environ["ZEROGPU_API_KEY"]}
 # x-project-id is optional; send it only when scoping to a project
 if os.environ.get("ZEROGPU_PROJECT_ID"):
@@ -276,7 +276,7 @@ import time
 
 import requests
 
-BASE    = "https://api.zerogpu.ai"
+BASE    = "https://api.herogpu.com"
 HEADERS = {"x-api-key": os.environ["ZEROGPU_API_KEY"]}
 # x-project-id is optional; send it only when scoping to a project
 if os.environ.get("ZEROGPU_PROJECT_ID"):
@@ -558,7 +558,7 @@ import os
 
 import requests
 
-BASE    = "https://api.zerogpu.ai"
+BASE    = "https://api.herogpu.com"
 HEADERS = {"x-api-key": os.environ["ZEROGPU_API_KEY"]}
 # x-project-id is optional; send it only when scoping to a project
 if os.environ.get("ZEROGPU_PROJECT_ID"):

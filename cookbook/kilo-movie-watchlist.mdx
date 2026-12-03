@@ -62,7 +62,7 @@ ZeroGPU needs no SDK here. Kilo already knows ZeroGPU's endpoint and models from
 
 You'll need to set up your API key for ZeroGPU. This ensures that Kilo can reach ZeroGPU's models securely.
 
-You can go to [here](https://platform.zerogpu.ai/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
 
 Copy the key now; you'll paste it into Kilo's `/connect` in a moment, which stores it for every Kilo session on your machine. Kilo shows the key in plain text while you paste it there, so if you're recording or sharing your screen, store it from a shell instead, where it's masked:
 
@@ -89,7 +89,7 @@ curl -s https://models.dev/api.json | jq '.zerogpu | {name, api, env, models: (.
 ```json
 {
   "name": "ZeroGPU",
-  "api": "https://api.zerogpu.ai/v1",
+  "api": "https://api.herogpu.com/v1",
   "env": [
     "ZEROGPU_API_KEY"
   ],

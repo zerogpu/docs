@@ -23,12 +23,12 @@ Watch the full demo here:
 ### Prerequisites
 
 - An MCP-capable client (Claude Desktop, Claude Code, Cursor, or any runtime that speaks MCP over streamable HTTP).
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard).
 - A model ID from the [model catalog](/docs/model-catalog) if you plan to override the default model on `zerogpu_chat`.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`).
 
@@ -436,7 +436,7 @@ Every tool at a glance.
 
 **`Authentication required`** - the request reached the server without the required auth header. Make sure your client config sets `x-api-key` (and `x-project-id` if you scope requests to a project), and that it's sent on the `initialize` call as well as every later request.
 
-**`ZeroGPU upstream POST /v1/chat/completions failed: 403`** (in a tool result) - your API key is invalid, revoked, or mistyped, or it doesn't have access to a requested model. The server accepts the connection with any key, so this shows up on the first tool call. Rotate the key in the [dashboard](https://platform.zerogpu.ai/dashboard) and update your client config. Keys must start with `zgpu-api-`.
+**`ZeroGPU upstream POST /v1/chat/completions failed: 403`** (in a tool result) - your API key is invalid, revoked, or mistyped, or it doesn't have access to a requested model. The server accepts the connection with any key, so this shows up on the first tool call. Rotate the key in the [dashboard](https://platform.herogpu.com/dashboard) and update your client config. Keys must start with `zgpu-api-`.
 
 **`Request failed with status 429`** - you're being rate-limited. Back off and retry with exponential delay, or move bulk workloads to the [Batch API](/docs/batch), which has separate quotas tuned for high-volume jobs.
 

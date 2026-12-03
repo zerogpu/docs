@@ -89,14 +89,14 @@
 
   function recipePrompt(recipe, mdUrl) {
     return [
-      "Build this with ZeroGPU: " + recipe.getAttribute("data-goal"),
+      "Build this with herogpu: " + recipe.getAttribute("data-goal"),
       "",
-      "Follow this ZeroGPU cookbook recipe:",
+      "Follow this herogpu cookbook recipe:",
       mdUrl,
       "",
       "Context:",
-      "- ZeroGPU is an OpenAI-compatible inference API. Base URL: https://api.zerogpu.ai/v1",
-      "- Read my API key from the ZEROGPU_API_KEY environment variable. Never hard-code or print it.",
+      "- herogpu is an OpenAI-compatible inference API. Base URL: https://api.herogpu.com/v1",
+      "- Read my API key from the HEROGPU_API_KEY environment variable. Never hard-code or print it.",
       "- Models, endpoints and parameters: " + PUBLIC_DOCS + "/llms.txt (full docs: " + PUBLIC_DOCS + "/llms-full.txt)",
       "- Stack: " + recipe.getAttribute("data-stack"),
       "",
@@ -111,13 +111,13 @@
 
   function pagePrompt(title, mdUrl, isEdge) {
     return [
-      "Use this ZeroGPU docs page for my task: " + title,
+      "Use this herogpu docs page for my task: " + title,
       mdUrl,
       "",
       "Context:",
       isEdge
-        ? "- ZeroGPU Edge connects devices to the ZeroGPU network to serve inference and earn. My Edge SDK key (zgpu-sdk-…) is in the ZEROGPU_SDK_KEY environment variable. Never hard-code or print it."
-        : "- ZeroGPU is an OpenAI-compatible inference API. Base URL: https://api.zerogpu.ai/v1. Read my API key from the ZEROGPU_API_KEY environment variable. Never hard-code or print it.",
+        ? "- herogpu Edge connects devices to the herogpu network to serve inference and earn. My Edge SDK key (zgpu-sdk-…) is in the HEROGPU_SDK_KEY environment variable. Never hard-code or print it."
+        : "- herogpu is an OpenAI-compatible inference API. Base URL: https://api.herogpu.com/v1. Read my API key from the HEROGPU_API_KEY environment variable. Never hard-code or print it.",
       "- Docs index: " + PUBLIC_DOCS + "/llms.txt (full docs: " + PUBLIC_DOCS + "/llms-full.txt)",
       "",
       "Read the page first, then do what I ask using only what the docs describe.",
@@ -163,13 +163,13 @@
     ].concat(
       isEdge
         ? [
-            ["portal", "https://edge.zerogpu.ai"],
+            ["portal", "https://edge.herogpu.com"],
             ["agent", "https://apps.zerogpu.ai/edge"],
-            ["key", "SDK key zgpu-sdk-… (env ZEROGPU_SDK_KEY)"],
+            ["key", "SDK key zgpu-sdk-… (env HEROGPU_SDK_KEY)"],
           ]
         : [
-            ["api base", "https://api.zerogpu.ai/v1"],
-            ["auth", "x-api-key: $ZEROGPU_API_KEY  or  Authorization: Bearer $ZEROGPU_API_KEY"],
+            ["api base", "https://api.herogpu.com/v1"],
+            ["auth", "x-api-key: $HEROGPU_API_KEY  or  Authorization: Bearer $HEROGPU_API_KEY"],
           ]
     );
     var factsText = facts
@@ -264,12 +264,12 @@
     window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
   }
 
-  var EDGE_PORTAL = { label: "Edge Portal", href: "https://edge.zerogpu.ai" };
+  var EDGE_PORTAL = { label: "Edge Portal", href: "https://edge.herogpu.com" };
 
   // The navbar's primary button is global in docs.json; inside Monetize it points at the Edge portal instead.
   function relabelPrimaryButton() {
     var onEdge = pagePath().indexOf("/edge") === 0;
-    document.querySelectorAll("#navbar a[data-zg-primary], #navbar a[href='https://platform.zerogpu.ai/']").forEach(function (a) {
+    document.querySelectorAll("#navbar a[data-zg-primary], #navbar a[href='https://platform.herogpu.com/']").forEach(function (a) {
       if (!a.hasAttribute("data-zg-primary")) a.setAttribute("data-zg-primary", a.getAttribute("href"));
       var href = onEdge ? EDGE_PORTAL.href : a.getAttribute("data-zg-primary");
       if (a.getAttribute("href") !== href) a.setAttribute("href", href);

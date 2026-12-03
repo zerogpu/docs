@@ -17,7 +17,7 @@ Send your API key in the `x-api-key` header or, OpenAI-compatible, as `Authoriza
 Set `"stream": true` to receive the response as server-sent events (`text/event-stream`) instead of one JSON body. Pass `-N` so curl prints each event as it arrives:
 
 ```bash cURL
-curl -N https://api.zerogpu.ai/v1/responses \
+curl -N https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: $ZEROGPU_API_KEY" \
   -d '{
@@ -62,7 +62,7 @@ Reasoning models also send `response.reasoning_text.delta` or `response.reasonin
 Pass function definitions in `tools`. Each tool has a `type` of `function`, a `name`, a `description`, and its arguments as a JSON Schema in `parameters`:
 
 ```bash cURL
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: $ZEROGPU_API_KEY" \
   -d '{
@@ -110,7 +110,7 @@ When the model calls a tool, `output` contains a `function_call` item. `argument
 Some models return an empty `message` item before the `function_call`, so find the call by its `type` rather than by position. Run the function yourself, then send the result back. Pass `input` as an array with the original message, the `function_call` item, and a `function_call_output` item with the same `call_id`, and include `tools` again:
 
 ```bash cURL
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: $ZEROGPU_API_KEY" \
   -d '{

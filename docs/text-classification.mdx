@@ -31,7 +31,7 @@ Text classification models map a passage to predefined labels or categories. Zer
 Send the content as `state` and the questions you want answered as a named `questions` map. The [System One reference](/api-reference/systemone) documents the three question types and the shape of each answer.
 
 ```bash System One
-curl https://api.zerogpu.ai/v1/systemone \
+curl https://api.herogpu.com/v1/systemone \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -72,7 +72,7 @@ Each answer comes back under the name you gave its question, alongside a `usage`
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -82,7 +82,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -130,7 +130,7 @@ Returns IAB `audience` categories plus `content` matches across taxonomy version
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -140,7 +140,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -208,7 +208,7 @@ In addition to scored `audience` and `content` categories, the enriched model re
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -218,7 +218,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -271,7 +271,7 @@ Returns scored `content` categories across taxonomy versions plus `topics`, `key
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -282,7 +282,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -324,7 +324,7 @@ Pass the signal categories you want in `categories`; `max_keywords` caps how man
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -337,7 +337,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -388,7 +388,7 @@ Set `metadata.usecase` to `ner` and pass your own `labels` to extract named enti
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -408,7 +408,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -441,7 +441,7 @@ Set `metadata.usecase` to `json` and define a `schema` of `field::type::descript
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -464,7 +464,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -500,7 +500,7 @@ Set `metadata.usecase` to `classification` and supply a `schema` mapping each ax
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -520,7 +520,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -559,7 +559,7 @@ Set `metadata.usecase` to `ner` and pass your own `labels` to extract named enti
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -579,7 +579,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -612,7 +612,7 @@ Set `metadata.usecase` to `json` and define a `schema` of `field::type::descript
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -635,7 +635,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -671,7 +671,7 @@ Set `metadata.usecase` to `classification` and supply a `schema` mapping each ax
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -691,7 +691,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -730,7 +730,7 @@ Set `metadata.usecase` to `decide` and pass a `labels` map of decision heads to 
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -755,7 +755,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -793,7 +793,7 @@ Set `metadata.usecase` to `classification` and supply a `schema` mapping each ax
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -813,7 +813,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{

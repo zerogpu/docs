@@ -5,7 +5,7 @@
     style="width: 100%; max-width: 100%; height: auto; display: inline-block; margin-bottom: 0.5em; margin-top: 0.5em;"
   />
   <div style="display: flex; justify-content: center; gap: 0.5em; flex-wrap: wrap;">
-    <a href="https://zerogpu.ai"><strong>Website</strong></a>
+    <a href="https://herogpu.com"><strong>Website</strong></a>
     <span>•</span>
     <a href="https://docs.zerogpu.ai"><strong>Documentation</strong></a>
     <span>•</span>
@@ -15,7 +15,7 @@
 
 <br/>
 
-This is the **official documentation** repository for [ZeroGPU](https://zerogpu.ai). It contains the API reference, platform guides, cookbook recipes, and SDK examples. The docs are hosted at [docs.zerogpu.ai](https://docs.zerogpu.ai).
+This is the **official documentation** repository for [ZeroGPU](https://herogpu.com). It contains the API reference, platform guides, cookbook recipes, and SDK examples. The docs are hosted at [docs.zerogpu.ai](https://docs.zerogpu.ai).
 
 ## Table of contents
 

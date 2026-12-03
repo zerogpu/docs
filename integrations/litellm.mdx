@@ -32,19 +32,19 @@ Video walkthrough coming soon.
 
 - Python 3.10 or newer.
 - A LiteLLM release that includes the `zerogpu` provider (added in [BerriAI/litellm#43874](https://github.com/BerriAI/litellm/pull/43874)). Older releases reject `zerogpu/<model>` with `Invalid model name`.
-- A ZeroGPU [API key](https://platform.zerogpu.ai/dashboard) (starts with `zgpu-api-`).
+- A ZeroGPU [API key](https://platform.herogpu.com/dashboard) (starts with `zgpu-api-`).
 - A text generation model from the [model catalog](/docs/model-catalog). This guide uses `gpt-oss-120b`.
 
 ### Get your ZeroGPU API key
 
-1. Sign in to the [ZeroGPU dashboard](https://platform.zerogpu.ai/dashboard).
+1. Sign in to the [ZeroGPU dashboard](https://platform.herogpu.com/dashboard).
 2. Open **API Keys** and click **Create key**.
 3. Copy the key (starts with `zgpu-api-`) and export it. LiteLLM reads `ZEROGPU_API_KEY` automatically.
 
 ```bash
 export ZEROGPU_API_KEY="zgpu-api-..."
-# Optional. Defaults to https://api.zerogpu.ai/v1
-export ZEROGPU_API_BASE="https://api.zerogpu.ai/v1"
+# Optional. Defaults to https://api.herogpu.com/v1
+export ZEROGPU_API_BASE="https://api.herogpu.com/v1"
 ```
 
 ### Install LiteLLM
@@ -68,7 +68,7 @@ import os
 from litellm import completion
 
 os.environ["ZEROGPU_API_KEY"] = "zgpu-api-..."
-os.environ["ZEROGPU_API_BASE"] = "https://api.zerogpu.ai/v1"  # optional, this is the default
+os.environ["ZEROGPU_API_BASE"] = "https://api.herogpu.com/v1"  # optional, this is the default
 
 response = completion(
     model="zerogpu/gpt-oss-120b",
@@ -108,7 +108,7 @@ Every section below follows the same shape: what the surface does, which ZeroGPU
 
 ### The `zerogpu/` route and supported models
 
-LiteLLM registers `zerogpu` as an OpenAI-compatible provider at `https://api.zerogpu.ai/v1`. It sends chat calls to ZeroGPU's `/chat/completions`, Responses calls to ZeroGPU's native `/responses`, and Anthropic Messages calls through its own Messages-to-chat bridge. The route covers ZeroGPU's text generation models. ZeroGPU's classification, extraction, moderation, embedding, and audio models are not part of the LiteLLM route; call those through the [ZeroGPU API](/api-reference/responses) or an [official SDK](/integrations/sdk/python).
+LiteLLM registers `zerogpu` as an OpenAI-compatible provider at `https://api.herogpu.com/v1`. It sends chat calls to ZeroGPU's `/chat/completions`, Responses calls to ZeroGPU's native `/responses`, and Anthropic Messages calls through its own Messages-to-chat bridge. The route covers ZeroGPU's text generation models. ZeroGPU's classification, extraction, moderation, embedding, and audio models are not part of the LiteLLM route; call those through the [ZeroGPU API](/api-reference/responses) or an [official SDK](/integrations/sdk/python).
 
 These 13 models ship in LiteLLM's model cost map with pricing and capability flags:
 
@@ -139,7 +139,7 @@ LiteLLM resolves ZeroGPU credentials in this order: a per-call argument, then th
 | Setting | Per-call argument | Environment variable | Proxy `litellm_params` key | Required | Default |
 |---|---|---|---|---|---|
 | API key | `api_key` | `ZEROGPU_API_KEY` | `api_key` | Yes | none |
-| API base | `api_base` | `ZEROGPU_API_BASE` | `api_base` | No | `https://api.zerogpu.ai/v1` |
+| API base | `api_base` | `ZEROGPU_API_BASE` | `api_base` | No | `https://api.herogpu.com/v1` |
 | Project scope | `extra_headers={"x-project-id": ...}` | none | `extra_headers` | No | none |
 
 ```python
@@ -149,7 +149,7 @@ response = completion(
     model="zerogpu/gpt-6-luna",
     messages=[{"role": "user", "content": "Hello"}],
     api_key="zgpu-api-...",
-    api_base="https://api.zerogpu.ai/v1",
+    api_base="https://api.herogpu.com/v1",
     extra_headers={"x-project-id": "your-project-id"},
 )
 ```
@@ -510,7 +510,7 @@ model_list:
     litellm_params:
       model: zerogpu/gpt-6-luna
       api_key: os.environ/ZEROGPU_API_KEY
-      api_base: https://api.zerogpu.ai/v1
+      api_base: https://api.herogpu.com/v1
       extra_headers:
         x-project-id: os.environ/ZEROGPU_PROJECT_ID
 
@@ -525,7 +525,7 @@ general_settings:
 |---|---|---|---|
 | `model` | Yes | none | `zerogpu/<model-id>` or `zerogpu/*`. |
 | `api_key` | No | `ZEROGPU_API_KEY` | Use `os.environ/VAR` to read from the environment. If omitted, the proxy falls back to `ZEROGPU_API_KEY`. |
-| `api_base` | No | `https://api.zerogpu.ai/v1` | Override the endpoint. Keeps provider identity and pricing. |
+| `api_base` | No | `https://api.herogpu.com/v1` | Override the endpoint. Keeps provider identity and pricing. |
 | `extra_headers` | No | none | Extra headers on every upstream call, such as `x-project-id`. |
 | `input_cost_per_token`, `output_cost_per_token` | No | cost map | Override LiteLLM's pricing for this deployment. |
 | `rpm`, `tpm` | No | none | Per-deployment limits used by the router. |
@@ -604,7 +604,7 @@ You can add ZeroGPU without editing `config.yaml`. Open the proxy's Admin UI at 
 | Provider | Yes | none | ZeroGPU. |
 | LiteLLM model name | Yes | `zerogpu/gpt-oss-120b` | One or more `zerogpu/` models, or a wildcard. |
 | API Key | Yes | none | Your `zgpu-api-` key. Stored encrypted in the proxy database. |
-| API Base | No | `https://api.zerogpu.ai/v1` | Leave blank unless you use a custom endpoint. |
+| API Base | No | `https://api.herogpu.com/v1` | Leave blank unless you use a custom endpoint. |
 
 Models added in the UI need the proxy to run with a database (`DATABASE_URL`).
 
