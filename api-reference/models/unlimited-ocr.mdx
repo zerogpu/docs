@@ -12,3 +12,22 @@ openapi: "api-reference/openapi/playgrounds/unlimited-ocr.openapi.json POST /res
 <Note>
   Send the document as an `input_file` content part on `/v1/responses`, or as a `file` content part on `/v1/chat/completions`. Streaming (`"stream": true`) is supported on Chat Completions.
 </Note>
+
+## Limits
+
+**Inputs.** PDF, PNG, JPEG, WebP, GIF, TIFF and BMP. The type is read from the file's bytes, not from its name or MIME type. Every frame of a multi-page TIFF is a page; an animated GIF or WebP is read as its first frame. Send each file as an `https://` URL or as base64 (a data URL, or bare base64 in `file_data`). `file_id` references are not supported.
+
+| Limit | Value | Error |
+| --- | --- | --- |
+| Request body | 32 MB, about 24 MB of base64 file. Send larger files by URL. | 413 `request_too_large` |
+| One file | 50 MB | 413 `file_too_large` |
+| All files fetched for one request | 100 MB | 413 `documents_too_large` |
+| Pages per request | 100 | 400 `too_many_pages` |
+| Pixels per image | 100 megapixels | 413 `image_too_large` |
+| Fetching a file URL | 30 s; `https` only, public hosts only | 400 `file_fetch_failed`, `insecure_url` |
+
+A document that cannot be read answers 400 with `pdf_password_protected`, `pdf_corrupted`, `pdf_empty`, `image_corrupted` or `unsupported_file_type`.
+
+**Long documents.** A request that is not streamed must return within 90 seconds. For long documents, call `/v1/chat/completions` with `"stream": true`. `/v1/responses` does not stream for this model and answers 400 `streaming_not_supported`.
+
+**Billing.** Each request is billed per page read, from `usage.pages_processed`. A request that fails before every page is read is not billed.

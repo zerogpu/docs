@@ -2322,11 +2322,11 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "A model that supports System One: `d1.1`, `zlm-v1-moderation-edge`, `zlm-v1-iab-classify-edge`, `zlm-v1-iab-domain-classifier` or `zlm-v2-iab-classify-edge-enriched`. `d1.1` is routable only on this endpoint.",
+            "description": "A model that supports System One: `d1.2`, `zlm-v1-moderation-edge`, `zlm-v1-iab-classify-edge`, `zlm-v1-iab-domain-classifier`, `zlm-v2-iab-classify-edge-enriched`, `llama-guard-4-12b`, `deberta-v3-small`, `gliner2.5-decide-v1`, `gliner2.5-base-v1` or `gliner2.5-multi-v1`. `d1.2` is routable only on this endpoint.",
             "example": "zlm-v1-iab-classify-edge"
           },
           "state": {
-            "description": "The content every question refers to: a string, object or array. An object or array is read as its JSON. For `zlm-v1-iab-domain-classifier` it must be a URL or domain.",
+            "description": "The content every question refers to: a string, object or array. An object or array is read as its JSON. For `zlm-v1-iab-domain-classifier` it must be a URL or domain; for `gliner2.5-decide-v1` it can be up to 4,000 characters.",
             "anyOf": [
               {
                 "type": "string"

@@ -7,4 +7,8 @@ openapi: "api-reference/openapi/playgrounds/deberta-v3-small.openapi.json POST /
 
 > Microsoft's DeBERTa-v3-small is a fast, lightweight zero-shot text classifier for high-volume routing, filtering, and tagging. Hand it any text alongside your own candidate labels and it returns a confidence score for each. No training data and no fixed taxonomy, just the categories you define at request time. Because it scores every label rather than forcing one choice, you get soft probabilities to threshold, rank, or route on however your pipeline needs. Purpose-built and CPU-optimized, it runs faster and cheaper than asking a general-purpose frontier model to classify.
 
+## System One
+
+It also answers [System One](/api-reference/systemone) decisions on `/v1/systemone`: yes/no (`noul`), pick-one (`choice`) and rubric (`score`) questions against criteria you supply, each answered by zero-shot classification.
+
 **References:** [Model docs](https://github.com/microsoft/DeBERTa/tree/master/docs) • [Terms](https://github.com/microsoft/DeBERTa/blob/master/SECURITY.md) • [Privacy](https://github.com/microsoft/DeBERTa/blob/master/LICENSE)

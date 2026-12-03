@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "d1.1 playground",
+    "title": "d1.2 playground",
     "version": "1.0",
-    "description": "Interactive playground for **d1.1**.\nModel is always `d1.1` on this page (shown in the form, not editable).\nd1.1 is a decision model, routable only on `/v1/systemone` — it generates no text and is not available on `/v1/responses` or `/v1/chat/completions`.\nSend the content as `state` and up to 16 named `questions`; each answer comes back under its question's name and `output_tokens` is always 0.\nAuthentication: `x-api-key`, or the OpenAI-compatible `Authorization: Bearer` header. `x-project-id` is optional."
+    "description": "Interactive playground for **d1.2**.\nModel is always `d1.2` on this page (shown in the form, not editable).\nd1.2 is a decision model, routable only on `/v1/systemone` — it generates no text and is not available on `/v1/responses` or `/v1/chat/completions`.\nSend the content as `state` and up to 16 named `questions`; each answer comes back under its question's name and `output_tokens` is always 0.\nAuthentication: `x-api-key`, or the OpenAI-compatible `Authorization: Bearer` header. `x-project-id` is optional."
   },
   "servers": [
     {
@@ -22,8 +22,8 @@
   "paths": {
     "/systemone": {
       "post": {
-        "operationId": "createResponse_d1_1",
-        "summary": "Create a d1.1 decision",
+        "operationId": "createResponse_d1_2",
+        "summary": "Create a d1.2 decision",
         "description": "Answer named `noul`, `choice` and `score` questions about `state`, compatible with TypeSafe System One.",
         "tags": [
           "System One"
@@ -36,7 +36,7 @@
                 "$ref": "#/components/schemas/SystemOneRequest"
               },
               "example": {
-                "model": "d1.1",
+                "model": "d1.2",
                 "state": "The customer says their payment failed twice and they want someone to call them back today.",
                 "questions": {
                   "intent": {
@@ -164,9 +164,9 @@
         "properties": {
           "model": {
             "type": "string",
-            "const": "d1.1",
-            "default": "d1.1",
-            "example": "d1.1",
+            "const": "d1.2",
+            "default": "d1.2",
+            "example": "d1.2",
             "description": "Model identifier (fixed for this playground)."
           },
           "state": {
