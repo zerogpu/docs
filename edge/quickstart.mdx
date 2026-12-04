@@ -23,7 +23,7 @@ This guide takes you from a new account to a device serving inference on the her
         | **App types** | The platforms you'll integrate: Telegram Mini App, Chrome Extension, Browser, Android. For a macOS desktop (Electron) app, choose **Others** and describe it. |
       </Tab>
       <Tab title="GPU Fleet">
-        For machines you manage with the downloadable agent (PCs, Macs, lab or office computers, servers, cloud VMs), and for servers or containers running `@zerogpu/worker`.
+        For machines you manage with the downloadable agent (PCs, Macs, lab or office computers, servers, cloud VMs), and for servers or containers running `@herogpu/worker`.
 
         | Field | What to enter |
         |---|---|
@@ -71,7 +71,7 @@ This guide takes you from a new account to a device serving inference on the her
       <Tab title="Android">
         ```kotlin build.gradle.kts
         dependencies {
-            implementation("ai.zerogpu:android-sdk:0.5.0")
+            implementation("com.herogpu:android-sdk:0.6.0")
         }
         ```
       </Tab>
@@ -93,14 +93,14 @@ This guide takes you from a new account to a device serving inference on the her
       </Tab>
       <Tab title="macOS desktop app">
         ```bash
-        npm install @zerogpu/worker
+        npm install @herogpu/worker
         ```
       </Tab>
       <Tab title="Server">
         ```bash
         docker pull zerogpu/worker
         # or
-        npm install -g @zerogpu/worker
+        npm install -g @herogpu/worker
         ```
       </Tab>
       <Tab title="Agent">
@@ -121,9 +121,9 @@ This guide takes you from a new account to a device serving inference on the her
     <Tabs>
       <Tab title="Android">
         ```kotlin
-        val sdk = ZeroGpuSdk(
+        val sdk = HeroGpuSdk(
             context = applicationContext,
-            operatorKey = BuildConfig.ZEROGPU_OPERATOR_KEY, // "zgpu-sdk-…"
+            operatorKey = BuildConfig.HEROGPU_OPERATOR_KEY, // "zgpu-sdk-…"
         )
         ```
       </Tab>
@@ -145,14 +145,14 @@ This guide takes you from a new account to a device serving inference on the her
       </Tab>
       <Tab title="macOS desktop app">
         ```js
-        const worker = new ZeroGpuWorker({ operatorKey: ZEROGPU_OPERATOR_KEY });
+        const worker = new HeroGpuWorker({ operatorKey: HEROGPU_OPERATOR_KEY });
         ```
       </Tab>
       <Tab title="Server">
         ```bash
-        docker run -d -e ZG_OPERATOR_KEY_FILE=/run/secrets/zg_key \
-          -v /path/to/zg_key:/run/secrets/zg_key:ro \
-          -v zg-models:/models -v zg-state:/data zerogpu/worker
+        docker run -d -e HG_OPERATOR_KEY_FILE=/run/secrets/hg_key \
+          -v /path/to/hg_key:/run/secrets/hg_key:ro \
+          -v hg-models:/models -v hg-state:/data zerogpu/worker
         ```
       </Tab>
       <Tab title="Agent">
