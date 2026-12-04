@@ -19,7 +19,7 @@ Start with [Verify devices](/edge/verify): it walks through whether a device is 
 | Symptom | Fix |
 |---|---|
 | Device sits ready with no tasks | Work follows network demand, and new devices get less work at first. Keep it running. |
-| Device keeps starting over as new | Keep its stored identity: app data on Android and in browsers, `ZG_DATA_DIR` or the `/data` volume for `@zerogpu/worker`, and the agent's state folder. |
+| Device keeps starting over as new | Keep its stored identity: app data on Android and in browsers, `HG_DATA_DIR` or the `/data` volume for `@herogpu/worker`, and the agent's state folder. |
 | Phone or browser stops contributing | SDKs on phones and in browsers only run while the app is open, and phones pause when the battery is low (below 20% and not charging). |
 | Agent machine never serves | Check `--resource-policy`: with `idle-only` or `scheduled`, the machine only serves when idle or inside its schedule. Run `zerogpu-edge doctor`. |
 | User turned sharing off | Expected. Your app must give users a way to opt out. |

@@ -15,7 +15,7 @@ The device has joined the network with your SDK key.
     Construct the SDK with `enableLogs = true`, keep the app in the foreground, and watch logcat:
 
     ```bash
-    adb logcat -s ZeroGpuSdk:* ZeroGpuWebSocket:*
+    adb logcat -s HeroGpuSdk:* HeroGpuWebSocket:*
     ```
 
     The device is connected once you see `WebSocket ready for tasks`.
@@ -63,7 +63,7 @@ A connected device receives work when all of these hold:
 | The user hasn't turned resource sharing off | Your opt-out setting |
 
 <Note>
-  A registration that's "politely refused", or a device that sits ready without tasks, is normal. Work follows network demand, and new devices get less work at first. Keep devices running, and keep their stored identity (app data, `ZG_DATA_DIR`, the `/data` volume, or the agent's state folder): a reset device starts over as a newcomer.
+  A registration that's "politely refused", or a device that sits ready without tasks, is normal. Work follows network demand, and new devices get less work at first. Keep devices running, and keep their stored identity (app data, `HG_DATA_DIR`, the `/data` volume, or the agent's state folder): a reset device starts over as a newcomer.
 </Note>
 
 ## 3. Earning
