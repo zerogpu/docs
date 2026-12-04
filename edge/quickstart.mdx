@@ -102,6 +102,8 @@ This guide takes you from a new account to a device serving inference on the her
         # or
         npm install -g @herogpu/worker
         ```
+
+        On Linux x64, install the npm package with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install -g @herogpu/worker`. Otherwise the install fails on a CUDA download the worker doesn't use.
       </Tab>
       <Tab title="Agent">
         Download the installer for each machine from [apps.herogpu.com/edge](https://apps.herogpu.com/edge):
