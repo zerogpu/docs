@@ -9,7 +9,8 @@ New releases of the [downloadable agent](/edge/agent) and every [SDK](/edge/plat
 {/* release-notes:entries — .github/workflows/edge-release-notes.yml adds new entries below this line */}
 
 <Update label="2026-12-04" description="Browser SDK 0.6.1" tags={["Chrome Extension", "Browser", "Telegram"]}>
-  - Bug fixes and improvements.
+  - **Fixed: the SDK connects when `herogpu.com` is blocked.** If a Content-Security-Policy `connect-src`, an extension's host permissions, a firewall or DNS blocks `*.herogpu.com`, the SDK now connects through `zerogpu.ai` instead. On 0.6.0 it could not connect at all, so pages that stopped registering devices after the 0.6.0 update work again with no changes.
+  - **Recommended: allow `*.herogpu.com`.** The SDK works without it, but adding `https://*.herogpu.com` and `wss://*.herogpu.com` to `connect-src` (or `https://*.herogpu.com/*` to an extension's host permissions) saves one blocked request, and its CSP report, on every page load.
 
   Websites and Telegram Mini Apps on the loader script get this version automatically. Chrome extensions: `npm install @herogpu/browser-extension-sdk@0.6.1`, then `npx herogpu vendor`.
 </Update>
