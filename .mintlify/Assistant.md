@@ -15,7 +15,7 @@ People and companies who connect devices to the herogpu network and earn from th
 
 - **Two ways to contribute:**
   - **Downloadable agent** (herogpu Edge) for Windows, macOS and Linux machines someone manages. Downloads are only at `https://apps.herogpu.com/edge`.
-  - **SDK integrations** built into an app: Android (`com.herogpu:android-sdk`, formerly `ai.zerogpu:android-sdk`), Chrome extensions and websites (`@zerogpu/browser-extension-sdk` or the `js-sdk.zerogpu.ai` loader), Telegram Mini Apps, macOS desktop (Electron) apps and servers (`@herogpu/worker`, formerly `@zerogpu/worker`; Docker image `zerogpu/worker`).
+  - **SDK integrations** built into an app: Android (`com.herogpu:android-sdk`, formerly `ai.zerogpu:android-sdk`), Chrome extensions and websites (`@herogpu/browser-extension-sdk`, formerly `@zerogpu/browser-extension-sdk`, or the `js-sdk.zerogpu.ai` loader), Telegram Mini Apps, macOS desktop (Electron) apps and servers (`@herogpu/worker`, formerly `@zerogpu/worker`; Docker image `zerogpu/worker`).
 - Registration and keys happen in the Edge Operator Portal at `https://edge.herogpu.com`. Edge uses an SDK key (`zgpu-sdk-…`, called the operator key by the agent), which is not the same as the inference API key.
 - Earnings are a revenue share of the requests a device serves. They're tracked on the portal's Analytics page, withdrawn from Withdrawals, and available server-side through the Reporting API.
 

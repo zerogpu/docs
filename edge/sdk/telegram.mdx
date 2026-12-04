@@ -41,7 +41,7 @@ The simplest setup is auto-init: put your SDK key on the script tag and the SDK 
 ></script>
 ```
 
-For manual init, use `ZeroGpuSdk.initZeroGpuSdk({ edgeOperatorKey })` exactly as in the [Browser SDK](/edge/sdk/browser#initialization). All the same options apply.
+For manual init, use `HeroGpuSdk.initHeroGpuSdk({ edgeOperatorKey })` exactly as in the [Browser SDK](/edge/sdk/browser#initialization). All the same options apply.
 
 ### App ID and app name (optional)
 
@@ -78,13 +78,13 @@ The device contributes compute while your Mini App is open. There's nothing else
 
 ## Stop / pause
 
-Keep the handle returned by `initZeroGpuSdk` and call `shutdown()` to stop:
+Keep the handle returned by `initHeroGpuSdk` and call `shutdown()` to stop:
 
 ```js
-const zerogpu = await ZeroGpuSdk.initZeroGpuSdk({ edgeOperatorKey: 'zgpu-sdk-your-key' });
+const herogpu = await HeroGpuSdk.initHeroGpuSdk({ edgeOperatorKey: 'zgpu-sdk-your-key' });
 
 // later, e.g. when the user turns resource sharing off
-await zerogpu.shutdown();
+await herogpu.shutdown();
 ```
 
 There is no separate pause call. Closing the Mini App also stops contribution.
@@ -124,8 +124,8 @@ Once the device is online, [check that it's eligible and earning](/edge/verify).
 | Symptom | Fix |
 |---|---|
 | Rejected at registration / `401` | The SDK key is wrong or inactive. Check it in the Edge Operator Portal. |
-| SDK pinned to an old version | Load `dist/loader.js`, not `zerogpu-browser-sdk.umd.js` directly. |
+| SDK pinned to an old version | Load `dist/loader.js`, not `herogpu-browser-sdk.umd.js` directly. |
 | No SDK activity in the console | Add `enableConsoleLogs="true"` to the script tag. |
 | `Init skipped: crash-loop guard active` | The WebView crashed repeatedly while loading the model, so the SDK is in a cooldown. It starts again once the cooldown ends. |
 
-See [Browser troubleshooting](/edge/sdk/browser#troubleshooting) for worker and CSP issues.
+See [Browser troubleshooting](/edge/sdk/browser#troubleshooting) for worker and CSP issues. Since 0.6.0 the SDK connects to `*.herogpu.com`, so a `connect-src` that lists only `zerogpu.ai` hosts needs `https://*.herogpu.com` and `wss://*.herogpu.com` too.

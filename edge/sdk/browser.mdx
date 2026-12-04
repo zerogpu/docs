@@ -23,7 +23,7 @@ Building a Chrome extension instead? See [Chrome Extension](/edge/sdk/chrome-ext
 | Source | |
 |---|---|
 | **CDN** | `https://js-sdk.zerogpu.ai/dist/loader.js` (always the latest release) |
-| **npm** | [`@zerogpu/browser-extension-sdk`](https://www.npmjs.com/package/@zerogpu/browser-extension-sdk) |
+| **npm** | [`@herogpu/browser-extension-sdk`](https://www.npmjs.com/package/@herogpu/browser-extension-sdk) |
 | **GitHub** | [github.com/zerogpu](https://github.com/zerogpu) |
 
 ## Installation
@@ -37,7 +37,7 @@ Add the loader to your page. It always resolves the latest released SDK, so you 
 Or install from npm if you bundle your own JavaScript:
 
 ```bash
-npm install @zerogpu/browser-extension-sdk
+npm install @herogpu/browser-extension-sdk
 ```
 
 ## Initialization
@@ -52,12 +52,12 @@ npm install @zerogpu/browser-extension-sdk
 ></script>
 ```
 
-**Manual init.** Load the loader without a key and call `initZeroGpuSdk`. Calls made before the SDK finishes loading are queued and replayed:
+**Manual init.** Load the loader without a key and call `initHeroGpuSdk`. Calls made before the SDK finishes loading are queued and replayed:
 
 ```html
 <script async src="https://js-sdk.zerogpu.ai/dist/loader.js"></script>
 <script>
-  ZeroGpuSdk.initZeroGpuSdk({
+  HeroGpuSdk.initHeroGpuSdk({
     edgeOperatorKey: 'zgpu-sdk-your-key'
   });
 </script>
@@ -66,9 +66,9 @@ npm install @zerogpu/browser-extension-sdk
 **ESM:**
 
 ```ts
-import { initZeroGpuSdk } from '@zerogpu/browser-extension-sdk';
+import { initHeroGpuSdk } from '@herogpu/browser-extension-sdk';
 
-const zerogpu = await initZeroGpuSdk({
+const herogpu = await initHeroGpuSdk({
   edgeOperatorKey: 'zgpu-sdk-your-key',
 });
 ```
@@ -96,7 +96,7 @@ Pass the app ID and name from the [Edge Operator Portal](https://edge.herogpu.co
 ></script>
 ```
 
-With `initZeroGpuSdk`, pass `appId` and `appName` instead. Both are optional: leaving them unset never affects registration or inference, and herogpu then uses the app your SDK key belongs to.
+With `initHeroGpuSdk`, pass `appId` and `appName` instead. Both are optional: leaving them unset never affects registration or inference, and herogpu then uses the app your SDK key belongs to.
 | `overrides.telemetry.enableConsoleLogs` | Log SDK activity to the console (redacted). Script tag: `enableConsoleLogs="true"`. |
 | `overrides.inference.workerUrl` | Same-origin worker URL for pages whose CSP forbids `blob:` workers. |
 
@@ -114,10 +114,10 @@ The SDK starts when it's initialized with your SDK key and keeps contributing wh
 
 ## Stop / pause
 
-`initZeroGpuSdk` returns a handle. Call `shutdown()` to stop gracefully:
+`initHeroGpuSdk` returns a handle. Call `shutdown()` to stop gracefully:
 
 ```ts
-await zerogpu.shutdown();
+await herogpu.shutdown();
 ```
 
 Shutdown lasts until the page initializes the SDK again; there is no separate pause call.
@@ -127,12 +127,12 @@ Shutdown lasts until the page initializes the SDK again; there is no separate pa
 The handle's `status` is one of `starting`, `running`, `degraded`, `shutdown`, or `error`. Subscribe to changes:
 
 ```ts
-zerogpu.on('degraded', ({ code, message }) => { /* resource pressure */ });
-zerogpu.on('recovered', () => { /* back to normal */ });
-zerogpu.on('shutdown', ({ code }) => { /* the SDK stopped */ });
+herogpu.on('degraded', ({ code, message }) => { /* resource pressure */ });
+herogpu.on('recovered', () => { /* back to normal */ });
+herogpu.on('shutdown', ({ code }) => { /* the SDK stopped */ });
 ```
 
-`initZeroGpuSdk` never throws: if the SDK can't run on a device, `status` reports it instead of breaking your page. Before downloading models, the SDK checks memory and storage, and blocks downloads when the battery is below 20% and the device isn't charging.
+`initHeroGpuSdk` never throws: if the SDK can't run on a device, `status` reports it instead of breaking your page. Before downloading models, the SDK checks memory and storage, and blocks downloads when the battery is below 20% and the device isn't charging.
 
 ## Example integration
 
@@ -157,10 +157,22 @@ Open the page and check the console: with `enableConsoleLogs` on, you'll see the
 
 Once the device is online, [check that it's eligible and earning](/edge/verify).
 
+## Coming from ZeroGPU
+
+ZeroGPU is now herogpu. Pages on the loader script already run 0.6.0, and everything written against the ZeroGPU names keeps working:
+
+- `@zerogpu/browser-extension-sdk` gets every release, with the same build as `@herogpu/browser-extension-sdk`.
+- `initZeroGpuSdk`, the `ZeroGpuSdk` global and the `zerogpu:` window events are the same functions, objects and events as their herogpu names.
+- Devices keep their ID and downloaded models.
+- The loader address stays `js-sdk.zerogpu.ai`, and SDK keys are unchanged.
+
+What to check: the SDK now connects to `*.herogpu.com`. If your page sets a Content-Security-Policy `connect-src`, add `https://*.herogpu.com` and `wss://*.herogpu.com` next to the `zerogpu.ai` entries.
+
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
 | Rejected at registration / `401` | The SDK key is wrong or inactive. Check it in the Edge Operator Portal. |
 | `Inference worker unavailable; models run on the main thread` | Your CSP blocks `blob:` workers; set `overrides.inference.workerUrl`. |
-| Pinned to an old SDK | You're loading `zerogpu-browser-sdk.umd.js` directly. Use `dist/loader.js` instead. |
+| Requests to `*.herogpu.com` blocked by the Content-Security-Policy | Since 0.6.0 the SDK connects to `*.herogpu.com`. Add `https://*.herogpu.com` and `wss://*.herogpu.com` to `connect-src`. |
+| Pinned to an old SDK | You're loading `herogpu-browser-sdk.umd.js` or `zerogpu-browser-sdk.umd.js` directly. Use `dist/loader.js` instead. |
