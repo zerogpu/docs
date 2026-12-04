@@ -102,7 +102,7 @@ curl -s https://models.dev/api.json | jq '.zerogpu | {name, api, env, models: (.
 }
 ```
 
-That's the whole integration: the endpoint OpenCode will call, the variable it checks for a key, and the nine models it will offer. You'll use `deepseek-v4.1-flash`, listed at $0.30 per 1M input tokens and $1.20 per 1M output tokens, with a 1,048,576-token context window.
+That's the whole integration: the endpoint OpenCode will call, the variable it checks for a key, and the nine models it will offer. You'll use `deepseek-v4.1-flash`, listed at $0.10 per 1M input tokens and $0.50 per 1M output tokens, with a 1,048,576-token context window.
 
 ## 🏕️ Building the Trail Shop Starter
 
@@ -421,9 +421,9 @@ The agent added a `query` state, filtered products by name and category with `us
 
 ### Step 3: Check the cost
 
-Look at the sidebar for the session's cost. In our test runs, the whole feature took 17 to 18 seconds and cost **$0.0047** and **$0.0060**. OpenCode rounds the sidebar to the cent, so it may read $0.00 or $0.01; either way, it's under a cent.
+Look at the sidebar for the session's cost. In our test runs, the whole feature took 17 to 18 seconds and cost a fraction of a cent. OpenCode rounds the sidebar to the cent, so it may read $0.00 or $0.01; either way, it's under a cent.
 
-That figure comes straight from the catalog prices you looked up earlier. A run that sends roughly 15,000 input tokens and gets about 1,000 back costs `15,000 x $0.30/1M + 1,000 x $1.20/1M = $0.0057`.
+That figure comes straight from the catalog prices you looked up earlier. A run that sends roughly 15,000 input tokens and gets about 1,000 back costs `15,000 x $0.10/1M + 1,000 x $0.50/1M = $0.0020`.
 
 ### Step 4: Try the search
 

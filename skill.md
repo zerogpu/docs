@@ -23,8 +23,8 @@ Herogpu is a distributed inference network that routes AI workloads to idle comp
 
 - **Real-time inference**: Call `/v1/chat/completions` or `/v1/responses` for immediate responses on text generation, classification, or extraction tasks.
 - **Batch processing**: Use the Batch API when processing 100+ requests without needing real-time responses; saves cost and avoids per-request rate limits.
-- **Cost optimization**: Route high-volume, repetitive tasks (classification, extraction, moderation) to nano models (LFM2.5, GLiNER, DeBERTa) instead of frontier models.
-- **Multi-model workflows**: Combine task-specific models (e.g., GLiNER for extraction, d1.1 for routing decisions) in a single pipeline.
+- **Cost optimization**: Route high-volume, repetitive tasks (classification, extraction, moderation) to nano models (the ZLM classifiers, `zlm-v1-moderation-edge`, `llama-3.2-3b-instruct-fast`) instead of frontier models.
+- **Multi-model workflows**: Combine task-specific models (e.g., `zlm-v1-signal-extract` for signal extraction, `zlm-v1-iab-classify-edge` for IAB classification) in a single pipeline.
 - **Audio/speech**: Transcribe audio with Whisper-Tiny or generate speech with Chatterbox.
 - **Framework integration**: Use herogpu as a provider in LangChain agents, LiteLLM proxy, Vercel AI SDK, or MCP servers.
 
@@ -46,7 +46,7 @@ Herogpu is a distributed inference network that routes AI workloads to idle comp
 | `POST /v1/chat/completions` | Chat completions (OpenAI-compatible) | `x-api-key` or Bearer |
 | `POST /v1/embeddings` | Generate embeddings | `x-api-key` or Bearer |
 | `POST /v1/moderations` | Content moderation | `x-api-key` or Bearer |
-| `POST /v1/systemone` | Decision model (d1.1 only) | `x-api-key` or Bearer |
+| `POST /v1/systemone` | Decision questions on the ZLM classifiers | `x-api-key` or Bearer |
 | `POST /v1/audio/transcriptions` | Speech-to-text | `x-api-key` or Bearer |
 | `POST /v1/audio/speech` | Text-to-speech | `x-api-key` or Bearer |
 | `POST /v1/files` | Upload batch input JSONL | `x-api-key` only |
@@ -58,11 +58,11 @@ Herogpu is a distributed inference network that routes AI workloads to idle comp
 
 | Task | Recommended Models | Cost | Speed |
 |------|-------------------|------|-------|
-| **Text Generation** | `gpt-6-luna`, `glm-5.3-flash`, `deepseek-v4.1-flash` | $0.10–$0.30/1M input | Fast |
-| **Classification** | `deberta-v3-small`, `gliner2.5-base-v1`, `zlm-v1-iab-classify-edge` | $0.01–$0.05/1M input | Very fast |
-| **Extraction** | `gliner2.5-base-v1`, `gliner2.5-multi-v1` | $0.02–$0.05/1M input | Very fast |
-| **Routing/Decisions** | `d1.1` (System One endpoint) | $0.015/1M input | Fastest |
-| **Moderation** | `zlm-v1-moderation-edge` | $0.10/1M input | Very fast |
+| **Text Generation** | `gpt-6-luna`, `glm-5.3-flash`, `deepseek-v4.1-flash` | $0.10/1M input | Fast |
+| **Classification** | `zlm-v1-iab-classify-edge`, `zlm-v2-iab-classify-edge-enriched`, `zlm-v1-iab-domain-classifier` | $0.02–$0.04/1M input | Very fast |
+| **Extraction** | `zlm-v1-signal-extract` | $0.02/1M input | Very fast |
+| **Routing/Decisions** | `zlm-v1-tool-decisions`, the ZLM classifiers on System One | $0.02–$0.04/1M input | Fastest |
+| **Moderation** | `zlm-v1-moderation-edge` | $0.04/1M input | Very fast |
 | **Embeddings** | `all-minilm-l6-v2`, `bge-small-en-v1.5` | $0.004/1M input | Very fast |
 | **Speech-to-Text** | `whisper-tiny` | $0.02/min audio | Fast |
 | **Text-to-Speech** | `chatterbox-nano`, `chatterbox` | $0.01–$0.015/min output | Fast |
@@ -116,9 +116,9 @@ npm install openai
 
 | Scenario | Task-Specific | General Model |
 |----------|---------------|---------------|
-| Classification with predefined labels | ✓ GLiNER, DeBERTa | — |
-| Routing decisions (yes/no/choice) | ✓ d1.1 | — |
-| Named entity extraction | ✓ GLiNER | — |
+| Classification with predefined labels | ✓ ZLM classifiers | — |
+| Routing decisions (yes/no/choice) | ✓ ZLM classifiers on System One | — |
+| Signal and keyword extraction | ✓ `zlm-v1-signal-extract` | — |
 | Free-form text generation | — | ✓ GPT-6-Luna, GLM-5.3 |
 | Complex reasoning | — | ✓ Deepseek-V4.1 |
 | Cost-sensitive, high-volume work | ✓ Nano models | — |
@@ -148,10 +148,10 @@ npm install openai
 
 ### 3. Classification/Extraction with Task-Specific Models
 
-1. **Choose model**: Pick GLiNER, DeBERTa, or d1.1 based on task (entity extraction, zero-shot classification, routing).
-2. **Prepare input**: For GLiNER on Chat Completions, put the text in a user message and `labels` (or `schema` for structured extraction and classification) in `metadata`, with a matching `usecase`. For DeBERTa, put the candidate labels in a system message (`"[Sports,Politics,Technology]"`) and the text in a user message. For d1.1, send `state` and `questions`.
-3. **Send request**: POST to `/v1/chat/completions` (GLiNER, DeBERTa) or `/v1/systemone` (d1.1).
-4. **Parse output**: GLiNER returns entities in `choices[0].message.content`; d1.1 returns structured answers keyed by question name.
+1. **Choose model**: Pick a ZLM classifier based on task (`zlm-v1-iab-classify-edge` or `zlm-v2-iab-classify-edge-enriched` for IAB categories from text, `zlm-v1-iab-domain-classifier` for a bare domain, `zlm-v1-signal-extract` for topics, keywords and intent).
+2. **Prepare input**: On Chat Completions, put the text in a user message. `zlm-v1-signal-extract` also takes `categories` (for example `["signals"]`) and an optional `max_keywords`.
+3. **Send request**: POST to `/v1/chat/completions` or `/v1/responses`. For yes/no, choice and rubric questions, POST `state` and `questions` to `/v1/systemone` instead.
+4. **Parse output**: the classifier's result comes back in `choices[0].message.content`; System One returns structured answers keyed by question name.
 5. **Verify**: Check token usage to confirm billing: `usage.prompt_tokens` and `usage.completion_tokens` on Chat Completions; `usage.input_tokens` on System One, where `output_tokens` is always 0.
 
 ### 4. Integration with Frameworks
@@ -171,8 +171,7 @@ npm install openai
 - **Rate limit retries**: On 429, wait at least the `Retry-After` header seconds before retrying. Use exponential backoff (1s, 2s, 4s, ...).
 - **Model context window limits**: Check each model's max tokens (e.g., `llama-3.1-8b-instruct-fast` = 131,072 tokens). Inputs exceeding this are truncated or error depending on model config.
 - **Batch expiration**: Batches expire after 24 hours. If not complete by then, status becomes `expired` and remaining lines are not processed.
-- **Classification model input format**: On Chat Completions, GLiNER reads `labels` or `schema` from `metadata` and DeBERTa reads candidate labels from the system message; there are no top-level `text` or `labels` fields.
-- **d1.1 endpoint mismatch**: d1.1 is routable only on `/v1/systemone`, not `/v1/chat/completions`. Using the wrong endpoint returns an error.
+- **Classification model input format**: On Chat Completions, the ZLM classifiers read the text from a user message; there are no top-level `text` or `labels` fields.
 - **Cached prompt tokens**: Some models support prompt caching. Check `usage.prompt_tokens_details.cache_read_tokens` to verify caching is working.
 
 ## Verification checklist
@@ -180,8 +179,8 @@ npm install openai
 Before submitting work with herogpu:
 
 - [ ] API key is set in environment variables, not hardcoded.
-- [ ] Correct endpoint chosen: `/v1/chat/completions` for chat, `/v1/responses` for simple text, `/v1/systemone` for d1.1.
-- [ ] Model ID is valid and matches the task (e.g., GLiNER for extraction, not a text-generation model).
+- [ ] Correct endpoint chosen: `/v1/chat/completions` for chat, `/v1/responses` for simple text, `/v1/systemone` for decision questions.
+- [ ] Model ID is valid and matches the task (e.g., a ZLM classifier for classification, not a text-generation model).
 - [ ] Request body is valid JSON and includes required fields (`model`, `messages` or `input`).
 - [ ] For batch: JSONL is valid (one JSON object per line), `custom_id` is unique per line, no line exceeds 1 MB.
 - [ ] For batch: `url` field matches the `endpoint` parameter exactly (e.g., both are `/v1/chat/completions`).

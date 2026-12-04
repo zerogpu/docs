@@ -110,27 +110,23 @@ Every section below follows the same shape: what the surface does, which herogpu
 
 LiteLLM registers `zerogpu` as an OpenAI-compatible provider at `https://api.herogpu.com/v1`. It sends chat calls to herogpu's `/chat/completions`, Responses calls to herogpu's native `/responses`, and Anthropic Messages calls through its own Messages-to-chat bridge. The route covers herogpu's text generation models. Herogpu's classification, extraction, moderation, embedding, and audio models are not part of the LiteLLM route; call those through the [herogpu API](/api-reference/responses) or an [official SDK](/integrations/sdk/python).
 
-These 13 models ship in LiteLLM's model cost map with pricing and capability flags:
+These 11 models ship in LiteLLM's model cost map with pricing and capability flags:
 
 | Model | Max input | Max output | Input / 1M | Output / 1M | Cache read / 1M | Tools and JSON schema | Reasoning | Vision |
 |---|---:|---:|---:|---:|---:|:---:|:---:|:---:|
-| `zerogpu/deepseek-v4.1-flash` | 1,048,576 | 65,536 | $0.30 | $1.20 | $0.003 | Yes | Yes | |
-| `zerogpu/glm-5.3-flash` | 1,048,576 | 32,768 | $0.10 | $0.35 | $0.015 | Yes | Yes | |
+| `zerogpu/deepseek-v4.1-flash` | 1,048,576 | 65,536 | $0.10 | $0.50 | $0.006 | Yes | Yes | |
+| `zerogpu/glm-5.3-flash` | 1,048,576 | 32,768 | $0.10 | $0.30 | $0.03 | Yes | Yes | |
 | `zerogpu/gpt-4.1-mini` | 1,047,576 | 32,768 | $0.40 | $1.60 | $0.10 | Yes | | |
 | `zerogpu/gpt-5.4-nano` | 272,000 | 128,000 | $0.20 | $1.25 | $0.02 | Yes | Yes | |
 | `zerogpu/gpt-5.6-luna` | 272,000 | 128,000 | $0.20 | $1.20 | $0.20 | Yes | Yes | |
 | `zerogpu/gpt-6-luna` | 272,000 | 128,000 | $0.10 | $0.50 | $0.01 | Yes | Yes | Yes |
 | `zerogpu/gpt-oss-120b` | 128,000 | 32,768 | $0.15 | $0.60 | $0.03 | Yes | Yes | |
-| `zerogpu/LFM2.5-1.2B-Instruct` | 32,768 | 8,192 | $0.02 | $0.05 | n/a | | | |
-| `zerogpu/LFM2.5-1.2B-Thinking` | 32,768 | 8,192 | $0.02 | $0.05 | n/a | | | |
 | `zerogpu/llama-3.1-8b-instruct-fast` | 131,072 | 8,192 | $0.15 | $0.28 | $0.025 | Yes | | |
 | `zerogpu/llama-3.2-3b-instruct-fast` | 131,072 | 8,192 | $0.05 | $0.30 | $0.025 | | | |
 | `zerogpu/qwen3-30b-a3b-fp8` | 32,768 | 16,384 | $0.10 | $0.45 | $0.05 | Yes | Yes | |
 | `zerogpu/qwen3.6-35b-a3b` | 262,144 | 16,384 | $0.20 | $1.50 | $0.20 | Yes | Yes | Yes |
 
 "Tools and JSON schema" means LiteLLM flags the model for `tools`, `tool_choice`, and a `json_schema` `response_format`. The limits are the ones LiteLLM enforces for pre-call checks. The [model catalog](/docs/model-catalog) is the source of truth for herogpu pricing; LiteLLM's cost map is updated separately, so see [Troubleshooting](#troubleshooting) if the two drift.
-
-Model IDs are case-sensitive. `zerogpu/LFM2.5-1.2B-Instruct` works; `zerogpu/lfm2.5-1.2b-instruct` does not.
 
 ### Credentials and configuration
 
@@ -342,7 +338,7 @@ You can also pass a Pydantic model class as `response_format`, and LiteLLM conve
 
 ### Reasoning effort
 
-`reasoning_effort` controls how long a reasoning model thinks before answering. LiteLLM forwards it only to herogpu models flagged `supports_reasoning`: `deepseek-v4.1-flash`, `glm-5.3-flash`, `gpt-5.4-nano`, `gpt-5.6-luna`, `gpt-6-luna`, `gpt-oss-120b`, `qwen3-30b-a3b-fp8`, and `qwen3.6-35b-a3b`. The others, `gpt-4.1-mini`, both Llama models, and both LFM2.5 models, reject it with a 400.
+`reasoning_effort` controls how long a reasoning model thinks before answering. LiteLLM forwards it only to herogpu models flagged `supports_reasoning`: `deepseek-v4.1-flash`, `glm-5.3-flash`, `gpt-5.4-nano`, `gpt-5.6-luna`, `gpt-6-luna`, `gpt-oss-120b`, `qwen3-30b-a3b-fp8`, and `qwen3.6-35b-a3b`. The others, `gpt-4.1-mini` and both Llama models, reject it with a 400.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -770,7 +766,7 @@ curl -X POST http://localhost:4000/key/generate \
 
 **A bad key returns 403 only after a noticeable delay.** LiteLLM retries the upstream call twice before surfacing the 403. Fix the key in the dashboard; while debugging, pass `num_retries=0` so failures come back immediately.
 
-**`reasoning_effort` returns 400 on some models.** `gpt-4.1-mini`, the Llama models, and the LFM2.5 models don't support it. Pass `drop_params=True` on the call, or set `litellm_settings.drop_params: true` on the proxy.
+**`reasoning_effort` returns 400 on some models.** `gpt-4.1-mini` and the Llama models don't support it. Pass `drop_params=True` on the call, or set `litellm_settings.drop_params: true` on the proxy.
 
 **`verbosity` is rejected, or `temperature` is not dropped, on `gpt-5.4-nano`, `gpt-5.6-luna`, or `gpt-6-luna`.** LiteLLM doesn't yet apply its GPT-5 parameter rules to these herogpu models. Omit `verbosity`, and leave `temperature` at its default on these models until a LiteLLM release fixes it.
 
