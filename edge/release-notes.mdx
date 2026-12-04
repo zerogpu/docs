@@ -14,6 +14,15 @@ New releases of the [downloadable agent](/edge/agent) and every [SDK](/edge/plat
   New version of herogpu Edge for Windows, macOS, and Linux. Download it from [apps.herogpu.com/edge](https://apps.herogpu.com/edge); machines with automatic updates on install it within a day.
 </Update>
 
+<Update label="2026-12-03" description="Browser SDK 0.6.0" tags={["Chrome Extension", "Browser", "Telegram"]}>
+  - **New name.** The package is now `@herogpu/browser-extension-sdk`, with `initHeroGpuSdk`, `initHeroGpuOffscreen`, `HeroGpuBackground` and the `npx herogpu` CLI. Every earlier name keeps working, so integrations on 0.5.1 need no changes.
+  - **Check your Content-Security-Policy.** The SDK now connects to `*.herogpu.com`. If your page's `connect-src` lists only `zerogpu.ai` hosts, add `https://*.herogpu.com` and `wss://*.herogpu.com`. Extensions that narrowed their host permissions need `https://*.herogpu.com/*`.
+  - Devices keep their ID, downloaded models and opt-out choice. Extensions keep their `vendor/zerogpu/` folder.
+  - The loader address stays `js-sdk.zerogpu.ai`.
+
+  Websites and Telegram Mini Apps on the loader script get this version automatically. Chrome extensions: `npm install @herogpu/browser-extension-sdk@0.6.0`, then `npx herogpu vendor`.
+</Update>
+
 <Update label="2026-12-03" description="Android SDK 0.6.0" tags={["Android"]}>
   - **New name.** The SDK is now `com.herogpu:android-sdk`, with `HeroGpuSdk` and `HeroGpuListener`. The Expo wrapper is `@herogpu/expo-android-sdk`.
   - **No code changes needed to update.** `ai.zerogpu:android-sdk` 0.6.0 keeps the old names working (marked deprecated). Use one of the two in your app, not both.
