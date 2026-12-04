@@ -14,7 +14,7 @@ This guide covers running Kilo CLI on herogpu, for developers who want a low-cos
 
 ## Cookbook
 
-For a runnable, real-world example, see [Build a Movie Watchlist with Kilo CLI and herogpu](/cookbook/kilo-movie-watchlist). It connects herogpu in Kilo with `/connect`, picks DeepSeek V4.1 Flash, and has the agent build a complete watchlist feature for a React movie app (save and remove films, a live count, a saved-films view, and persistence across refreshes) across four files in about 23 seconds, for \$0.0056. Check it out to see `/connect`, `/models`, and a real multi-file agent run end to end.
+For a runnable, real-world example, see [Build a Movie Watchlist with Kilo CLI and herogpu](/cookbook/kilo-movie-watchlist). It connects herogpu in Kilo with `/connect`, picks DeepSeek V4.1 Flash, and has the agent build a complete watchlist feature for a React movie app (save and remove films, a live count, a saved-films view, and persistence across refreshes) across four files in about 23 seconds, for well under a cent. Check it out to see `/connect`, `/models`, and a real multi-file agent run end to end.
 
 <Note>
 	For more worked examples, browse the [cookbook index](/cookbook/index) for
@@ -124,8 +124,8 @@ These nine herogpu models appear in `/models`. Prices are USD per 1M tokens, and
 
 | Model reference | Context | Max output | Input | Output | Cached input | Variants |
 |---|---:|---:|---:|---:|---:|---|
-| `zerogpu/deepseek-v4.1-flash` | 1,048,576 | 65,536 | \$0.30 | \$1.20 | \$0.003 | `low`, `high`, `max` |
-| `zerogpu/glm-5.3-flash` | 1,048,576 | 32,768 | \$0.10 | \$0.35 | n/a | `low`, `high`, `max` |
+| `zerogpu/deepseek-v4.1-flash` | 1,048,576 | 65,536 | \$0.10 | \$0.50 | \$0.006 | `low`, `high`, `max` |
+| `zerogpu/glm-5.3-flash` | 1,048,576 | 32,768 | \$0.10 | \$0.30 | \$0.03 | `low`, `high`, `max` |
 | `zerogpu/gpt-4.1-mini` | 1,047,576 | 32,768 | \$0.40 | \$1.60 | \$0.10 | n/a |
 | `zerogpu/gpt-5.4-nano` | 400,000 | 128,000 | \$0.20 | \$1.25 | \$0.02 | `none`, `low`, `medium`, `high`, `xhigh` |
 | `zerogpu/gpt-5.6-luna` | 272,000 | 128,000 | \$0.20 | \$1.20 | \$0.20 | `none`, `low`, `medium`, `high`, `xhigh`, `max` |
@@ -313,7 +313,7 @@ kilo run --model zerogpu/deepseek-v4.1-flash \
   "Make the watchlist work: hearts save films, the header shows the count and switches between all and saved films, and it survives a refresh."
 ```
 
-Response: a `> code · deepseek-v4.1-flash` header, then the agent's reads, edits, and commands as they happen, and a final summary. Changed files stay in your working directory. In the [cookbook](/cookbook/kilo-movie-watchlist), this exact prompt built the feature for \$0.0045 to \$0.0105, usually in 22 to 26 seconds. In `kilo run`, any permission that would normally ask, such as reading outside the project, is rejected automatically and ends the run; pass `--auto` or allow it in config (see [Troubleshooting](#troubleshooting)).
+Response: a `> code · deepseek-v4.1-flash` header, then the agent's reads, edits, and commands as they happen, and a final summary. Changed files stay in your working directory. In the [cookbook](/cookbook/kilo-movie-watchlist), this exact prompt built the feature in 22 to 26 seconds for a fraction of a cent. In `kilo run`, any permission that would normally ask, such as reading outside the project, is rejected automatically and ends the run; pass `--auto` or allow it in config (see [Troubleshooting](#troubleshooting)).
 
 ### `kilo roll-call`
 
@@ -379,7 +379,7 @@ kilo stats --days 2 --models
 └────────────────────────────────────────────────────────┘
 ```
 
-Response: overview, cost and token, model usage, and tool usage tables. The excerpt above is two days of testing for this guide and its cookbook, more than a dozen feature runs on DeepSeek V4.1 Flash, for \$0.11 in total. Note the cache reads: Kilo resends the same long prefix on every step, and DeepSeek V4.1 Flash bills cached input at \$0.003 per 1M tokens.
+Response: overview, cost and token, model usage, and tool usage tables. The excerpt above is two days of testing for this guide and its cookbook, more than a dozen feature runs on DeepSeek V4.1 Flash, for \$0.11 in total. That total was billed at the prices in effect when the runs were recorded. Note the cache reads: Kilo resends the same long prefix on every step, and DeepSeek V4.1 Flash bills cached input at \$0.006 per 1M tokens.
 
 ### Default model
 
@@ -535,7 +535,6 @@ Herogpu serves more chat models than models.dev lists. Add one under `provider.z
 | `gpt-6-luna` | 272,000 | 128,000 | \$0.10 | \$0.50 | \$0.01 | Yes. Text and image input, tool calling, adjustable reasoning. |
 | `gpt-oss-20b` | 131,072 | not listed | \$0.02 | \$0.10 | \$0.01 | No. Herogpu rejects tool calls for this model. |
 | `llama-3.2-3b-instruct-fast` | 131,072 | 8,192 | \$0.05 | \$0.30 | \$0.025 | No. Herogpu rejects tool calls for this model. |
-| `LFM2.5-1.2B-Instruct`, `LFM2.5-1.2B-Thinking` | 32,768 | 8,192 | \$0.02 | \$0.05 | n/a | No. Herogpu rejects tool calls for these models. |
 
 | Key | Required | Default | Description |
 |---|---|---|---|
@@ -612,7 +611,7 @@ kilo run --auto --format json --title "ci: fix failing tests" \
 }
 ```
 
-**Price a task before you scale it.** Kilo resends its system prompt and the conversation on every step, so most input tokens are a cached prefix. Price them separately. The cookbook's recorded run sent 5,582 fresh input tokens, 175,232 cached input tokens, and got 2,849 output tokens back on DeepSeek V4.1 Flash: `5,582 x $0.30/1M + 175,232 x $0.003/1M + 2,849 x $1.20/1M = $0.0056`, exactly what Kilo reported.
+**Price a task before you scale it.** Kilo resends its system prompt and the conversation on every step, so most input tokens are a cached prefix. Price them separately. The cookbook's recorded run sent 5,582 fresh input tokens, 175,232 cached input tokens, and got 2,849 output tokens back on DeepSeek V4.1 Flash. At today's prices that is `5,582 x $0.10/1M + 175,232 x $0.006/1M + 2,849 x $0.50/1M = $0.0030`.
 
 ### At a glance
 

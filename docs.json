@@ -111,22 +111,18 @@
                     "pages": [
                       "api-reference/models/gpt-oss-120b",
                       "api-reference/models/gpt-oss-20b",
+                      "api-reference/models/gemma-4-31b-it",
+                      "api-reference/models/gemma-4-26b-a4b-it",
                       "api-reference/models/qwen3-30b-a3b-fp8",
                       "api-reference/models/qwen3-6-35b-a3b",
                       "api-reference/models/unlimited-ocr",
                       "api-reference/models/deepseek-v4-1-flash",
+                      "api-reference/models/deepseek-v4-1-flash-1017",
                       "api-reference/models/glm-5-3-flash",
                       "api-reference/models/gpt-5-4-nano",
                       "api-reference/models/gpt-5-6-luna",
                       "api-reference/models/gpt-6-luna",
                       "api-reference/models/gpt-4-1-mini",
-                      "api-reference/models/deberta-v3-small",
-                      "api-reference/models/gliner2-5-base-v1",
-                      "api-reference/models/gliner2-5-multi-v1",
-                      "api-reference/models/gliner2-5-decide-v1",
-                      "api-reference/models/d1-1",
-                      "api-reference/models/lfm2-5-1-2b-instruct",
-                      "api-reference/models/lfm2-5-1-2b-thinking",
                       "api-reference/models/llama-3-1-8b-instruct-fast",
                       "api-reference/models/llama-3-2-3b-instruct-fast",
                       "api-reference/models/llama-guard-4-12b",
@@ -635,6 +631,34 @@
     {
       "source": "/api-reference/models/zlm-v1-multi-iab-classify",
       "destination": "/docs/text-classification"
+    },
+    {
+      "source": "/api-reference/models/d1-1",
+      "destination": "/docs/text-classification"
+    },
+    {
+      "source": "/api-reference/models/deberta-v3-small",
+      "destination": "/docs/text-classification"
+    },
+    {
+      "source": "/api-reference/models/gliner2-5-base-v1",
+      "destination": "/docs/text-classification"
+    },
+    {
+      "source": "/api-reference/models/gliner2-5-multi-v1",
+      "destination": "/docs/text-classification"
+    },
+    {
+      "source": "/api-reference/models/gliner2-5-decide-v1",
+      "destination": "/docs/text-classification"
+    },
+    {
+      "source": "/api-reference/models/lfm2-5-1-2b-instruct",
+      "destination": "/docs/text-generation"
+    },
+    {
+      "source": "/api-reference/models/lfm2-5-1-2b-thinking",
+      "destination": "/docs/text-generation"
     }
   ],
   "footer": {

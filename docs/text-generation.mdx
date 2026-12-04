@@ -3,14 +3,15 @@ title: "Text Generation"
 description: "Edge generative models for conversation and reasoning."
 ---
 
-Text generation models produce new text from an input prompt. Herogpu offers open-weight heavyweights — DeepSeek's deepseek-v4.1-flash, OpenAI's gpt-oss-120b and gpt-oss-20b, Alibaba's qwen3-30b-a3b-fp8 and multimodal qwen3.6-35b-a3b, and Z.ai's glm-5.3-flash — for reasoning and tool use, OpenAI's gpt-5.4-nano, gpt-5.6-luna, gpt-6-luna, and gpt-4.1-mini for cost-efficient high-volume work, plus conversational and reasoning models from Liquid AI, Meta's llama-3.1-8b-instruct-fast and llama-3.2-3b-instruct-fast for high-volume summarization, Meta's llama-guard-4-12b for safety classification, herogpu's zlm-v1-tool-decisions for picking an agent's tools and generating their arguments, and Baidu's unlimited-ocr for turning PDFs and scanned documents into Markdown. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions) — except `qwen3-30b-a3b-fp8`, `llama-3.2-3b-instruct-fast`, and `gpt-oss-20b`, which are Chat Completions only.
+Text generation models produce new text from an input prompt. Herogpu offers open-weight heavyweights — DeepSeek's deepseek-v4.1-flash and its pinned deepseek-v4.1-flash-1017 snapshot, OpenAI's gpt-oss-120b and gpt-oss-20b, Alibaba's qwen3-30b-a3b-fp8 and multimodal qwen3.6-35b-a3b, and Z.ai's glm-5.3-flash — for reasoning and tool use, OpenAI's gpt-5.4-nano, gpt-5.6-luna, gpt-6-luna, and gpt-4.1-mini for cost-efficient high-volume work, Meta's llama-3.1-8b-instruct-fast and llama-3.2-3b-instruct-fast for high-volume summarization, Meta's llama-guard-4-12b for safety classification, herogpu's zlm-v1-tool-decisions for picking an agent's tools and generating their arguments, Google DeepMind's gemma-4-31b-it and gemma-4-26b-a4b-it for multimodal, long-context assistant work, and Baidu's unlimited-ocr for turning PDFs and scanned documents into Markdown. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions) — except `qwen3-30b-a3b-fp8`, `llama-3.2-3b-instruct-fast`, `gpt-oss-20b`, `gemma-4-31b-it`, and `gemma-4-26b-a4b-it`, which are Chat Completions only.
 
 | Model | Input /1M | Output /1M | Cached input /1M | Max tokens |
 | --- | ---: | ---: | ---: | ---: |
 | <a href="/api-reference/models/gpt-oss-120b" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/gpt-oss-120b/gpt-oss-120b.png" alt="gpt-oss-120b" width="22" height="22" noZoom /> <code>gpt-oss-120b</code></a> | $0.15 | $0.60 | $0.03 | 131,072 |
 | <a href="/api-reference/models/qwen3-30b-a3b-fp8" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/qwen3-30b-a3b-fp8/qwen3-30b-a3b-fp8.png" alt="qwen3-30b-a3b-fp8" width="22" height="22" noZoom /> <code>qwen3-30b-a3b-fp8</code></a> | $0.10 | $0.45 | $0.05 | 32,768 |
-| <a href="/api-reference/models/deepseek-v4-1-flash" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/deepseek-ai/deepseek-color.png" alt="deepseek-v4.1-flash" width="22" height="22" noZoom /> <code>deepseek-v4.1-flash</code></a> | $0.30 | $1.20 | $0.003 | 1,048,576 |
-| <a href="/api-reference/models/glm-5-3-flash" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62dc173789b4cf157d36ebee/i_pxzM2ZDo3Ub-BEgIkE9.png" alt="glm-5.3-flash" width="22" height="22" noZoom /> <code>glm-5.3-flash</code></a> | $0.10 | $0.35 | $0.015 | 1,048,576 |
+| <a href="/api-reference/models/deepseek-v4-1-flash" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/deepseek-ai/deepseek-color.png" alt="deepseek-v4.1-flash" width="22" height="22" noZoom /> <code>deepseek-v4.1-flash</code></a> | $0.10 | $0.50 | $0.006 | 1,048,576 |
+| <a href="/api-reference/models/deepseek-v4-1-flash-1017" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/deepseek-ai/deepseek-color.png" alt="deepseek-v4.1-flash-1017" width="22" height="22" noZoom /> <code>deepseek-v4.1-flash-1017</code></a> | $0.10 | $0.50 | $0.006 | 1,048,576 |
+| <a href="/api-reference/models/glm-5-3-flash" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62dc173789b4cf157d36ebee/i_pxzM2ZDo3Ub-BEgIkE9.png" alt="glm-5.3-flash" width="22" height="22" noZoom /> <code>glm-5.3-flash</code></a> | $0.10 | $0.30 | $0.03 | 1,048,576 |
 | <a href="/api-reference/models/gpt-5-4-nano" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/gpt-oss-120b/gpt-oss-120b.png" alt="gpt-5.4-nano" width="22" height="22" noZoom /> <code>gpt-5.4-nano</code></a> | $0.20 | $1.25 | $0.02 | 400,000 |
 | <a href="/api-reference/models/gpt-5-6-luna" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/gpt-oss-120b/gpt-oss-120b.png" alt="gpt-5.6-luna" width="22" height="22" noZoom /> <code>gpt-5.6-luna</code></a> | $0.20 | $1.20 | $0.20 | 272,000 |
 | <a href="/api-reference/models/gpt-6-luna" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/gpt-oss-120b/gpt-oss-120b.png" alt="gpt-6-luna" width="22" height="22" noZoom /> <code>gpt-6-luna</code></a> | $0.10 | $0.50 | $0.01 | 272,000 |
@@ -19,9 +20,9 @@ Text generation models produce new text from an input prompt. Herogpu offers ope
 | <a href="/api-reference/models/llama-3-1-8b-instruct-fast" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/llama-3.2-3b-instruct/meta.png" alt="llama-3.1-8b-instruct-fast" width="22" height="22" noZoom /> <code>llama-3.1-8b-instruct-fast</code></a> | $0.15 | $0.28 | $0.025 | 131,072 |
 | <a href="/api-reference/models/llama-3-2-3b-instruct-fast" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/llama-3.2-3b-instruct/meta.png" alt="llama-3.2-3b-instruct-fast" width="22" height="22" noZoom /> <code>llama-3.2-3b-instruct-fast</code></a> | $0.05 | $0.30 | $0.025 | 131,072 |
 | <a href="/api-reference/models/llama-guard-4-12b" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/llama-3.2-3b-instruct/meta.png" alt="llama-guard-4-12b" width="22" height="22" noZoom /> <code>llama-guard-4-12b</code></a> | $0.18 | $0.18 | — | 163,840 |
-| <a href="/api-reference/models/lfm2-5-1-2b-instruct" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/LFM2.5-1.2B-Instruct/liquid_ai_logo.png" alt="LFM2.5-1.2B-Instruct" width="22" height="22" noZoom /> <code>LFM2.5-1.2B-Instruct</code></a> | $0.02 | $0.05 | — | 32,768 |
-| <a href="/api-reference/models/lfm2-5-1-2b-thinking" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/LFM2.5-1.2B-Thinking/LFM2.5-1.2B-Thinking_liquid_ai_logo.png" alt="LFM2.5-1.2B-Thinking" width="22" height="22" noZoom /> <code>LFM2.5-1.2B-Thinking</code></a> | $0.02 | $0.05 | — | 32,768 |
 | <a href="/api-reference/models/qwen3-6-35b-a3b" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="qwen3.6-35b-a3b" width="22" height="22" noZoom /> <code>qwen3.6-35b-a3b</code></a> | $0.20 | $1.50 | $0.20 | 16,384 |
+| <a href="/api-reference/models/gemma-4-31b-it" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><code>gemma-4-31b-it</code></a> | $0.30 | $0.60 | $0.10 | 262,144 |
+| <a href="/api-reference/models/gemma-4-26b-a4b-it" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><code>gemma-4-26b-a4b-it</code></a> | $0.12 | $0.50 | $0.05 | 262,144 |
 | <a href="/api-reference/models/zlm-v1-tool-decisions" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><code>zlm-v1-tool-decisions</code></a> | $0.04 | Not billed | — | 24,576 |
 | <a href="/api-reference/models/unlimited-ocr" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64f187a2cc1c03340ac30498/TYYUxK8xD1AxExFMWqbZD.png" alt="unlimited-ocr" width="22" height="22" noZoom /> <code>unlimited-ocr</code></a> | Per page | Per page | — | — |
 
@@ -228,6 +229,47 @@ curl https://api.herogpu.com/v1/chat/completions \
     }
   ],
   "max_tokens": 800
+}'
+```
+
+</CodeGroup>
+
+The model returns its answer as the assistant message — an `output_text` item in Responses, the `message.content` field in Chat Completions — with `usage` token counts alongside it.
+
+## deepseek-v4.1-flash-1017
+
+> DeepSeek's DeepSeek-V4.1-Flash-1017 is the pinned 1017 snapshot of `deepseek-v4.1-flash` — the open-weight sparse Mixture-of-Experts model built on DeepSeek's Causal Encoder-Decoder (CED) architecture — served on herogpu as an FP8 build, pinned so outputs stay stable from one release to the next. It keeps the 1,048,576-token (1M) context window of the V4 Flash line, which suits large codebases, long documents, extended conversations, and multi-step agent tasks, and supports function calling alongside both fast non-thinking replies and higher-effort reasoning.
+
+**References:** [Model docs](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) • [Terms](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) • [Privacy](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)
+
+<CodeGroup>
+
+```bash Responses API
+curl https://api.herogpu.com/v1/responses \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "input": "Explain the difference between latency and throughput in two sentences, with a real-world analogy.",
+  "model": "deepseek-v4.1-flash-1017"
+}'
+```
+
+```bash Chat Completions
+curl https://api.herogpu.com/v1/chat/completions \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "model": "deepseek-v4.1-flash-1017",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You extract structured data from emails. Reply with JSON only."
+    },
+    {
+      "role": "user",
+      "content": "Extract the customer name, order number, issue and requested action from this email as JSON: '"'"'Hi, this is Priya Raman. My order #48213 arrived yesterday but the blender jar was cracked. I'"'"'d like a replacement jar shipped, not a refund. Thanks!'"'"'"
+    }
+  ]
 }'
 ```
 
@@ -563,102 +605,6 @@ curl https://api.herogpu.com/v1/moderations \
 
 On the Responses and Chat Completions endpoints the verdict comes back as the output text — `safe`, or `unsafe` followed by the violated policy categories. On `/v1/moderations` the response is OpenAI's moderations envelope, the same shape [`zlm-v1-moderation-edge`](/docs/moderation) returns.
 
-## LFM2.5-1.2B-Instruct
-
-> Liquid AI's LFM2.5-1.2B-Instruct is a hybrid architecture model purpose-built for on-device deployment, trained on 28 trillion tokens with multi-stage reinforcement learning. It delivers best-in-class instruction following and native tool-calling at the 1B scale — something very few models this size can do reliably. Its hybrid design gives it significantly faster inference with lower memory usage compared to transformer-only models of the same size. If you need a conversational model that can actually run on real devices without a GPU, this is it. Supports 8 languages including English, Chinese, Japanese, and Spanish.
-
-**References:** [Model docs](https://docs.liquid.ai/deployment/on-device/android/ai-agent-usage-guide#text-models) • [Terms](https://www.liquid.ai/terms-conditions) • [Privacy](https://www.liquid.ai/lfm-license)
-
-<CodeGroup>
-
-```bash Responses API
-curl https://api.herogpu.com/v1/responses \
-  -H "content-type: application/json" \
-  -H "x-api-key: YOUR_API_KEY" \
-  -d '{
-  "input": "I just completed a 5K run in 28 minutes. Give me a short motivational follow-up message.",
-  "model": "LFM2.5-1.2B-Instruct",
-  "instructions": "You are a friendly in-app assistant for a fitness app."
-}'
-```
-
-```bash Chat Completions
-curl https://api.herogpu.com/v1/chat/completions \
-  -H "content-type: application/json" \
-  -H "x-api-key: YOUR_API_KEY" \
-  -d '{
-  "model": "LFM2.5-1.2B-Instruct",
-  "messages": [
-    {
-      "role": "system",
-      "content": "You are a friendly in-app assistant for a fitness app."
-    },
-    {
-      "role": "user",
-      "content": "I just completed a 5K run in 28 minutes. Give me a short motivational follow-up message."
-    }
-  ]
-}'
-```
-
-</CodeGroup>
-
-```text Response
-That's an amazing accomplishment! Keep up the great work, each step brings you closer to your goals. You're stronger than you think!
-
-Would you like tips to help you keep improving?
-```
-
-## LFM2.5-1.2B-Thinking
-
-> Liquid AI's LFM2.5-1.2B-Thinking is a compact reasoning model that works through a problem step by step before it answers. Built by Liquid AI, it generates an explicit chain-of-thought trace so for multi-step math, planning, data extraction, and agentic tool-calling, you get verifiable intermediate reasoning, not just a final guess. At 1.2B parameters it fits under a gigabyte and runs fast on CPU at the edge, rivaling models several times its size on reasoning benchmarks. Reach for a frontier model when the task is knowledge-heavy or code-intensive, and keep this one as the planning brain that decides and orchestrates. When the task needs reasoning, this is the model.
-
-**References:** [Model docs](https://docs.liquid.ai/deployment/on-device/android/ai-agent-usage-guide#text-models) • [Terms](https://www.liquid.ai/terms-conditions) • [Privacy](https://www.liquid.ai/lfm-license)
-
-<CodeGroup>
-
-```bash Responses API
-curl https://api.herogpu.com/v1/responses \
-  -H "content-type: application/json" \
-  -H "x-api-key: YOUR_API_KEY" \
-  -d '{
-  "input": "Our whole team got locked out of the dashboard this morning after the payment failed. We have a product demo with a customer in 2 hours and cannot log in. Card on file should be valid.",
-  "model": "LFM2.5-1.2B-Thinking",
-  "instructions": "You are a support triage assistant. Read the ticket, briefly reason about the signals, then assign one team (Billing, Technical, Account, General) and one priority (Low, Medium, High). Decide once and commit. End with a single line: TEAM | PRIORITY."
-}'
-```
-
-```bash Chat Completions
-curl https://api.herogpu.com/v1/chat/completions \
-  -H "content-type: application/json" \
-  -H "x-api-key: YOUR_API_KEY" \
-  -d '{
-  "model": "LFM2.5-1.2B-Thinking",
-  "messages": [
-    {
-      "role": "system",
-      "content": "You are a support triage assistant. Read the ticket, briefly reason about the signals, then assign one team (Billing, Technical, Account, General) and one priority (Low, Medium, High). Decide once and commit. End with a single line: TEAM | PRIORITY."
-    },
-    {
-      "role": "user",
-      "content": "Our whole team got locked out of the dashboard this morning after the payment failed. We have a product demo with a customer in 2 hours and cannot log in. Card on file should be valid."
-    }
-  ]
-}'
-```
-
-</CodeGroup>
-
-The model returns its answer alongside an explicit reasoning trace.
-
-```text Response
-The capital of Japan is **Tokyo**.
-
-**Reasoning:**
-1. Japan's political, cultural, and economic center is located in Tokyo.
-2. Historically, Tokyo has served as Japan's...
-```
-
 ## qwen3.6-35b-a3b
 
 > Alibaba's Qwen3.6-35B-A3B is a fast, open-weight multimodal model for applications that need to understand text, images, and video, served on herogpu as an FP8 build. It suits visual question answering, document and screenshot analysis, video understanding, content extraction, agent workflows, and tool calling, and it supports structured output. Its Mixture-of-Experts architecture keeps inference efficient while it works through large amounts of multimodal content. When the input is images or video rather than text alone, this is the model.
@@ -732,6 +678,58 @@ curl https://api.herogpu.com/v1/chat/completions \
 </CodeGroup>
 
 The model returns a text answer describing the images and video it was given.
+
+## gemma-4-31b-it
+
+<Note>
+	`gemma-4-31b-it` is routable on `POST /v1/chat/completions` only. It is not currently
+	available on `/v1/responses`.
+</Note>
+
+> Google DeepMind's Gemma 4 31B Instruct is a 31B-parameter dense multimodal model that takes text and image input and returns text, served on herogpu for general text generation. Its 262,144-token context window suits long-document understanding, general assistant tasks, and content summarization.
+
+```bash Chat Completions
+curl https://api.herogpu.com/v1/chat/completions \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "model": "gemma-4-31b-it",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Summarize this release note in three bullet points."
+    }
+  ]
+}'
+```
+
+The model returns its answer as the `message.content` field of the assistant message, with `usage` token counts alongside it.
+
+## gemma-4-26b-a4b-it
+
+<Note>
+	`gemma-4-26b-a4b-it` is routable on `POST /v1/chat/completions` only. It is not currently
+	available on `/v1/responses`.
+</Note>
+
+> Google DeepMind's Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts model with 25.2B parameters that takes text and image input and returns text, served on herogpu for general text generation. It carries a 262,144-token context window.
+
+```bash Chat Completions
+curl https://api.herogpu.com/v1/chat/completions \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "model": "gemma-4-26b-a4b-it",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Summarize this release note in three bullet points."
+    }
+  ]
+}'
+```
+
+The model returns its answer as the `message.content` field of the assistant message, with `usage` token counts alongside it.
 
 ## zlm-v1-tool-decisions
 

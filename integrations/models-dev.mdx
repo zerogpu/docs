@@ -16,7 +16,7 @@ This guide covers herogpu's listing on [models.dev](https://models.dev/providers
 
 For a runnable, real-world example, see [Add Search to a React Store with OpenCode and herogpu](/cookbook/opencode-store-search). It connects herogpu in OpenCode straight from its models.dev listing, picks DeepSeek V4.1 Flash, and has the agent add a working product search box to a small React store in about 20 seconds for under a cent. Check it out to see the listing put to work in a real agent run. For every OpenCode option, see the [OpenCode integration guide](/integrations/opencode).
 
-For a bigger, multi-file agent run, see [Build a Movie Watchlist with Kilo CLI and herogpu](/cookbook/kilo-movie-watchlist). It connects herogpu in Kilo CLI from the same listing, picks DeepSeek V4.1 Flash, and has the agent build a complete watchlist (save and remove, a live count, a saved view, and persistence) across four files of a React movie app in about 23 seconds for $0.0056. For every Kilo CLI option, see the [Kilo CLI integration guide](/integrations/kilo-cli).
+For a bigger, multi-file agent run, see [Build a Movie Watchlist with Kilo CLI and herogpu](/cookbook/kilo-movie-watchlist). It connects herogpu in Kilo CLI from the same listing, picks DeepSeek V4.1 Flash, and has the agent build a complete watchlist (save and remove, a live count, a saved view, and persistence) across four files of a React movie app in about 23 seconds for well under a cent. For every Kilo CLI option, see the [Kilo CLI integration guide](/integrations/kilo-cli).
 
 For a TypeScript agent built on the same listing, see [Build a Trail Gear Agent with Mastra and herogpu](/cookbook/mastra-trail-guide). It gives a Mastra agent a live forecast tool and a store catalog, runs it on DeepSeek V4.1 Flash in Mastra Studio, and switches to GPT-5.6 Luna mid-chat, for well under a cent. For every Mastra option, see the [Mastra integration guide](/integrations/mastra).
 
@@ -152,7 +152,7 @@ All nine chat models are flagged for tool calling, structured output, and temper
 | `gpt-oss-120b` | Always on, no caller control | none | n/a |
 | `qwen3-30b-a3b-fp8`, `qwen3.6-35b-a3b` | Toggle | `chat_template_kwargs.enable_thinking` | `true`, `false` |
 
-The [model catalog](/docs/model-catalog) is the source of truth for herogpu pricing and limits. Models.dev is updated by pull request, so see [Troubleshooting](#troubleshooting) if the two drift. Herogpu also serves chat models that models.dev doesn't list yet, such as `gpt-6-luna` and `LFM2.5-1.2B-Instruct`; you can call them directly, or [add them to OpenCode by hand](/integrations/opencode#add-unlisted-herogpu-models).
+The [model catalog](/docs/model-catalog) is the source of truth for herogpu pricing and limits. Models.dev is updated by pull request, so see [Troubleshooting](#troubleshooting) if the two drift. Herogpu also serves chat models that models.dev doesn't list yet, such as `gpt-6-luna` and `gemma-4-31b-it`; you can call them directly, or [add them to OpenCode by hand](/integrations/opencode#add-unlisted-herogpu-models).
 
 ### Provider page
 
@@ -549,7 +549,7 @@ gpt-5.6-luna	$0.2 in / $1.2 out
 
 Cheapest isn't always best for agent work. In the [OpenCode cookbook](/cookbook/opencode-store-search) runs, DeepSeek V4.1 Flash edited files cleanly every time, while GPT-5.6 Luna's file-edit tool calls failed twice before the agent recovered. Shortlist by price, then pick by how the model behaves in your tool.
 
-**Estimate a run's cost before you start.** Multiply expected tokens by the catalog's per-1M prices. A coding task that sends about 15,000 input tokens and gets 1,000 output tokens back on DeepSeek V4.1 Flash costs about `15,000 x $0.30/1M + 1,000 x $1.20/1M = $0.0057`, in line with the \$0.0047 to \$0.0060 the cookbook's search-box feature cost. Cached prefixes on models with a cache-read price bring repeated turns down further: in the [Kilo CLI cookbook](/cookbook/kilo-movie-watchlist), 175,232 of the run's input tokens were cached and cost \$0.0005 at DeepSeek V4.1 Flash's \$0.003 cache-read price, instead of \$0.0526 at the full input price.
+**Estimate a run's cost before you start.** Multiply expected tokens by the catalog's per-1M prices. A coding task that sends about 15,000 input tokens and gets 1,000 output tokens back on DeepSeek V4.1 Flash costs about `15,000 x $0.10/1M + 1,000 x $0.50/1M = $0.0020`. Cached prefixes on models with a cache-read price bring repeated turns down further: in the [Kilo CLI cookbook](/cookbook/kilo-movie-watchlist), 175,232 of the run's input tokens were cached, which costs \$0.0011 at DeepSeek V4.1 Flash's \$0.006 cache-read price instead of \$0.0175 at the full input price.
 
 **Keep your own model list in sync.** If you maintain a gateway config or model picker, regenerate it from the catalog on a schedule instead of hand-editing it. Comparing `jq -r '.zerogpu.models | keys[]'` against the previous run tells you exactly which herogpu models were added or removed.
 
@@ -584,7 +584,7 @@ Cheapest isn't always best for agent work. In the [OpenCode cookbook](/cookbook/
 
 **Embedding or audio models are missing from `api.json` or a tool's model list.** `all-minilm-l6-v2`, `bge-small-en-v1.5`, `whisper-tiny`, and `chatterbox-nano` are v2-only and aren't chat models, so v1 and chat-focused tools leave them out. Read them from the [experimental v2 API](#experimental-v2-api) and call them through the [herogpu API](/api-reference/introduction) or the [AI SDK provider](/integrations/vercel-ai-sdk).
 
-**A model in herogpu's catalog isn't on models.dev.** Models.dev lists nine of herogpu's chat models; others, such as `gpt-6-luna`, `gpt-oss-20b`, and `LFM2.5-1.2B-Instruct`, aren't listed yet. Call them directly at `https://api.herogpu.com/v1`, or add them to OpenCode as [custom models](/integrations/opencode#add-unlisted-herogpu-models).
+**A model in herogpu's catalog isn't on models.dev.** Models.dev lists nine of herogpu's chat models; others, such as `gpt-6-luna`, `gpt-oss-20b`, and `unlimited-ocr`, aren't listed yet. Call them directly at `https://api.herogpu.com/v1`, or add them to OpenCode as [custom models](/integrations/opencode#add-unlisted-herogpu-models).
 
 **A price or limit on models.dev doesn't match herogpu's catalog.** Models.dev is updated by pull request, so it can lag a pricing or limit change. The [model catalog](/docs/model-catalog) is authoritative; open an issue or pull request on [anomalyco/models.dev](https://github.com/anomalyco/models.dev) to update the listing.
 

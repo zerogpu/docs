@@ -107,7 +107,7 @@ curl -s https://models.dev/api.json | jq '.zerogpu | {name, api, env, models: (.
 }
 ```
 
-That's the whole integration: the endpoint Kilo will call, the variable it checks for a key, and the nine models it will offer. You'll use `deepseek-v4.1-flash`, listed at \$0.30 per 1M input tokens, \$1.20 per 1M output tokens, and \$0.003 per 1M cached input tokens, with a 1,048,576-token context window. That last price matters for a coding agent, as you'll see in the cost breakdown below.
+That's the whole integration: the endpoint Kilo will call, the variable it checks for a key, and the nine models it will offer. You'll use `deepseek-v4.1-flash`, listed at \$0.10 per 1M input tokens, \$0.50 per 1M output tokens, and \$0.006 per 1M cached input tokens, with a 1,048,576-token context window. That last price matters for a coding agent, as you'll see in the cost breakdown below.
 
 ## 🍿 Building the Marquee Starter
 
@@ -583,22 +583,22 @@ The agent pulled the watchlist into a `useWatchlist` hook that loads saved film 
 
 ### Step 3: Check the cost
 
-Look at the sidebar for the session's cost. It reads **\$0.01**, because Kilo rounds to the cent. The run in the video took **23.1 seconds** and cost **\$0.0056**. To see the exact figure for your own runs, use `kilo stats`:
+Look at the sidebar for the session's cost. It reads **\$0.01**, because Kilo rounds to the cent. The run in the video took **23.1 seconds**, and its token counts cost about **\$0.0030** at today's prices. To see the exact figure for your own runs, use `kilo stats`:
 
 ```bash
 kilo stats --project "" --models
 ```
 
-Here's where the half cent came from. A coding agent resends its system prompt and the conversation on every step, so most of its input is a prefix herogpu has already seen, billed at the cached rate:
+Here's where that came from. A coding agent resends its system prompt and the conversation on every step, so most of its input is a prefix herogpu has already seen, billed at the cached rate:
 
 ```
-fresh input   5,582 tokens x $0.30/1M  = $0.0017
-cached input  175,232 tokens x $0.003/1M = $0.0005
-output        2,849 tokens x $1.20/1M  = $0.0034
-                                    total $0.0056
+fresh input   5,582 tokens x $0.10/1M  = $0.0006
+cached input  175,232 tokens x $0.006/1M = $0.0011
+output        2,849 tokens x $0.50/1M  = $0.0014
+                                    total $0.0030
 ```
 
-Without caching, those 175,232 tokens would have cost \$0.0526 on their own, about ten times the whole run. Across four more runs of the same prompt from a shell, the feature took 22 to 62 seconds and cost \$0.0045 to \$0.0105.
+Without caching, those 175,232 tokens would cost \$0.0175 on their own, about six times the whole run. Across four more runs of the same prompt from a shell, the feature took 22 to 62 seconds, each for a fraction of a cent.
 
 ### Step 4: Try the watchlist
 

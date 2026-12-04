@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "LFM2.5-1.2B-Thinking playground",
+    "title": "deepseek-v4.1-flash-1017 playground",
     "version": "1.0",
-    "description": "Interactive playground for **LFM2.5-1.2B-Thinking**.\nModel is always `LFM2.5-1.2B-Thinking` on this page (shown in the form, not editable).\nUse the **request example** selector to switch use cases (JSON, NER, PII, etc.).\nAuthentication: `x-api-key`, or the OpenAI-compatible `Authorization: Bearer` header. `x-project-id` is optional."
+    "description": "Interactive playground for **deepseek-v4.1-flash-1017**.\nModel is always `deepseek-v4.1-flash-1017` on this page (shown in the form, not editable).\nUse the **request example** selector to switch use cases (JSON, NER, PII, etc.).\nAuthentication: `x-api-key`, or the OpenAI-compatible `Authorization: Bearer` header. `x-project-id` is optional."
   },
   "servers": [
     {
@@ -22,10 +22,10 @@
   "paths": {
     "/responses": {
       "post": {
-        "operationId": "createResponse_LFM2_5-1_2B-Thinking",
-        "summary": "LFM2.5-1.2B-Thinking: Responses",
+        "operationId": "createResponse_deepseek-v4_1-flash-1017",
+        "summary": "deepseek-v4.1-flash-1017: Responses",
         "tags": [
-          "LFM2.5-1.2B-Thinking"
+          "deepseek-v4.1-flash-1017"
         ],
         "requestBody": {
           "required": true,
@@ -41,9 +41,9 @@
                     "properties": {
                       "model": {
                         "type": "string",
-                        "const": "LFM2.5-1.2B-Thinking",
-                        "default": "LFM2.5-1.2B-Thinking",
-                        "example": "LFM2.5-1.2B-Thinking",
+                        "const": "deepseek-v4.1-flash-1017",
+                        "default": "deepseek-v4.1-flash-1017",
+                        "example": "deepseek-v4.1-flash-1017",
                         "description": "Model identifier (fixed for this playground). Use request examples to change use cases."
                       }
                     }
@@ -54,8 +54,8 @@
                 "default": {
                   "summary": "Default",
                   "value": {
-                    "input": "What is the capital of Japan",
-                    "model": "LFM2.5-1.2B-Thinking"
+                    "input": "Explain the difference between latency and throughput in two sentences, with a real-world analogy.",
+                    "model": "deepseek-v4.1-flash-1017"
                   }
                 }
               }
@@ -69,12 +69,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Response"
-                },
-                "examples": {
-                  "default": {
-                    "summary": "Default",
-                    "value": "The capital of Japan is **Tokyo**.\n\n**Reasoning:**\n1. Japan's political, cultural, and economic center is located in Tokyo.\n2. Historically, Tokyo has served as Japan's..."
-                  }
                 }
               }
             }
@@ -117,10 +111,10 @@
     },
     "/chat/completions": {
       "post": {
-        "operationId": "createChatCompletion_LFM2_5-1_2B-Thinking",
-        "summary": "LFM2.5-1.2B-Thinking: Chat completions",
+        "operationId": "createChatCompletion_deepseek-v4_1-flash-1017",
+        "summary": "deepseek-v4.1-flash-1017: Chat completions",
         "tags": [
-          "LFM2.5-1.2B-Thinking"
+          "deepseek-v4.1-flash-1017"
         ],
         "requestBody": {
           "required": true,
@@ -136,9 +130,9 @@
                     "properties": {
                       "model": {
                         "type": "string",
-                        "const": "LFM2.5-1.2B-Thinking",
-                        "default": "LFM2.5-1.2B-Thinking",
-                        "example": "LFM2.5-1.2B-Thinking",
+                        "const": "deepseek-v4.1-flash-1017",
+                        "default": "deepseek-v4.1-flash-1017",
+                        "example": "deepseek-v4.1-flash-1017",
                         "description": "Model identifier (fixed for this playground). Use request examples to change use cases."
                       }
                     }
@@ -149,11 +143,15 @@
                 "default": {
                   "summary": "Default",
                   "value": {
-                    "model": "LFM2.5-1.2B-Thinking",
+                    "model": "deepseek-v4.1-flash-1017",
                     "messages": [
                       {
+                        "role": "system",
+                        "content": "You extract structured data from emails. Reply with JSON only."
+                      },
+                      {
                         "role": "user",
-                        "content": "What is the capital of Japan"
+                        "content": "Extract the customer name, order number, issue and requested action from this email as JSON: 'Hi, this is Priya Raman. My order #48213 arrived yesterday but the blender jar was cracked. I'd like a replacement jar shipped, not a refund. Thanks!'"
                       }
                     ]
                   }
@@ -169,12 +167,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ChatCompletionResponse"
-                },
-                "examples": {
-                  "default": {
-                    "summary": "Default",
-                    "value": "The capital of Japan is **Tokyo**.\n\n**Reasoning:**\n1. Japan's political, cultural, and economic center is located in Tokyo.\n2. Historically, Tokyo has served as Japan's..."
-                  }
                 }
               }
             }
@@ -232,9 +224,9 @@
         "properties": {
           "model": {
             "type": "string",
-            "const": "LFM2.5-1.2B-Thinking",
-            "default": "LFM2.5-1.2B-Thinking",
-            "example": "LFM2.5-1.2B-Thinking",
+            "const": "deepseek-v4.1-flash-1017",
+            "default": "deepseek-v4.1-flash-1017",
+            "example": "deepseek-v4.1-flash-1017",
             "description": "Model identifier (fixed for this playground). Use request examples to change use cases."
           },
           "input": {
@@ -246,6 +238,12 @@
           },
           "instructions": {
             "type": "string"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 800,
+            "description": "Maximum number of tokens to generate in the response."
           },
           "metadata": {
             "type": "object",
@@ -262,9 +260,9 @@
         "properties": {
           "model": {
             "type": "string",
-            "const": "LFM2.5-1.2B-Thinking",
-            "default": "LFM2.5-1.2B-Thinking",
-            "example": "LFM2.5-1.2B-Thinking",
+            "const": "deepseek-v4.1-flash-1017",
+            "default": "deepseek-v4.1-flash-1017",
+            "example": "deepseek-v4.1-flash-1017",
             "description": "Model identifier (fixed for this playground). Use request examples to change use cases."
           },
           "messages": {
@@ -273,6 +271,12 @@
             "items": {
               "$ref": "#/components/schemas/ChatMessage"
             }
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 800,
+            "description": "Maximum number of tokens to generate in the response."
           },
           "metadata": {
             "type": "object",
