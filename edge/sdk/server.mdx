@@ -33,9 +33,11 @@ It ships two ways:
 
 <Tabs>
   <Tab title="Docker">
-    Store the key as a secret and mount it, then run the image with a volume for models and one for the device's identity:
+    Store the key as a secret and mount it. Pull the image so a host with an older cached copy runs 0.6.0 or later, which reads the `HG_` settings. Then run it with a volume for models and one for the device's identity:
 
     ```bash
+    docker pull zerogpu/worker
+
     docker run -d --name herogpu-worker \
       -e HG_OPERATOR_KEY_FILE=/run/secrets/hg_key \
       -v /path/to/hg_key:/run/secrets/hg_key:ro \
@@ -44,7 +46,7 @@ It ships two ways:
       zerogpu/worker
     ```
 
-    On an NVIDIA host, use `zerogpu/worker:cuda` and add `--gpus all`.
+    On an NVIDIA host, pull and run `zerogpu/worker:cuda` and add `--gpus all`.
   </Tab>
   <Tab title="npm">
     ```bash

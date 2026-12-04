@@ -15,8 +15,10 @@ The device has joined the network with your SDK key.
     Construct the SDK with `enableLogs = true`, keep the app in the foreground, and watch logcat:
 
     ```bash
-    adb logcat -s HeroGpuSdk:* HeroGpuWebSocket:*
+    adb logcat -s HeroGpuSdk:* HeroGpuWebSocket:* ZeroGpuSdk:* ZeroGpuWebSocket:*
     ```
+
+    Apps still on SDK 0.5.0 or older log under the `ZeroGpu` tags.
 
     The device is connected once you see `WebSocket ready for tasks`.
   </Tab>
