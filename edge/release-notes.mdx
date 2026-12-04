@@ -9,17 +9,30 @@ New releases of the [downloadable agent](/edge/agent) and every [SDK](/edge/plat
 {/* release-notes:entries — .github/workflows/edge-release-notes.yml adds new entries below this line */}
 
 <Update label="2026-12-03" description="Herogpu Edge agent 0.9.0" tags={["Agent"]}>
-  - Herogpu Edge 0.9.0 - rebrand of the app, installers, icons and download page
+  - The app, installers, icons and download page now carry the herogpu name.
 
   New version of herogpu Edge for Windows, macOS, and Linux. Download it from [apps.herogpu.com/edge](https://apps.herogpu.com/edge); machines with automatic updates on install it within a day.
 </Update>
 
 <Update label="2026-12-03" description="Android SDK 0.6.0" tags={["Android"]}>
-  - Bug fixes and improvements.
+  - **New name.** The SDK is now `com.herogpu:android-sdk`, with `HeroGpuSdk` and `HeroGpuListener`. The Expo wrapper is `@herogpu/expo-android-sdk`.
+  - **No code changes needed to update.** `ai.zerogpu:android-sdk` 0.6.0 keeps the old names working (marked deprecated). Use one of the two in your app, not both.
+  - Devices keep their ID, downloaded models and settings when your app updates.
+  - **Fixed:** release builds that shrink code with R8 could crash on the first model load or lose support for GGUF models.
 
   ```kotlin
   implementation("com.herogpu:android-sdk:0.6.0")
   ```
+</Update>
+
+<Update label="2026-12-03" description="Server / npm worker 0.6.0" tags={["Server / npm"]}>
+  - **New name.** The package is now `@herogpu/worker`, the command is `herogpu-worker`, and settings use `HG_` names such as `HG_OPERATOR_KEY`. The `@zerogpu/worker` package, the `zerogpu-worker` command and `ZG_` settings keep working, so updating needs no configuration changes.
+  - **Check your firewall.** The worker now connects to `*.herogpu.com`. If your firewall allows only `*.zerogpu.ai`, allow `*.herogpu.com` before you update.
+  - **New:** optional `HG_APP_ID` and `HG_APP_NAME` credit the inference a worker serves to your app.
+  - **Improved:** Macs with more than 16 GB of memory keep running several tasks at once during routine macOS memory warnings, instead of dropping to one.
+  - **Fixed:** `npm install` could fail on Linux x64. Install with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install -g @herogpu/worker`.
+
+  Available on [npm](https://www.npmjs.com/package/@herogpu/worker) and [Docker Hub](https://hub.docker.com/r/zerogpu/worker) (the image keeps the `zerogpu/worker` name).
 </Update>
 
 <Update label="2026-11-13" description="Herogpu Edge agent 0.8.0" tags={["Agent"]}>
