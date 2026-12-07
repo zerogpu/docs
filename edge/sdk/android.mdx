@@ -1,12 +1,12 @@
 ---
 title: "Android"
 icon: "android"
-description: "Turn devices running your Android app into ZeroGPU edge inference nodes with the ZeroGPU Android SDK."
+description: "Turn devices running your Android app into herogpu edge inference nodes with the herogpu Android SDK."
 ---
 
 ## Overview
 
-The ZeroGPU Android SDK (`ai.zerogpu:android-sdk`) turns the devices running your app into on-device inference nodes on the ZeroGPU network. Once started, it registers the device, downloads the model the network assigns, and serves inference tasks locally with ONNX Runtime (and a bundled llama.cpp for GGUF models).
+The herogpu Android SDK (`com.herogpu:android-sdk`) turns the devices running your app into on-device inference nodes on the herogpu network. Once started, it registers the device, downloads the model the network assigns, and serves inference tasks locally with ONNX Runtime (and a bundled llama.cpp for GGUF models).
 
 The SDK follows your app's lifecycle: it contributes compute while the app is in the foreground and disconnects when the app goes to the background.
 
@@ -17,7 +17,7 @@ The SDK follows your app's lifecycle: it contributes compute while the app is in
 | **Android version** | Android 8.0+ (`minSdk 26`); built against `compileSdk 36` |
 | **Language** | Kotlin with coroutines |
 | **ABIs** | `arm64-v8a` (physical devices) and `x86_64` (emulators) |
-| **Credentials** | An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.zerogpu.ai) |
+| **Credentials** | An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.herogpu.com) |
 
 The SDK's manifest declares `INTERNET` and `ACCESS_NETWORK_STATE` and sets `android:largeHeap="true"`. These merge into your app automatically.
 
@@ -25,7 +25,7 @@ The SDK's manifest declares `INTERNET` and `ACCESS_NETWORK_STATE` and sets `andr
 
 | Source | |
 |---|---|
-| **Maven Central** | [`ai.zerogpu:android-sdk`](https://central.sonatype.com/artifact/ai.zerogpu/android-sdk) |
+| **Maven Central** | [`com.herogpu:android-sdk`](https://central.sonatype.com/artifact/com.herogpu/android-sdk) |
 | **GitHub** | [github.com/zerogpu](https://github.com/zerogpu) |
 
 ## Installation
@@ -45,7 +45,7 @@ Add the dependency to your app module:
 
 ```kotlin build.gradle.kts
 dependencies {
-    implementation("ai.zerogpu:android-sdk:0.5.0")
+    implementation("com.herogpu:android-sdk:0.6.0")
 }
 ```
 
@@ -63,26 +63,26 @@ android {
 ```
 
 <Tip>
-  Using Expo / React Native? Install the wrapper instead: `npx expo install @zerogpu/expo-android-sdk`, add `"@zerogpu/expo-android-sdk"` to your app config plugins, and run `npx expo prebuild`.
+  Using Expo / React Native? Install the wrapper instead: `npx expo install @herogpu/expo-android-sdk`, add `"@herogpu/expo-android-sdk"` to your app config plugins, and run `npx expo prebuild`.
 </Tip>
 
 ## Initialization
 
-Create **one** `ZeroGpuSdk` for your whole app, typically in `Application.onCreate()`. The base URL and environment default to production, so you only pass your SDK key:
+Create **one** `HeroGpuSdk` for your whole app, typically in `Application.onCreate()`. The base URL and environment default to production, so you only pass your SDK key:
 
 ```kotlin
-import ai.zerogpu.android.sdk.ZeroGpuSdk
+import com.herogpu.android.sdk.HeroGpuSdk
 
 class MyApp : Application() {
-    lateinit var zeroGpu: ZeroGpuSdk
+    lateinit var heroGpu: HeroGpuSdk
 
     override fun onCreate() {
         super.onCreate()
-        zeroGpu = ZeroGpuSdk(
+        heroGpu = HeroGpuSdk(
             context = this,
-            operatorKey = BuildConfig.ZEROGPU_OPERATOR_KEY, // "zgpu-sdk-…"
+            operatorKey = BuildConfig.HEROGPU_OPERATOR_KEY, // "zgpu-sdk-…"
         )
-        zeroGpu.start()
+        heroGpu.start()
     }
 }
 ```
@@ -92,27 +92,27 @@ Optional constructor parameters:
 | Parameter | Default | Description |
 |---|---|---|
 | `enableLogs` | `false` | Write the SDK's logcat output. Turn on while integrating. |
-| `enableTelemetry` | `true` | Send lifecycle and error events to ZeroGPU. |
+| `enableTelemetry` | `true` | Send lifecycle and error events to herogpu. |
 | `resourcePolicy` | `ResourcePolicy()` | Local limits: `maxModelBytes`, `memoryBudgetFraction`, `disableGuardrails`. |
-| `listener` | `null` | A `ZeroGpuListener` for lifecycle callbacks (see [Device lifecycle](#device-lifecycle)). |
+| `listener` | `null` | A `HeroGpuListener` for lifecycle callbacks (see [Device lifecycle](#device-lifecycle)). |
 | `customParams` | `emptyMap()` | Up to three reporting slots, `cust_param1`–`cust_param3`. Values only; no personal data. |
 | `appId` | `null` | Optional. Your app's ID from the Edge Operator Portal. See [App ID and app name](#app-id-and-app-name-optional). |
 | `appName` | `null` | Optional. Your app's display name. |
 
 ### App ID and app name (optional)
 
-Pass the app ID and name from the [Edge Operator Portal](https://edge.zerogpu.ai) so the inference this device serves is attributed to your app. Copy the ID from your app's row on **My Apps**. The SDK also sends your package name (`context.packageName`) as the app's native ID.
+Pass the app ID and name from the [Edge Operator Portal](https://edge.herogpu.com) so the inference this device serves is attributed to your app. Copy the ID from your app's row on **My Apps**. The SDK also sends your package name (`context.packageName`) as the app's native ID.
 
 ```kotlin
-zeroGpu = ZeroGpuSdk(
+heroGpu = HeroGpuSdk(
     context = this,
-    operatorKey = BuildConfig.ZEROGPU_OPERATOR_KEY,
-    appId = BuildConfig.ZEROGPU_APP_ID, // optional
+    operatorKey = BuildConfig.HEROGPU_OPERATOR_KEY,
+    appId = BuildConfig.HEROGPU_APP_ID, // optional
     appName = "My App",                // optional
 )
 ```
 
-Both are optional and need SDK 0.5.0 or later. Leaving them unset never affects registration or inference; ZeroGPU then uses the app your SDK key belongs to.
+Both are optional and need SDK 0.5.0 or later. Leaving them unset never affects registration or inference; herogpu then uses the app your SDK key belongs to.
 
 ## Authentication
 
@@ -129,8 +129,8 @@ android {
     defaultConfig {
         buildConfigField(
             "String",
-            "ZEROGPU_OPERATOR_KEY",
-            "\"${localProps.getProperty("zerogpu.operatorKey", "")}\"",
+            "HEROGPU_OPERATOR_KEY",
+            "\"${localProps.getProperty("herogpu.operatorKey", "")}\"",
         )
     }
     buildFeatures { buildConfig = true }
@@ -139,14 +139,14 @@ android {
 
 ```properties local.properties
 # never commit
-zerogpu.operatorKey=zgpu-sdk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+herogpu.operatorKey=zgpu-sdk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 ## Register device
 
 Registration is automatic. After `start()`, while the app is in the foreground, the SDK:
 
-1. Connects the device to ZeroGPU with your SDK key.
+1. Connects the device to herogpu with your SDK key.
 2. Downloads a model and caches it on the device. Models are only downloaded again when they change.
 3. Marks the device ready to serve tasks.
 
@@ -157,7 +157,7 @@ Call `start()` once. From then on the device manages itself: it follows the app 
 ## Stop / pause
 
 ```kotlin
-zeroGpu.stop()
+heroGpu.stop()
 ```
 
 `stop()` tears everything down: it closes the connection, unloads models, and cancels in-flight work. There is no separate pause call; to pause, call `stop()`, and call `start()` again to resume.
@@ -178,10 +178,10 @@ Going to the background already pauses contribution: the SDK closes its connecti
 
 Before downloading models, the SDK checks free memory and storage, and blocks downloads when the battery is below 20% and the device isn't charging.
 
-Subscribe to lifecycle changes with a `ZeroGpuListener`. Callbacks arrive on a background thread:
+Subscribe to lifecycle changes with a `HeroGpuListener`. Callbacks arrive on a background thread:
 
 ```kotlin
-val listener = object : ZeroGpuListener {
+val listener = object : HeroGpuListener {
     override fun onDegraded(reason: String) { /* resource pressure; contribution limited */ }
     override fun onRecovered() { /* back to normal */ }
     override fun onShutdown(reason: String) { /* the SDK stopped itself */ }
@@ -191,13 +191,13 @@ val listener = object : ZeroGpuListener {
 ## Example integration
 
 ```kotlin MainActivity.kt
-import ai.zerogpu.android.sdk.ZeroGpuSdk
+import com.herogpu.android.sdk.HeroGpuSdk
 
 class MainActivity : ComponentActivity() {
 
-    private val sdk = ZeroGpuSdk(
+    private val sdk = HeroGpuSdk(
         context = this,
-        operatorKey = BuildConfig.ZEROGPU_OPERATOR_KEY, // "zgpu-sdk-…"
+        operatorKey = BuildConfig.HEROGPU_OPERATOR_KEY, // "zgpu-sdk-…"
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -216,12 +216,22 @@ class MainActivity : ComponentActivity() {
 To confirm the device is online, construct the SDK with `enableLogs = true`, run the app in the foreground, and watch logcat:
 
 ```bash
-adb logcat -s ZeroGpuSdk:* ZeroGpuWebSocket:* ModelDownloader:*
+adb logcat -s HeroGpuSdk:* HeroGpuWebSocket:* ModelDownloader:*
 ```
 
 Once you see `status":"idle"` and `WebSocket ready for tasks`, the device is serving the network.
 
 Once the device is online, [check that it's eligible and earning](/edge/verify).
+
+## Coming from ZeroGPU
+
+ZeroGPU is now herogpu. It's the same SDK, network and SDK keys (`zgpu-sdk-…`); only the names changed.
+
+- **Apps on 0.5.0 keep working.** `ai.zerogpu:android-sdk` is still published at the same version as `com.herogpu:android-sdk`, with the old package and class names marked deprecated. Update the version and you're done.
+- **To move to the new names**, change the dependency to `com.herogpu:android-sdk`, the package to `com.herogpu.android.sdk`, `ZeroGpuSdk` to `HeroGpuSdk` and `ZeroGpuListener` to `HeroGpuListener`. Android Studio offers each replacement. Expo apps switch to `@herogpu/expo-android-sdk`.
+- **Devices stay the same devices.** The device ID, downloaded models and settings are kept on update.
+- **Don't combine** `ai.zerogpu:android-sdk` 0.5.0 or older with `com.herogpu:android-sdk` in one app. Both bring the same native libraries. From 0.6.0 on, keep both on the same version if you use both.
+- If your log filters or R8 rules name the old classes or the `ZeroGpuSdk` / `ZeroGpuWebSocket` logcat tags, update them when you move to the new names.
 
 ## Troubleshooting
 

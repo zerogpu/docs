@@ -1,7 +1,7 @@
 ---
 title: "🏛️ Raise Your Seed Round with a Hermes Agent"
 sidebarTitle: "Raise Your Seed Round with a Hermes Agent"
-description: "Point Hermes Agent at ZeroGPU, then let it research investors, rank them against your pitch, write a personalized email for each, and save them all as Gmail drafts for a fraction of a frontier-model run."
+description: "Point Hermes Agent at herogpu, then let it research investors, rank them against your pitch, write a personalized email for each, and save them all as Gmail drafts for a fraction of a frontier-model run."
 integration: hermes
 tag: "Hermes Agent"
 ---
@@ -9,20 +9,20 @@ tag: "Hermes Agent"
 import { AgentRecipe } from "/snippets/agent-recipe.jsx";
 
 <AgentRecipe
-  goal="Point Hermes Agent at ZeroGPU and have it research investors, rank them against my pitch, and write a personalized email draft for each."
-  stack="Hermes Agent with the recipe's investor-outreach skill and ZeroGPU as the model provider."
+  goal="Point Hermes Agent at herogpu and have it research investors, rank them against my pitch, and write a personalized email draft for each."
+  stack="Hermes Agent with the recipe's investor-outreach skill and herogpu as the model provider."
   verify="Run the workflow on the recipe's sample company profile and show me two of the drafts."
 />
 
-This notebook demonstrates how to turn Hermes Agent into a fundraising research assistant, so that a single sentence produces five researched investors and five personalized email drafts sitting in your Gmail, ready for you to review and send. The agent reads your company profile, searches the live web for funds that match, pulls the messy prose into structured rows, ranks every candidate against your one-liner, writes an email that opens with something specific and true about each investor, and screens the copy before anything reaches your mailbox. By combining Hermes Agent with ZeroGPU's edge-optimized models, this notebook walks you through a workflow where the only step that needs a capable generative model is the writing, and everything around it - extraction, ranking, classification, summarization, moderation - runs on purpose-built small models at a fraction of the cost.
+This notebook demonstrates how to turn Hermes Agent into a fundraising research assistant, so that a single sentence produces five researched investors and five personalized email drafts sitting in your Gmail, ready for you to review and send. The agent reads your company profile, searches the live web for funds that match, pulls the messy prose into structured rows, ranks every candidate against your one-liner, writes an email that opens with something specific and true about each investor, and screens the copy before anything reaches your mailbox. By combining Hermes Agent with herogpu's edge-optimized models, this notebook walks you through a workflow where the only step that needs a capable generative model is the writing, and everything around it - extraction, ranking, classification, summarization, moderation - runs on purpose-built small models at a fraction of the cost.
 
 For the full reference, see the [Hermes Agent integration guide](/integrations/hermes).
 
 In this notebook, you'll explore:
 
 - **Hermes Agent**: An open-source agent from Nous Research that runs in your terminal, a TUI, or a self-hosted web UI. It brings file, terminal, and memory toolsets, a skills system for reusable procedures, and a built-in MCP client that picks up tools from any external server at startup. Here it orchestrates the whole outreach run and decides which tool to reach for at each step.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Dappier**: A real-time web and licensed-data search layer exposed over MCP. It supplies the live investor news that the workflow reasons over, since ZeroGPU runs models rather than a search index.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Dappier**: A real-time web and licensed-data search layer exposed over MCP. It supplies the live investor news that the workflow reasons over, since herogpu runs models rather than a search index.
 - **Zapier MCP**: A hosted MCP endpoint that turns any of Zapier's app actions into a tool your agent can call. Here it exposes exactly one action, Gmail create draft, so the agent can write drafts and cannot send mail.
 
 This setup not only demonstrates a practical application of agent-driven fundraising research, but also provides a flexible framework that can be adapted to other real-world scenarios requiring high-volume research, ranking, and personalized outbound writing.
@@ -44,7 +44,7 @@ curl -O https://raw.githubusercontent.com/zerogpu/docs/main/skills/investor-outr
 Open the file and set the three values at the top. Only the first is required:
 
 ```bash
-ZEROGPU_API_KEY=""          # required - from platform.zerogpu.ai, starts with zgpu-api-
+HEROGPU_API_KEY=""          # required - from platform.herogpu.com, starts with zgpu-api-
 DAPPIER_API_KEY=""          # optional - real-time web search, from dappier.com
 ZAPIER_MCP_URL=""           # optional - your personal Zapier MCP URL
 ```
@@ -74,7 +74,7 @@ bash zerogpu-setup.sh
     Provider:
       provider : custom:ZeroGPU
       model    : deepseek-v4.1-flash
-      endpoint : https://api.zerogpu.ai/v1
+      endpoint : https://api.herogpu.com/v1
 
     Testing the model provider...
   ok  model provider is live on ZeroGPU
@@ -83,19 +83,19 @@ bash zerogpu-setup.sh
     Model    : deepseek-v4.1-flash via custom:ZeroGPU
 ```
 
-The agent's own reasoning now runs on ZeroGPU's `deepseek-v4.1-flash`, and fourteen ZeroGPU tools are available to it. For what the script does line by line, see the [Hermes Agent integration guide](/integrations/hermes).
+The agent's own reasoning now runs on herogpu's `deepseek-v4.1-flash`, and fourteen herogpu tools are available to it. For what the script does line by line, see the [Hermes Agent integration guide](/integrations/hermes).
 
 ## 🔑 Setting Up API Keys
 
-You'll need keys for ZeroGPU, Dappier, and Zapier.
+You'll need keys for herogpu, Dappier, and Zapier.
 
-You can go to [here](https://platform.zerogpu.ai/dashboard) to get an API key from ZeroGPU. The key starts with `zgpu-api-`.
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from herogpu. The key starts with `zgpu-api-`.
 
-The setup script writes your ZeroGPU key to Hermes' own `.env` and puts the other two into their MCP URLs. If you would rather set them by hand:
+The setup script writes your herogpu key to Hermes' own `.env` and puts the other two into their MCP URLs. If you would rather set them by hand:
 
 ```bash
-hermes config set ZEROGPU_API_KEY 'zgpu-api-...'
-hermes config get ZEROGPU_API_KEY
+hermes config set HEROGPU_API_KEY 'zgpu-api-...'
+hermes config get HEROGPU_API_KEY
 ```
 
 For Dappier, create a key at [dappier.com](https://dappier.com) and pass it as a query parameter:
@@ -121,7 +121,7 @@ hermes mcp test zapier
 
 ## 🧠 Install the Outreach Skill
 
-A Hermes skill is a Markdown procedure the agent loads on demand. This one encodes the whole workflow, which ZeroGPU tool runs at each step, what the email may and may not say, and what the run has to report at the end.
+A Hermes skill is a Markdown procedure the agent loads on demand. This one encodes the whole workflow, which herogpu tool runs at each step, what the email may and may not say, and what the run has to report at the end.
 
 ```bash
 hermes skills install https://raw.githubusercontent.com/zerogpu/docs/main/skills/investor-outreach/SKILL.md
@@ -198,9 +198,9 @@ mcp__zerogpu__zerogpu_moderate          → 5 clean, 0 flagged
 mcp__zapier__gmail_create_draft         → 5 drafts created
 ```
 
-Dappier finds the raw material. Every step that turns it into something useful is a ZeroGPU model, and each one is chosen for its job: a 205M-parameter extractor for pulling fields out of prose, a 384-dimension embedding model for ranking with no generative call at all, an 8B model for one-sentence hooks, and `deepseek-v4.1-flash` only for the writing.
+Dappier finds the raw material. Every step that turns it into something useful is a herogpu model, and each one is chosen for its job: a 205M-parameter extractor for pulling fields out of prose, a 384-dimension embedding model for ranking with no generative call at all, an 8B model for one-sentence hooks, and `deepseek-v4.1-flash` only for the writing.
 
-🎉 **ZeroGPU handled nine of the ten steps on small models, leaving the frontier-priced work to the one step that actually needed it.**
+🎉 **herogpu handled nine of the ten steps on small models, leaving the frontier-priced work to the one step that actually needed it.**
 
 <Note>
 	If the agent finishes the research but stops short of creating drafts, tell it
@@ -235,7 +235,7 @@ Now open **Sent**. It is empty, and it stays empty. The Zapier server exposes no
 
 ## 💰 What It Cost
 
-Every ZeroGPU tool returns a `savings` block, and the skill rolls them into `savings.md` at the end of the run:
+Every herogpu tool returns a `savings` block, and the skill rolls them into `savings.md` at the end of the run:
 
 ```
 This run cost $0.0042 on ZeroGPU. The same work on a frontier model
@@ -264,7 +264,7 @@ Cost per investor drafted
 
 That last pair is the number that scales. Five investors is a rounding error either way; the shape of the run is what matters:
 
-| Investors | ZeroGPU | Frontier baseline |
+| Investors | Herogpu | Frontier baseline |
 |---|---|---|
 | 5 | $0.0042 | $0.66 |
 | 1,000 | $0.84 | $132.69 |
@@ -276,13 +276,13 @@ The comparison is not a benchmark. `baseline_cost_usd` prices the exact same tok
 
 ## 🌟 Highlights
 
-This notebook has guided you through setting up and running a Hermes Agent workflow with ZeroGPU for investor research and personalized outreach. You can adapt and expand this example for various other scenarios requiring high-volume research, ranking, and personalized outbound writing.
+This notebook has guided you through setting up and running a Hermes Agent workflow with herogpu for investor research and personalized outreach. You can adapt and expand this example for various other scenarios requiring high-volume research, ranking, and personalized outbound writing.
 
 Key tools utilized in this notebook include:
 
 - **Hermes Agent**: An open-source agent from Nous Research that runs in your terminal, a TUI, or a self-hosted web UI. It brings file, terminal, and memory toolsets, a skills system for reusable procedures, and a built-in MCP client that picks up tools from any external server at startup. Here it orchestrates the whole outreach run and decides which tool to reach for at each step.
-- **ZeroGPU**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
-- **Dappier**: A real-time web and licensed-data search layer exposed over MCP. It supplies the live investor news that the workflow reasons over, since ZeroGPU runs models rather than a search index.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **Dappier**: A real-time web and licensed-data search layer exposed over MCP. It supplies the live investor news that the workflow reasons over, since herogpu runs models rather than a search index.
 - **Zapier MCP**: A hosted MCP endpoint that turns any of Zapier's app actions into a tool your agent can call. Here it exposes exactly one action, Gmail create draft, so the agent can write drafts and cannot send mail.
 
 This comprehensive setup allows you to adapt and expand the example for various scenarios requiring high-volume research, ranking, and personalized outbound writing.

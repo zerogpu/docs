@@ -2,16 +2,16 @@
 title: "macOS Desktop Apps (Electron)"
 icon: "apple"
 sidebarTitle: "macOS desktop apps"
-description: "Turn Macs running your Electron desktop app into ZeroGPU edge inference nodes with @zerogpu/worker."
+description: "Turn Macs running your Electron desktop app into herogpu edge inference nodes with @herogpu/worker."
 ---
 
 <Tip>
-  Connecting Macs you manage, rather than shipping an app? Install [ZeroGPU Edge for macOS](/edge/agent/macos) instead.
+  Connecting Macs you manage, rather than shipping an app? Install [herogpu Edge for macOS](/edge/agent/macos) instead.
 </Tip>
 
 ## Overview
 
-`@zerogpu/worker` turns the Macs running your desktop app into compute nodes on the ZeroGPU network. It runs in its own background process (an Electron [utility process](https://www.electronjs.org/docs/latest/api/utility-process)), registers the Mac, downloads its assigned model, and serves inference tasks locally. There are no servers for you to run.
+`@herogpu/worker` turns the Macs running your desktop app into compute nodes on the herogpu network. It runs in its own background process (an Electron [utility process](https://www.electronjs.org/docs/latest/api/utility-process)), registers the Mac, downloads its assigned model, and serves inference tasks locally. There are no servers for you to run.
 
 Unlike the browser and Android SDKs, the worker doesn't watch battery, sleep, or window focus. It keeps serving until you stop it, so **your app decides when it runs**. The recommended policy below runs it while your app is open and the Mac is on power.
 
@@ -22,27 +22,27 @@ Unlike the browser and Android SDKs, the worker doesn't watch battery, sleep, or
 | **App shell** | Electron 29 or newer (Node.js 20+). Other shells that can ship Node.js 20+ also work; see [Other app shells](#other-app-shells). |
 | **Hardware** | Apple Silicon (`arm64`) or Intel (`x64`) Mac |
 | **Disk** | About 100 MB per assigned ONNX model (GGUF models: 2–5 GB), plus about 140 MB of native runtimes in your app bundle |
-| **Credentials** | An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.zerogpu.ai) |
+| **Credentials** | An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.herogpu.com) |
 
 ## Download
 
 | Source | |
 |---|---|
-| **npm** | [`@zerogpu/worker`](https://www.npmjs.com/package/@zerogpu/worker) |
+| **npm** | [`@herogpu/worker`](https://www.npmjs.com/package/@herogpu/worker) |
 
 ## Installation
 
 ```bash
-npm install @zerogpu/worker
+npm install @herogpu/worker
 ```
 
 This adds the worker and its native inference runtimes (ONNX Runtime, and llama.cpp with Metal on Apple Silicon for GGUF models). The worker must ship as a real dependency in your packaged app's `node_modules`; don't bundle it into your main-process code.
 
 ## Initialization
 
-Create `zerogpu-worker.mjs` next to your main-process code. It starts the worker in a utility process with a free loopback port and a per-launch token, keeps its state in your app's data directory, and stops it cleanly:
+Create `herogpu-worker.mjs` next to your main-process code. It starts the worker in a utility process with a free loopback port and a per-launch token, keeps its state in your app's data directory, and stops it cleanly:
 
-```js zerogpu-worker.mjs
+```js herogpu-worker.mjs
 import { app, utilityProcess } from "electron";
 import { randomBytes } from "node:crypto";
 import { createWriteStream, mkdirSync } from "node:fs";
@@ -64,7 +64,7 @@ function findFreePort() {
   });
 }
 
-export class ZeroGpuWorker {
+export class HeroGpuWorker {
   #child = null;
   #log = null;
   #exited = null;
@@ -72,8 +72,9 @@ export class ZeroGpuWorker {
   #port = 0;
   #token = "";
 
-  constructor({ operatorKey, environment = "production", logLevel = "warn", onExit }) {
+  constructor({ operatorKey, appId, environment = "production", logLevel = "warn", onExit }) {
     this.operatorKey = operatorKey;
+    this.appId = appId;
     this.environment = environment;
     this.logLevel = logLevel;
     this.onExit = onExit;
@@ -93,28 +94,29 @@ export class ZeroGpuWorker {
 
   async #spawn() {
     if (this.#child) return;
-    const stateDir = join(app.getPath("userData"), "zerogpu");
+    const stateDir = join(app.getPath("userData"), "herogpu");
     mkdirSync(stateDir, { recursive: true });
     this.#port = await findFreePort();
     this.#token = randomBytes(24).toString("hex");
 
-    const child = utilityProcess.fork(require.resolve("@zerogpu/worker/cli"), [], {
-      serviceName: "ZeroGPU Worker",
+    const child = utilityProcess.fork(require.resolve("@herogpu/worker/cli"), [], {
+      serviceName: "herogpu Worker",
       stdio: "pipe",
       env: {
         ...process.env,
-        ZG_OPERATOR_KEY: this.operatorKey,
-        ZG_ENV: this.environment,
-        ZG_LOCAL_API_PORT: String(this.#port),
-        ZG_LOCAL_API_TOKEN: this.#token,
-        ZG_MODELS_DIR: join(stateDir, "models"),
-        ZG_DATA_DIR: join(stateDir, "data"),
-        ZG_MAX_CONCURRENCY: "1",
-        ZG_LOG_LEVEL: this.logLevel,
+        HG_OPERATOR_KEY: this.operatorKey,
+        HG_ENV: this.environment,
+        HG_LOCAL_API_PORT: String(this.#port),
+        HG_LOCAL_API_TOKEN: this.#token,
+        HG_MODELS_DIR: join(stateDir, "models"),
+        HG_DATA_DIR: join(stateDir, "data"),
+        HG_MAX_CONCURRENCY: "1",
+        HG_LOG_LEVEL: this.logLevel,
+        ...(this.appId ? { HG_APP_ID: this.appId, HG_APP_NAME: app.getName() } : {}),
       },
     });
 
-    this.#log ??= createWriteStream(join(app.getPath("logs"), "zerogpu-worker.log"), { flags: "a" });
+    this.#log ??= createWriteStream(join(app.getPath("logs"), "herogpu-worker.log"), { flags: "a" });
     child.stdout?.pipe(this.#log, { end: false });
     child.stderr?.pipe(this.#log, { end: false });
 
@@ -153,44 +155,50 @@ export class ZeroGpuWorker {
 }
 ```
 
+<Note>
+  Already shipping an app that keeps the worker's state in a `zerogpu` folder under `userData`? Keep that folder name. A new folder means a new device identity, and every model downloads again.
+</Note>
+
 The worker is configured entirely through environment variables:
 
 | Variable | Set to | Why |
 |---|---|---|
-| `ZG_OPERATOR_KEY` | your SDK key | Joins your fleet. Required. |
-| `ZG_ENV` | `production` | Use `staging` or `develop` only if ZeroGPU gave you access. |
-| `ZG_LOCAL_API_PORT` | a free port | The local API, bound to `127.0.0.1`. |
-| `ZG_LOCAL_API_TOKEN` | random, per launch | Only your app can call the local inference routes. |
-| `ZG_MODELS_DIR`, `ZG_DATA_DIR` | under `userData` | Survive app updates. Don't wipe them: a new identity makes the Mac start over as a new device. |
-| `ZG_MAX_CONCURRENCY` | `1` | One inference at a time, gentle on a laptop. |
-| `ZG_LOG_LEVEL` | `warn` | Use `info` while integrating. |
+| `HG_OPERATOR_KEY` | your SDK key | Joins your fleet. Required. |
+| `HG_ENV` | `production` | Use `staging` or `develop` only if herogpu gave you access. |
+| `HG_LOCAL_API_PORT` | a free port | The local API, bound to `127.0.0.1`. |
+| `HG_LOCAL_API_TOKEN` | random, per launch | Only your app can call the local inference routes. |
+| `HG_MODELS_DIR`, `HG_DATA_DIR` | under `userData` | Survive app updates. Don't wipe them: a new identity makes the Mac start over as a new device. |
+| `HG_MAX_CONCURRENCY` | `1` | One inference at a time, gentle on a laptop. |
+| `HG_LOG_LEVEL` | `warn` | Use `info` while integrating. |
+| `HG_APP_ID`, `HG_APP_NAME` | your app's ID from the Edge Operator Portal, and its name | Optional. Attributes the inference the Mac serves to your app. Without an app ID, herogpu uses the app your SDK key belongs to. |
 
 ## Authentication
 
-The worker authenticates with your **SDK key** (`zgpu-sdk-…`) through `ZG_OPERATOR_KEY`. The key only joins devices to your fleet, but it ships inside every copy of your app, so keep it out of source control and inject it at build time.
+The worker authenticates with your **SDK key** (`zgpu-sdk-…`) through `HG_OPERATOR_KEY`. The key only joins devices to your fleet, but it ships inside every copy of your app, so keep it out of source control and inject it at build time.
 
 <Warning>
-  Never ship a ZeroGPU **API key** (`zgpu-api-…`) inside a desktop app. It authorizes paid inference for your whole organization, and anything in an app bundle can be extracted.
+  Never ship a herogpu **API key** (`zgpu-api-…`) inside a desktop app. It authorizes paid inference for your whole organization, and anything in an app bundle can be extracted.
 </Warning>
 
 ## Register device
 
-Registration is automatic. On start, the worker runs a short CPU benchmark (about 5 seconds), creates a random device ID stored in `ZG_DATA_DIR`, registers the Mac with ZeroGPU, downloads and verifies its assigned model, loads it, and opens an outbound connection for tasks. Expect under 30 seconds on first launch and a few seconds afterwards.
+Registration is automatic. On start, the worker runs a short CPU benchmark (about 5 seconds), creates a random device ID stored in `HG_DATA_DIR`, registers the Mac with herogpu, downloads and verifies its assigned model, loads it, and opens an outbound connection for tasks. Expect under 30 seconds on first launch and a few seconds afterwards.
 
-All connections to ZeroGPU are outbound (HTTPS and WSS). The only listener is the local API on `127.0.0.1`.
+All connections to herogpu are outbound (HTTPS and WSS). The only listener is the local API on `127.0.0.1`.
 
 ## Start contributing compute
 
-Create **one** `ZeroGpuWorker` in your main process and start it when the Mac is on power:
+Create **one** `HeroGpuWorker` in your main process and start it when the Mac is on power:
 
 ```js main.mjs
 import { app, powerMonitor } from "electron";
 
-import { ZEROGPU_OPERATOR_KEY } from "./build-config.mjs"; // generated at build time, not committed
-import { ZeroGpuWorker } from "./zerogpu-worker.mjs";
+import { HEROGPU_OPERATOR_KEY } from "./build-config.mjs"; // generated at build time, not committed
+import { HeroGpuWorker } from "./herogpu-worker.mjs";
 
-const worker = new ZeroGpuWorker({
-  operatorKey: ZEROGPU_OPERATOR_KEY,
+const worker = new HeroGpuWorker({
+  operatorKey: HEROGPU_OPERATOR_KEY,
+  appId: "your-app-id", // optional, from My Apps in the Edge Operator Portal
   logLevel: app.isPackaged ? "warn" : "info",
 });
 
@@ -239,15 +247,15 @@ Check status from your main process with `await worker.status()`:
 }
 ```
 
-`ready` turns `true` once a model is loaded and has passed a warm-up inference. `network.completedTasks` counts tasks ZeroGPU sent to this Mac. Use the `onExit` option to show status or restart after a delay; the worker protects itself against crash loops with a cooldown.
+`ready` turns `true` once a model is loaded and has passed a warm-up inference. `network.completedTasks` counts tasks herogpu sent to this Mac. Use the `onExit` option to show status or restart after a delay; the worker protects itself against crash loops with a cooldown.
 
 ## Example integration
 
 1. Start your app with `logLevel: "info"`.
-2. Open the worker log at `~/Library/Logs/<Your App>/zerogpu-worker.log`. A healthy first start looks like this:
+2. Open the worker log at `~/Library/Logs/<Your App>/herogpu-worker.log`. A healthy first start looks like this:
 
    ```text
-   INFO  [main] ZeroGPU Worker starting (env=production, …)
+   INFO  [main] herogpu Worker starting (env=production, …)
    INFO  [register] Registered. …
    INFO  [lifecycle] Device ready: …
    ```
@@ -286,27 +294,31 @@ Build `arm64` and `x64` separately, each after `npm ci --os=darwin --cpu=<arch>`
 Not using Electron? Any app that can ship a Node.js 20+ runtime can run the same entry point as a child process with the same variables:
 
 ```bash
-ZG_OPERATOR_KEY="zgpu-sdk-…" \
-ZG_LOCAL_API_PORT=52817 \
-ZG_LOCAL_API_TOKEN="$(openssl rand -hex 24)" \
-ZG_MODELS_DIR="$HOME/Library/Application Support/YourApp/zerogpu/models" \
-ZG_DATA_DIR="$HOME/Library/Application Support/YourApp/zerogpu/data" \
-node node_modules/@zerogpu/worker/dist/cli.js
+HG_OPERATOR_KEY="zgpu-sdk-…" \
+HG_LOCAL_API_PORT=52817 \
+HG_LOCAL_API_TOKEN="$(openssl rand -hex 24)" \
+HG_MODELS_DIR="$HOME/Library/Application Support/YourApp/herogpu/models" \
+HG_DATA_DIR="$HOME/Library/Application Support/YourApp/herogpu/data" \
+node node_modules/@herogpu/worker/dist/cli.js
 ```
 
 Stop it with `SIGTERM`, allow 5 seconds for it to exit, and make sure it never outlives your app.
 
 Once the device is online, [check that it's eligible and earning](/edge/verify).
 
+## Coming from ZeroGPU
+
+ZeroGPU is now herogpu. Apps built on `@zerogpu/worker` keep working: that package gets every release with the same build as `@herogpu/worker`, and every `HG_` setting is also read under its `ZG_` name. To move to the new names, switch the dependency to `@herogpu/worker`, the fork path to `@herogpu/worker/cli` and the variables to `HG_`, and keep your existing state folder. From 0.6.0 the worker connects to `*.herogpu.com`.
+
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
-| Worker exits immediately with code `1`: `ZG_OPERATOR_KEY … is required` | The key didn't reach the worker's environment. Check the value you pass as `operatorKey`. |
+| Worker exits immediately with code `1`: `HG_OPERATOR_KEY … is required` | The key didn't reach the worker's environment. Check the value you pass as `operatorKey`. |
 | `Registration auth failure (401)`, then `policy says stop` | The key isn't valid for the target environment. Fix the key or `environment` and restart. |
 | `Registration politely refused: <reason>` | Normal: the network is declining this Mac for now. The worker retries by itself. |
 | `status()` shows `ready: false` at first | Still booting. Allow up to ~30 seconds on first launch. |
 | Packaged app: `dlopen` errors or `Could not load the "sharp" module` | Native files are still inside the ASAR archive, or the build is missing binaries for that architecture. See [Packaging and signing](#packaging-and-signing). |
-| Packaged app: `Cannot find module '@zerogpu/worker/cli'` | Your bundler dropped the dependency. Keep `@zerogpu/worker` external and shipped in `node_modules`. |
-| `network.completedTasks` stays at `0` | The Mac is connected, but the network hasn't needed it yet. Keep `ZG_DATA_DIR` persistent. |
-| `npm install` fails with a `404` from another registry | Your `.npmrc` maps `@zerogpu` elsewhere. Use `npm install @zerogpu/worker --@zerogpu:registry=https://registry.npmjs.org`. |
+| Packaged app: `Cannot find module '@herogpu/worker/cli'` | Your bundler dropped the dependency. Keep `@herogpu/worker` external and shipped in `node_modules`. |
+| `network.completedTasks` stays at `0` | The Mac is connected, but the network hasn't needed it yet. Keep `HG_DATA_DIR` persistent. |
+| `npm install` fails with a `404` from another registry | Your `.npmrc` maps `@herogpu` elsewhere. Use `npm install @herogpu/worker --@herogpu:registry=https://registry.npmjs.org`. |

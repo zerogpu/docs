@@ -3,7 +3,7 @@ title: "Text Classification"
 description: "Edge models that map text to labels, IAB taxonomy, and audience signals."
 ---
 
-Text classification models map a passage to predefined labels or categories. ZeroGPU offers IAB taxonomy classifiers tuned for ad tech, a general zero-shot classifier where you supply the candidate labels, and the schema-based GLiNER2.5 models, which classify, extract entities, fill a JSON schema, and make dynamic-label decisions such as intent and routing from the same request. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions) — except `d1.2`, the decision model, which is called on [`POST /v1/systemone`](/api-reference/systemone) and neither chats nor streams.
+Text classification models map a passage to predefined labels or categories. Herogpu offers IAB taxonomy classifiers tuned for ad tech, a general zero-shot classifier where you supply the candidate labels, and the schema-based GLiNER2.5 models, which classify, extract entities, fill a JSON schema, and make dynamic-label decisions such as intent and routing from the same request. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions) — except `d1.2`, the decision model, which is called on [`POST /v1/systemone`](/api-reference/systemone) and neither chats nor streams.
 
 | Model | Input /1M | Output /1M | Max tokens |
 | --- | ---: | ---: | ---: |
@@ -31,7 +31,7 @@ Text classification models map a passage to predefined labels or categories. Zer
 Send the content as `state` and the questions you want answered as a named `questions` map. The [System One reference](/api-reference/systemone) documents the three question types and the shape of each answer.
 
 ```bash System One
-curl https://api.zerogpu.ai/v1/systemone \
+curl https://api.herogpu.com/v1/systemone \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -65,14 +65,14 @@ Each answer comes back under the name you gave its question, alongside a `usage`
 
 ## zlm-v1-iab-classify-edge
 
-> ZeroGPU's IAB classifier maps any text to the industry-standard IAB Content Taxonomy in a single, fast inference call. Each call returns categories across both the 1.0 and 2.2 taxonomies plus matched audience segments, every result scored for confidence. With support for 50+ languages, it classifies multilingual content without a translation step. At 90M parameters on ONNX, it's built for the high-volume, sub-millisecond classification that ad tech and content platforms demand, right at the edge. When you need clean category and audience signals on every request, this is the model — and when you need the full profile, reach for the enriched variant.
+> Herogpu's IAB classifier maps any text to the industry-standard IAB Content Taxonomy in a single, fast inference call. Each call returns categories across both the 1.0 and 2.2 taxonomies plus matched audience segments, every result scored for confidence. With support for 50+ languages, it classifies multilingual content without a translation step. At 90M parameters on ONNX, it's built for the high-volume, sub-millisecond classification that ad tech and content platforms demand, right at the edge. When you need clean category and audience signals on every request, this is the model — and when you need the full profile, reach for the enriched variant.
 
-**References:** [Model docs](https://docs.zerogpu.ai/) • [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
+**References:** [Model docs](https://docs.herogpu.com/) • [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
 
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -82,7 +82,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -123,14 +123,14 @@ Returns IAB `audience` categories plus `content` matches across taxonomy version
 
 ## zlm-v2-iab-classify-edge-enriched
 
-> The enriched variant of ZeroGPU's IAB classifier turns a single inference call into a full content-intelligence profile not just a label, but everything a contextual pipeline needs to act on. Each call returns IAB categories across both the 1.0 and 2.2 taxonomies (down to tier-3), audience and interest segments, topics, keywords, and user-intent classification — all with confidence scores with edge-native, sub-millisecond speeds. With support for 50+ languages, it delivers the same full profile on multilingual content without a translation step. Built for contextual ad targeting, brand-safety scoring, publisher content categorization, and signal pipelines that need full metadata on every request.
+> The enriched variant of herogpu's IAB classifier turns a single inference call into a full content-intelligence profile not just a label, but everything a contextual pipeline needs to act on. Each call returns IAB categories across both the 1.0 and 2.2 taxonomies (down to tier-3), audience and interest segments, topics, keywords, and user-intent classification — all with confidence scores with edge-native, sub-millisecond speeds. With support for 50+ languages, it delivers the same full profile on multilingual content without a translation step. Built for contextual ad targeting, brand-safety scoring, publisher content categorization, and signal pipelines that need full metadata on every request.
 
-**References:** [Model docs](https://docs.zerogpu.ai/) • [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
+**References:** [Model docs](https://docs.herogpu.com/) • [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
 
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -140,7 +140,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -201,14 +201,14 @@ In addition to scored `audience` and `content` categories, the enriched model re
 
 ## zlm-v1-iab-domain-classifier
 
-> ZeroGPU's Domain IAB Classifier maps a raw domain name straight to the IAB Content Taxonomy in a single, fast inference call, returning content categories, topics, keywords, and user-intent signals. Where the page-level IAB classifiers take the full body of an article as input, this model takes only the domain (for example `nytimes.com`), reducing payload size by up to 10x while still surfacing the contextual signals that bidstream enrichment, contextual targeting, and domain-level intelligence pipelines run on. At 149M parameters on ONNX, it's built for the high-volume, sub-millisecond classification that ad tech and content platforms demand, right at the edge.
+> Herogpu's Domain IAB Classifier maps a raw domain name straight to the IAB Content Taxonomy in a single, fast inference call, returning content categories, topics, keywords, and user-intent signals. Where the page-level IAB classifiers take the full body of an article as input, this model takes only the domain (for example `nytimes.com`), reducing payload size by up to 10x while still surfacing the contextual signals that bidstream enrichment, contextual targeting, and domain-level intelligence pipelines run on. At 149M parameters on ONNX, it's built for the high-volume, sub-millisecond classification that ad tech and content platforms demand, right at the edge.
 
-**References:** [Model docs](https://docs.zerogpu.ai/) • [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
+**References:** [Model docs](https://docs.herogpu.com/) • [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
 
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -218,7 +218,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -271,7 +271,7 @@ Returns scored `content` categories across taxonomy versions plus `topics`, `key
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -282,7 +282,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -315,7 +315,7 @@ Returns each candidate label with a probability score.
 
 ## zlm-v1-signal-extract
 
-> ZeroGPU's signal extractor turns unstructured text into structured signals that downstream systems can act on. One inference call returns topics, keywords, intent, and other contextual attributes as structured output, so content enrichment, contextual intelligence, ad targeting, agent routing, recommendation systems, and analytics pipelines all read from the same pass. At 80M parameters it is built for high-volume workloads where a general-purpose LLM is more machinery than the job needs.
+> Herogpu's signal extractor turns unstructured text into structured signals that downstream systems can act on. One inference call returns topics, keywords, intent, and other contextual attributes as structured output, so content enrichment, contextual intelligence, ad targeting, agent routing, recommendation systems, and analytics pipelines all read from the same pass. At 80M parameters it is built for high-volume workloads where a general-purpose LLM is more machinery than the job needs.
 
 **References:** [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
 
@@ -324,7 +324,7 @@ Pass the signal categories you want in `categories`; `max_keywords` caps how man
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -337,7 +337,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -388,7 +388,7 @@ Set `metadata.usecase` to `ner` and pass your own `labels` to extract named enti
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -408,7 +408,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -441,7 +441,7 @@ Set `metadata.usecase` to `json` and define a `schema` of `field::type::descript
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -464,7 +464,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -500,7 +500,7 @@ Set `metadata.usecase` to `classification` and supply a `schema` mapping each ax
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -520,7 +520,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -559,7 +559,7 @@ Set `metadata.usecase` to `ner` and pass your own `labels` to extract named enti
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -579,7 +579,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -612,7 +612,7 @@ Set `metadata.usecase` to `json` and define a `schema` of `field::type::descript
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -635,7 +635,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -671,7 +671,7 @@ Set `metadata.usecase` to `classification` and supply a `schema` mapping each ax
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -691,7 +691,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -730,7 +730,7 @@ Set `metadata.usecase` to `decide` and pass a `labels` map of decision heads to 
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -755,7 +755,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -793,7 +793,7 @@ Set `metadata.usecase` to `classification` and supply a `schema` mapping each ax
 <CodeGroup>
 
 ```bash Responses API
-curl https://api.zerogpu.ai/v1/responses \
+curl https://api.herogpu.com/v1/responses \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
@@ -813,7 +813,7 @@ curl https://api.zerogpu.ai/v1/responses \
 ```
 
 ```bash Chat Completions
-curl https://api.zerogpu.ai/v1/chat/completions \
+curl https://api.herogpu.com/v1/chat/completions \
   -H "content-type: application/json" \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{

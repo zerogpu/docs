@@ -15,15 +15,17 @@ The device has joined the network with your SDK key.
     Construct the SDK with `enableLogs = true`, keep the app in the foreground, and watch logcat:
 
     ```bash
-    adb logcat -s ZeroGpuSdk:* ZeroGpuWebSocket:*
+    adb logcat -s HeroGpuSdk:* HeroGpuWebSocket:* ZeroGpuSdk:* ZeroGpuWebSocket:*
     ```
+
+    Apps still on SDK 0.5.0 or older log under the `ZeroGpu` tags.
 
     The device is connected once you see `WebSocket ready for tasks`.
   </Tab>
   <Tab title="Chrome Extension / Browser / Telegram">
     Turn on console logs (`enableConsoleLogs="true"` on the script tag, or `enableConsoleLogs: true` in `offscreen.js`) and open the console. For a Chrome extension, that's **Inspect views: offscreen.html** on `chrome://extensions`. The SDK logs the device registering, loading a model, and becoming ready.
 
-    On a website, the handle returned by `initZeroGpuSdk` reports `status === "running"`. For an extension, `npx zerogpu doctor` checks the integration itself.
+    On a website, the handle returned by `initHeroGpuSdk` reports `status === "running"`. For an extension, `npx herogpu doctor` checks the integration itself.
   </Tab>
   <Tab title="macOS app">
     ```js
@@ -37,7 +39,7 @@ The device has joined the network with your SDK key.
     zerogpu-edge status
     ```
 
-    The status shows the service registered and serving. The ZeroGPU Edge app shows the same under **Status**. If it doesn't, run `zerogpu-edge doctor`.
+    The status shows the service registered and serving. The herogpu Edge app shows the same under **Status**. If it doesn't, run `zerogpu-edge doctor`.
   </Tab>
   <Tab title="Server / npm">
     ```bash
@@ -48,7 +50,7 @@ The device has joined the network with your SDK key.
   </Tab>
 </Tabs>
 
-Then open **Analytics** in the [Edge Operator Portal](https://edge.zerogpu.ai). The **Device Fleet** map shows devices seen in the last 24 hours, and **Unique Devices** counts them over time.
+Then open **Analytics** in the [Edge Operator Portal](https://edge.herogpu.com). The **Device Fleet** map shows devices seen in the last 24 hours, and **Unique Devices** counts them over time.
 
 ## 2. Eligible for workloads
 
@@ -63,7 +65,7 @@ A connected device receives work when all of these hold:
 | The user hasn't turned resource sharing off | Your opt-out setting |
 
 <Note>
-  A registration that's "politely refused", or a device that sits ready without tasks, is normal. Work follows network demand, and new devices get less work at first. Keep devices running, and keep their stored identity (app data, `ZG_DATA_DIR`, the `/data` volume, or the agent's state folder): a reset device starts over as a newcomer.
+  A registration that's "politely refused", or a device that sits ready without tasks, is normal. Work follows network demand, and new devices get less work at first. Keep devices running, and keep their stored identity (app data, `HG_DATA_DIR`, the `/data` volume, or the agent's state folder): a reset device starts over as a newcomer.
 </Note>
 
 ## 3. Earning

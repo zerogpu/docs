@@ -47,7 +47,7 @@ The service performs all of the following checks at `POST /v1/batches` time
 - `custom_id` non-empty string, unique across the whole batch.
 - `method` is case-insensitive; the upper-cased value must equal `"POST"`.
 - `url` must be exactly `/v1/chat/completions` on every line in the file.
-  Other ZeroGPU sync routes are rejected here.
+  Other herogpu sync routes are rejected here.
 - `body` must be a non-empty object.
 - `body.stream === true` is rejected (streaming is not supported in batch
   mode).
@@ -166,7 +166,7 @@ disjoint.
 | `custom_id` | string | Echo of the `custom_id` you supplied on the input line. |
 | `response` | null | Always `null` on error lines. Mirrors OpenAI's `{id, custom_id, response, error}` discriminator so SDK type-guards work unchanged. |
 | `error.code` | string | OpenAI semantic error code. See the table below. |
-| `error.message` | string | Human-readable description. The original ZeroGPU internal code is preserved as a `[legacy:<old>] ` prefix on this string for forensics. |
+| `error.message` | string | Human-readable description. The original herogpu internal code is preserved as a `[legacy:<old>] ` prefix on this string for forensics. |
 | `error.param` | string \| null | Name of the offending parameter when known. |
 
 Each error line carries an `error.code` (`invalid_request_error`,

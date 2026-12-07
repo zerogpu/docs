@@ -17,12 +17,12 @@ ZeroGPU Edge runs on macOS as a system background service under its own restrict
 | **macOS** | macOS 14 Sonoma or later on Apple silicon; macOS 13.4 or later on Intel. The installer refuses older versions. |
 | **Architecture** | Apple Silicon (arm64) or Intel (x86_64) |
 | **GPU** | Used automatically on Apple Silicon. Intel Macs are supported and get smaller models. |
-| **Credentials** | Your fleet's SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.zerogpu.ai) |
+| **Credentials** | Your fleet's SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.herogpu.com) |
 | **Install rights** | Administrator |
 
 ## Download
 
-From [apps.zerogpu.ai/edge](https://apps.zerogpu.ai/edge?os=macos):
+From [apps.herogpu.com/edge](https://apps.herogpu.com/edge?os=macos):
 
 | File | Use it for |
 |---|---|
@@ -30,7 +30,7 @@ From [apps.zerogpu.ai/edge](https://apps.zerogpu.ai/edge?os=macos):
 | `zerogpu-edge.pkg` | Silent and MDM installs (Jamf, Kandji, and other device-management tools) |
 
 <Note>
-  Both installers are signed with ZeroGPU's Apple Developer ID and notarized by Apple, so they open without a security prompt. To check a download, compare its hash with the `SHA256SUMS` file published alongside it:
+  Both installers are signed with herogpu's Apple Developer ID and notarized by Apple, so they open without a security prompt. To check a download, compare its hash with the `SHA256SUMS` file published alongside it:
 
   ```bash
   shasum -a 256 ZeroGPU.dmg

@@ -1,14 +1,14 @@
 ---
 title: "Chrome Extension"
 icon: "chrome"
-description: "Contribute compute from the browsers running your Chrome extension with the ZeroGPU browser SDK."
+description: "Contribute compute from the browsers running your Chrome extension with the herogpu browser SDK."
 ---
 
 ## Overview
 
-The ZeroGPU browser SDK turns the browsers running your Chrome extension into on-device inference nodes on the ZeroGPU network. It runs in a background offscreen document: it downloads a small model, registers the device, and serves inference tasks locally in a Web Worker.
+The herogpu browser SDK turns the browsers running your Chrome extension into on-device inference nodes on the herogpu network. It runs in a background offscreen document: it downloads a small model, registers the device, and serves inference tasks locally in a Web Worker.
 
-Manifest V3 doesn't allow remotely hosted code, so the SDK is installed from npm and vendored into your extension with the `zerogpu` CLI.
+Manifest V3 doesn't allow remotely hosted code, so the SDK is installed from npm and vendored into your extension with the `herogpu` CLI.
 
 Building a website instead? See [Browser](/edge/sdk/browser). Building a Telegram Mini App? See [Telegram Mini Apps](/edge/sdk/telegram).
 
@@ -16,38 +16,38 @@ Building a website instead? See [Browser](/edge/sdk/browser). Building a Telegra
 
 - A Manifest V3 Chrome extension.
 - Node.js and npm at build time only. Nothing from `node_modules` ships in your extension.
-- An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.zerogpu.ai).
+- An SDK key (`zgpu-sdk-…`) from the [Edge Operator Portal](https://edge.herogpu.com).
 
 ## Download
 
 | Source | |
 |---|---|
-| **npm** | [`@zerogpu/browser-extension-sdk`](https://www.npmjs.com/package/@zerogpu/browser-extension-sdk) |
+| **npm** | [`@herogpu/browser-extension-sdk`](https://www.npmjs.com/package/@herogpu/browser-extension-sdk) |
 | **GitHub** | [github.com/zerogpu](https://github.com/zerogpu) |
 
 ## Installation
 
 ```bash
-npm install @zerogpu/browser-extension-sdk
-npx zerogpu init
+npm install @herogpu/browser-extension-sdk
+npx herogpu init
 ```
 
-`npx zerogpu init` copies the SDK runtime into `vendor/zerogpu/`, creates `offscreen.html`, `offscreen.js`, and `background.js` (it never overwrites your files), and adds what the SDK needs to `manifest.json`: the `offscreen` and `storage` permissions, a CSP entry allowing `'wasm-unsafe-eval'`, a host permission (`<all_urls>`) for model downloads, and an `externally_connectable` entry for the ZeroGPU settings page.
+`npx herogpu init` copies the SDK runtime into `vendor/herogpu/`, creates `offscreen.html`, `offscreen.js`, and `background.js` (it never overwrites your files), and adds what the SDK needs to `manifest.json`: the `offscreen` and `storage` permissions, a CSP entry allowing `'wasm-unsafe-eval'`, a host permission (`<all_urls>`) for model downloads, and an `externally_connectable` entry for the herogpu settings page.
 
 <Warning>
   **Heads up:** this setup adds a broad host permission (`<all_urls>`) to your manifest. The SDK requires it. When people install your extension, Chrome will note that it can access data on all websites. The SDK never reads or changes browsing data.
 </Warning>
 
-Using your own service worker? Merge the generated `background.js` snippet into it, and add `"prebuild": "zerogpu vendor"` to your build scripts.
+Using your own service worker? Merge the generated `background.js` snippet into it, and add `"prebuild": "herogpu vendor"` to your build scripts.
 
 ## Initialization
 
 Open the generated `offscreen.js` and add your SDK key:
 
 ```js offscreen.js
-import { initZeroGpuOffscreen } from "./vendor/zerogpu/zerogpu-offscreen.js";
+import { initHeroGpuOffscreen } from "./vendor/herogpu/herogpu-offscreen.js";
 
-initZeroGpuOffscreen({
+initHeroGpuOffscreen({
   edgeOperatorKey: "zgpu-sdk-your-key",
   enableConsoleLogs: true
 });
@@ -66,25 +66,25 @@ initZeroGpuOffscreen({
 
 ### App ID and app name (optional)
 
-Pass the app ID and name from the [Edge Operator Portal](https://edge.zerogpu.ai) so the inference this browser serves is attributed to your extension. Copy the ID from your app's row on **My Apps**.
+Pass the app ID and name from the [Edge Operator Portal](https://edge.herogpu.com) so the inference this browser serves is attributed to your extension. Copy the ID from your app's row on **My Apps**.
 
 ```js offscreen.js
-initZeroGpuOffscreen({
+initHeroGpuOffscreen({
   edgeOperatorKey: "zgpu-sdk-your-key",
   appId: "your-app-id",     // optional
   appName: "My Extension"   // optional
 });
 ```
 
-Both are optional and need `@zerogpu/browser-extension-sdk` 0.5.1 or later. Leaving them unset never affects registration or inference; ZeroGPU then uses the app your SDK key belongs to.
+Both are optional and need SDK 0.5.1 or later. Leaving them unset never affects registration or inference; herogpu then uses the app your SDK key belongs to.
 
 ## Add the opt-out link
 
-Add this to your settings page, usually in the popup, to allow end users to opt out of ZeroGPU at any time:
+Add this to your settings page, usually in the popup, to allow end users to opt out of herogpu at any time:
 
 ```html popup.html
-<a data-zerogpu-settings>Resource sharing</a>
-<script src="vendor/zerogpu/zerogpu-settings-link.js"></script>
+<a data-herogpu-settings>Resource sharing</a>
+<script src="vendor/herogpu/herogpu-settings-link.js"></script>
 ```
 
 The script fills in the link from your extension's ID at load time, so the same two lines work in an unpacked build and a published one. Style the link to match your UI.
@@ -95,7 +95,7 @@ The SDK authenticates with your **SDK key** (`zgpu-sdk-…`), passed as `edgeOpe
 
 ## Register device
 
-Registration is automatic. When the SDK starts with your SDK key, it checks the device can run a model, downloads one, and connects the device to ZeroGPU. Models are cached, so later starts are faster. To match the device to a model, the SDK shares coarse device information, such as platform, CPU cores, approximate memory, and battery level.
+Registration is automatic. When the SDK starts with your SDK key, it checks the device can run a model, downloads one, and connects the device to herogpu. Models are cached, so later starts are faster. To match the device to a model, the SDK shares coarse device information, such as platform, CPU cores, approximate memory, and battery level.
 
 ## Start contributing compute
 
@@ -108,8 +108,8 @@ Users must be able to turn resource sharing off. New installs are opted in; whil
 Turn it off with the [opt-out link](#add-the-opt-out-link), or control it from your service worker:
 
 ```js
-await ZeroGpuBackground.getZeroGpuConsent();
-await ZeroGpuBackground.setZeroGpuConsent(false); // stops the SDK, stays off
+await HeroGpuBackground.getHeroGpuConsent();
+await HeroGpuBackground.setHeroGpuConsent(false); // stops the SDK, stays off
 ```
 
 If your consent flow requires an explicit yes first, write `false` on install and flip it when the user agrees.
@@ -127,7 +127,7 @@ Before downloading models, the SDK checks memory and storage, and blocks downloa
 Check your setup at any time:
 
 ```bash
-npx zerogpu doctor
+npx herogpu doctor
 ```
 
 To pick up new SDK versions, see [Keep the SDK up to date](#keep-the-sdk-up-to-date).
@@ -136,14 +136,14 @@ Once the device is online, [check that it's eligible and earning](/edge/verify).
 
 ## Keep the SDK up to date
 
-Manifest V3 extensions can't change their code at runtime, so your users get a new SDK version when you publish a new build of your extension. Whenever the SDK version changes, the runtime in `vendor/zerogpu/` must be refreshed with `npx zerogpu vendor`.
+Manifest V3 extensions can't change their code at runtime, so your users get a new SDK version when you publish a new build of your extension. Whenever the SDK version changes, the runtime in `vendor/herogpu/` must be refreshed with `npx herogpu vendor`.
 
 <Steps>
   <Step title="Re-vendor on every build">
     Add a `prebuild` script to `package.json`, so every build copies the installed SDK runtime into your extension:
 
     ```json package.json
-    { "scripts": { "prebuild": "zerogpu vendor" } }
+    { "scripts": { "prebuild": "herogpu vendor" } }
     ```
   </Step>
   <Step title="Let Dependabot open update PRs">
@@ -172,7 +172,7 @@ The version range in `package.json` controls which updates the bot proposes:
 | `"~1.2.0"` | Patch updates only (`1.2.x`) |
 | `"1.2.0"` | Nothing automatic; you bump it yourself |
 
-Prefer to update by hand? Run `npm update @zerogpu/browser-extension-sdk`, then `npx zerogpu vendor` and `npx zerogpu doctor`, and republish. With no build tooling at all, `npx -p @zerogpu/browser-extension-sdk zerogpu vendor` refreshes `vendor/zerogpu/` without adding a dependency.
+Prefer to update by hand? Run `npm update @herogpu/browser-extension-sdk`, then `npx herogpu vendor` and `npx herogpu doctor`, and republish. With no build tooling at all, `npx -p @herogpu/browser-extension-sdk herogpu vendor` refreshes `vendor/herogpu/` without adding a dependency.
 
 ## Chrome Web Store submission
 
@@ -182,13 +182,25 @@ When you submit, paste this justification for the "offscreen" permission:
 The offscreen is used to run an AI inference engine (ZeroGPU SDK) that requires DOM APIs and Web Workers, which are unavailable in the MV3 service worker. A single offscreen document hosts this engine. It renders no UI and does not access web pages or browsing data.
 ```
 
+## Coming from ZeroGPU
+
+ZeroGPU is now herogpu. Extensions built on 0.5.1 keep working unchanged, and you can move to the new names when it suits you:
+
+- `@zerogpu/browser-extension-sdk` gets every release, with the same build as `@herogpu/browser-extension-sdk`, and `npx zerogpu` runs the same CLI as `npx herogpu`.
+- **Your extension keeps its layout.** If it already has `vendor/zerogpu/`, `npx herogpu vendor` updates that folder in place, and your imports keep working. Only a new integration gets `vendor/herogpu/`. `doctor` accepts either.
+- `initZeroGpuOffscreen`, `ZeroGpuBackground`, `data-zerogpu-settings` and the `zerogpu:` messages are the same functions, objects, attributes and messages as their herogpu names.
+- **Opt-outs are kept.** A choice made before the update is honoured, and every change is stored under both names. Change it with `setHeroGpuConsent()` rather than by writing a storage key.
+- Devices keep their ID and downloaded models, and SDK keys are unchanged.
+
+What to check: the SDK now connects to `*.herogpu.com`. The `<all_urls>` host permission already covers it; if you narrowed `host_permissions`, add `https://*.herogpu.com/*`.
+
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
 | Rejected at registration / `401` | The SDK key is wrong or inactive. Check it in the Edge Operator Portal. |
-| `Inference worker unavailable; models run on the main thread` | The vendored worker is missing or stale; run `npx zerogpu vendor`. |
-| CSP error mentioning `'wasm-unsafe-eval'` | Your manifest's CSP must allow `'wasm-unsafe-eval'`. Re-run `npx zerogpu init` or `npx zerogpu doctor`. |
-| Import fails / runtime files missing | Run `npx zerogpu vendor` and confirm `vendor/zerogpu/` exists. |
-| Model download blocked | Allow the model host in your manifest's host permissions; `npx zerogpu doctor` flags this. |
-| Out of date after an update | `npx zerogpu doctor` reports drift; run `npx zerogpu vendor`. |
+| `Inference worker unavailable; models run on the main thread` | The vendored worker is missing or stale; run `npx herogpu vendor`. |
+| CSP error mentioning `'wasm-unsafe-eval'` | Your manifest's CSP must allow `'wasm-unsafe-eval'`. Re-run `npx herogpu init` or `npx herogpu doctor`. |
+| Import fails / runtime files missing | Run `npx herogpu vendor` and confirm `vendor/herogpu/` exists. |
+| Model download blocked | Allow the model host in your manifest's host permissions; `npx herogpu doctor` flags this. |
+| Out of date after an update | `npx herogpu doctor` reports drift; run `npx herogpu vendor`. |

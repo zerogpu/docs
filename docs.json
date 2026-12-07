@@ -1,12 +1,12 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "ZeroGPU",
-  "description": "ZeroGPU is the compute efficiency layer for AI inference. It runs repeatable, high-volume tasks - classification, extraction, PII redaction, moderation, summarization, routing - on specialized small and nano language models across an edge-powered network, faster and cheaper than centralized GPUs, through one OpenAI-compatible API. Edge Providers connect Android, Chrome, Telegram, desktop and server devices to the network and earn from the inference they serve.",
+  "name": "Herogpu",
+  "description": "Herogpu is the compute efficiency layer for AI inference. It runs repeatable, high-volume tasks - classification, extraction, PII redaction, moderation, summarization, routing - on specialized small and nano language models across an edge-powered network, faster and cheaper than centralized GPUs, through one OpenAI-compatible API. Edge Providers connect Android, Chrome, Telegram, desktop and server devices to the network and earn from the inference they serve.",
   "colors": {
-    "primary": "#15803D",
-    "light": "#4ADE80",
-    "dark": "#16A34A"
+    "primary": "#2743D8",
+    "light": "#B060C1",
+    "dark": "#E34B2A"
   },
   "appearance": {
     "default": "light",
@@ -14,19 +14,20 @@
   },
   "background": {
     "color": {
-      "light": "#F1F4F2"
+      "light": "#F6F1E7",
+      "dark": "#161412"
     }
   },
   "fonts": {
     "heading": {
-      "family": "Geist",
-      "weight": 500
+      "family": "Unbounded",
+      "weight": 600
     },
     "body": {
-      "family": "Geist"
+      "family": "Bricolage Grotesque"
     }
   },
-  "favicon": "/assets/favicon.ico",
+  "favicon": "/assets/favicon.svg",
   "contextual": {
     "options": [
       "copy",
@@ -57,13 +58,13 @@
       "autogenerate": true
     },
     "mdx": {
-      "server": "https://api.zerogpu.ai/v1"
+      "server": "https://api.herogpu.com/v1"
     }
   },
   "navigation": {
     "products": [
       {
-        "product": "Developers",
+        "product": "Builders",
         "description": "Inference API, models, SDKs and integrations",
         "icon": "code",
         "tabs": [
@@ -271,7 +272,7 @@
         ]
       },
       {
-        "product": "Edge Providers",
+        "product": "Monetize",
         "description": "Earn from idle device compute",
         "icon": "microchip",
         "groups": [
@@ -318,14 +319,14 @@
     ]
   },
   "logo": {
-    "light": "/assets/zerogpu-docs-logo-light.png",
-    "dark": "/assets/zerogpu-docs-logo-dark.png"
+    "light": "/assets/herogpu-lockup-day.png",
+    "dark": "/assets/herogpu-lockup-night.png"
   },
   "navbar": {
     "links": [
       {
         "label": "",
-        "href": "https://zerogpu.ai",
+        "href": "https://herogpu.com",
         "icon": "globe"
       },
       {
@@ -335,19 +336,19 @@
       },
       {
         "label": "",
-        "href": "https://discord.gg/58XZuxKyq6",
+        "href": "https://discord.gg/Ad5KZvAyky",
         "icon": "discord"
       },
       {
         "label": "",
-        "href": "https://x.com/ZeroGPU_AI",
+        "href": "https://x.com/herogpu",
         "icon": "x-twitter"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Platform",
-      "href": "https://platform.zerogpu.ai/"
+      "href": "https://platform.herogpu.com/"
     }
   },
   "redirects": [
@@ -642,8 +643,14 @@
   ],
   "footer": {
     "socials": {
-      "website": "https://zerogpu.ai",
-      "github": "https://github.com/zerogpu"
+      "website": "https://herogpu.com",
+      "github": "https://github.com/zerogpu",
+      "discord": "https://discord.gg/Ad5KZvAyky",
+      "x": "https://x.com/herogpu",
+      "linkedin": "https://www.linkedin.com/company/herogpu",
+      "youtube": "https://www.youtube.com/@herogpu",
+      "medium": "https://medium.com/@herogpu",
+      "instagram": "https://www.instagram.com/herogpuai"
     }
   }
 }

@@ -1,6 +1,6 @@
 ---
 title: "Ruby"
-description: "Integrate ZeroGPU into your Ruby application."
+description: "Integrate herogpu into your Ruby application."
 icon: "gem"
 ---
 
@@ -11,7 +11,7 @@ require 'net/http'
 require 'uri'
 require 'json'
 
-uri = URI.parse('https://api.zerogpu.ai/v1/responses')
+uri = URI.parse('https://api.herogpu.com/v1/responses')
 http = Net::HTTP.new(uri.host, uri.port)
 http.use_ssl = (uri.scheme == 'https')
 
@@ -41,7 +41,7 @@ puts response.body
 ## Using environment variables
 
 ```ruby
-request['x-api-key'] = ENV['ZEROGPU_API_KEY']
+request['x-api-key'] = ENV['HEROGPU_API_KEY']
 ```
 
 ## Error handling

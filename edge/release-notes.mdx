@@ -1,21 +1,63 @@
 ---
 title: "Release notes"
 icon: "clock-rotate-left"
-description: "New versions of the ZeroGPU Edge agent and SDKs."
+description: "New versions of the herogpu Edge agent and SDKs."
 ---
 
 New releases of the [downloadable agent](/edge/agent) and every [SDK](/edge/platforms#sdk-integrations), newest first.
 
 {/* release-notes:entries — .github/workflows/edge-release-notes.yml adds new entries below this line */}
 
-<Update label="2026-11-13" description="ZeroGPU Edge agent 0.8.0" tags={["Agent"]}>
-  - Bug fixes and improvements.
+<Update label="2026-12-04" description="Browser SDK 0.6.1" tags={["Chrome Extension", "Browser", "Telegram"]}>
+  - **Improved:** more reliable device connections.
 
-  New version of ZeroGPU Edge for Windows, macOS, and Linux. Download it from [apps.zerogpu.ai/edge](https://apps.zerogpu.ai/edge); machines with automatic updates on install it within a day.
+  Websites and Telegram Mini Apps on the loader script get this version automatically. Chrome extensions: `npm install @herogpu/browser-extension-sdk@0.6.1`, then `npx herogpu vendor`.
 </Update>
 
-<Update label="2026-11-10" description="ZeroGPU Edge agent 0.7.5" tags={["Agent"]}>
-  New version of ZeroGPU Edge for Windows, macOS, and Linux. Download it from [apps.zerogpu.ai/edge](https://apps.zerogpu.ai/edge); machines with automatic updates on install it within a day.
+<Update label="2026-12-03" description="Herogpu Edge agent 0.9.0" tags={["Agent"]}>
+  - The app, installers, icons and download page now carry the herogpu name.
+
+  New version of herogpu Edge for Windows, macOS, and Linux. Download it from [apps.herogpu.com/edge](https://apps.herogpu.com/edge); machines with automatic updates on install it within a day.
+</Update>
+
+<Update label="2026-12-03" description="Browser SDK 0.6.0" tags={["Chrome Extension", "Browser", "Telegram"]}>
+  - **New name.** The package is now `@herogpu/browser-extension-sdk`, with `initHeroGpuSdk`, `initHeroGpuOffscreen`, `HeroGpuBackground` and the `npx herogpu` CLI. Every earlier name keeps working, so integrations on 0.5.1 need no changes.
+  - **Check your Content-Security-Policy.** The SDK now connects to `*.herogpu.com`. If your page's `connect-src` lists only `zerogpu.ai` hosts, add `https://*.herogpu.com` and `wss://*.herogpu.com`. Extensions that narrowed their host permissions need `https://*.herogpu.com/*`.
+  - Devices keep their ID, downloaded models and opt-out choice. Extensions keep their `vendor/zerogpu/` folder.
+  - The loader address stays `js-sdk.zerogpu.ai`.
+
+  Websites and Telegram Mini Apps on the loader script get this version automatically. Chrome extensions: `npm install @herogpu/browser-extension-sdk@0.6.0`, then `npx herogpu vendor`.
+</Update>
+
+<Update label="2026-12-03" description="Android SDK 0.6.0" tags={["Android"]}>
+  - **New name.** The SDK is now `com.herogpu:android-sdk`, with `HeroGpuSdk` and `HeroGpuListener`. The Expo wrapper is `@herogpu/expo-android-sdk`.
+  - **No code changes needed to update.** `ai.zerogpu:android-sdk` 0.6.0 keeps the old names working (marked deprecated). Use one of the two in your app, not both.
+  - Devices keep their ID, downloaded models and settings when your app updates.
+  - **Fixed:** release builds that shrink code with R8 could crash on the first model load or lose support for GGUF models.
+
+  ```kotlin
+  implementation("com.herogpu:android-sdk:0.6.0")
+  ```
+</Update>
+
+<Update label="2026-12-03" description="Server / npm worker 0.6.0" tags={["Server / npm"]}>
+  - **New name.** The package is now `@herogpu/worker`, the command is `herogpu-worker`, and settings use `HG_` names such as `HG_OPERATOR_KEY`. The `@zerogpu/worker` package, the `zerogpu-worker` command and `ZG_` settings keep working, so updating needs no configuration changes.
+  - **Check your firewall.** The worker now connects to `*.herogpu.com`. If your firewall allows only `*.zerogpu.ai`, allow `*.herogpu.com` before you update.
+  - **New:** optional `HG_APP_ID` and `HG_APP_NAME` credit the inference a worker serves to your app.
+  - **Improved:** Macs with more than 16 GB of memory keep running several tasks at once during routine macOS memory warnings, instead of dropping to one.
+  - **Fixed:** `npm install` could fail on Linux x64. Install with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install -g @herogpu/worker`.
+
+  Available on [npm](https://www.npmjs.com/package/@herogpu/worker) and [Docker Hub](https://hub.docker.com/r/zerogpu/worker) (the image keeps the `zerogpu/worker` name).
+</Update>
+
+<Update label="2026-11-13" description="Herogpu Edge agent 0.8.0" tags={["Agent"]}>
+  - Bug fixes and improvements.
+
+  New version of herogpu Edge for Windows, macOS, and Linux. Download it from [apps.herogpu.com/edge](https://apps.herogpu.com/edge); machines with automatic updates on install it within a day.
+</Update>
+
+<Update label="2026-11-10" description="Herogpu Edge agent 0.7.5" tags={["Agent"]}>
+  New version of herogpu Edge for Windows, macOS, and Linux. Download it from [apps.herogpu.com/edge](https://apps.herogpu.com/edge); machines with automatic updates on install it within a day.
 </Update>
 
 <Update label="2026-11-10" description="Android SDK 0.5.0" tags={["Android"]}>

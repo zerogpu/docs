@@ -1,13 +1,13 @@
 ---
 title: "Quickstart"
-description: "Register as an Edge Provider, connect your first device with the ZeroGPU Edge agent or an SDK, and start earning."
+description: "Register as an Edge Provider, connect your first device with the herogpu Edge agent or an SDK, and start earning."
 ---
 
-This guide takes you from a new account to a device serving inference on the ZeroGPU edge network.
+This guide takes you from a new account to a device serving inference on the herogpu edge network.
 
 <Steps>
   <Step title="Register your app or fleet">
-    Sign up at the [Edge Operator Portal](https://edge.zerogpu.ai/auth/sign-up), then choose **Add New App** and pick what you're connecting:
+    Sign up at the [Edge Operator Portal](https://edge.herogpu.com/auth/sign-up), then choose **Add New App** and pick what you're connecting:
 
     <Tabs>
       <Tab title="App">
@@ -23,7 +23,7 @@ This guide takes you from a new account to a device serving inference on the Zer
         | **App types** | The platforms you'll integrate: Telegram Mini App, Chrome Extension, Browser, Android. For a macOS desktop (Electron) app, choose **Others** and describe it. |
       </Tab>
       <Tab title="GPU Fleet">
-        For machines you manage with the downloadable agent (PCs, Macs, lab or office computers, servers, cloud VMs), and for servers or containers running `@zerogpu/worker`.
+        For machines you manage with the downloadable agent (PCs, Macs, lab or office computers, servers, cloud VMs), and for servers or containers running `@herogpu/worker`.
 
         | Field | What to enter |
         |---|---|
@@ -39,12 +39,12 @@ This guide takes you from a new account to a device serving inference on the Zer
     Accept the terms and select **Submit for approval**. Your app or fleet shows as **Pending Review** on **My Apps**; review usually takes 24–48 hours. Once it's **Approved**, open it in the portal to copy its **SDK key**.
 
     <Note>
-      The SDK key (`zgpu-sdk-…`) is for Edge Providers: it lets your devices join the network, and ZeroGPU Edge calls it the *operator key*. It is different from the API key (`zgpu-api-…`) used to *call* the ZeroGPU API. Don't mix them up.
+      The SDK key (`zgpu-sdk-…`) is for Edge Providers: it lets your devices join the network, and herogpu Edge calls it the *operator key*. It is different from the API key (`zgpu-api-…`) used to *call* the herogpu API. Don't mix them up.
     </Note>
   </Step>
 
   <Step title="Select your platform">
-    **Downloadable agent**, for machines you manage. Get it from [apps.zerogpu.ai/edge](https://apps.zerogpu.ai/edge).
+    **Downloadable agent**, for machines you manage. Get it from [apps.herogpu.com/edge](https://apps.herogpu.com/edge).
 
     <Columns cols={3}>
       <Card title="Windows" icon="windows" href="/edge/agent/windows" />
@@ -71,7 +71,7 @@ This guide takes you from a new account to a device serving inference on the Zer
       <Tab title="Android">
         ```kotlin build.gradle.kts
         dependencies {
-            implementation("ai.zerogpu:android-sdk:0.5.0")
+            implementation("com.herogpu:android-sdk:0.6.0")
         }
         ```
       </Tab>
@@ -82,8 +82,8 @@ This guide takes you from a new account to a device serving inference on the Zer
       </Tab>
       <Tab title="Chrome extension">
         ```bash
-        npm install @zerogpu/browser-extension-sdk
-        npx zerogpu init
+        npm install @herogpu/browser-extension-sdk
+        npx herogpu init
         ```
       </Tab>
       <Tab title="Telegram Mini Apps">
@@ -93,18 +93,20 @@ This guide takes you from a new account to a device serving inference on the Zer
       </Tab>
       <Tab title="macOS desktop app">
         ```bash
-        npm install @zerogpu/worker
+        npm install @herogpu/worker
         ```
       </Tab>
       <Tab title="Server">
         ```bash
         docker pull zerogpu/worker
         # or
-        npm install -g @zerogpu/worker
+        npm install -g @herogpu/worker
         ```
+
+        On Linux x64, install the npm package with `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install -g @herogpu/worker`. Otherwise the install fails on a CUDA download the worker doesn't use.
       </Tab>
       <Tab title="Agent">
-        Download the installer for each machine from [apps.zerogpu.ai/edge](https://apps.zerogpu.ai/edge):
+        Download the installer for each machine from [apps.herogpu.com/edge](https://apps.herogpu.com/edge):
 
         | OS | Guided install | Managed / silent install |
         |---|---|---|
@@ -121,9 +123,9 @@ This guide takes you from a new account to a device serving inference on the Zer
     <Tabs>
       <Tab title="Android">
         ```kotlin
-        val sdk = ZeroGpuSdk(
+        val sdk = HeroGpuSdk(
             context = applicationContext,
-            operatorKey = BuildConfig.ZEROGPU_OPERATOR_KEY, // "zgpu-sdk-…"
+            operatorKey = BuildConfig.HEROGPU_OPERATOR_KEY, // "zgpu-sdk-…"
         )
         ```
       </Tab>
@@ -138,21 +140,21 @@ This guide takes you from a new account to a device serving inference on the Zer
       </Tab>
       <Tab title="Chrome extension">
         ```js offscreen.js
-        import { initZeroGpuOffscreen } from "./vendor/zerogpu/zerogpu-offscreen.js";
+        import { initHeroGpuOffscreen } from "./vendor/herogpu/herogpu-offscreen.js";
 
-        initZeroGpuOffscreen({ edgeOperatorKey: "zgpu-sdk-your-key" });
+        initHeroGpuOffscreen({ edgeOperatorKey: "zgpu-sdk-your-key" });
         ```
       </Tab>
       <Tab title="macOS desktop app">
         ```js
-        const worker = new ZeroGpuWorker({ operatorKey: ZEROGPU_OPERATOR_KEY });
+        const worker = new HeroGpuWorker({ operatorKey: HEROGPU_OPERATOR_KEY });
         ```
       </Tab>
       <Tab title="Server">
         ```bash
-        docker run -d -e ZG_OPERATOR_KEY_FILE=/run/secrets/zg_key \
-          -v /path/to/zg_key:/run/secrets/zg_key:ro \
-          -v zg-models:/models -v zg-state:/data zerogpu/worker
+        docker run -d -e HG_OPERATOR_KEY_FILE=/run/secrets/hg_key \
+          -v /path/to/hg_key:/run/secrets/hg_key:ro \
+          -v hg-models:/models -v hg-state:/data zerogpu/worker
         ```
       </Tab>
       <Tab title="Agent">
@@ -175,13 +177,13 @@ This guide takes you from a new account to a device serving inference on the Zer
     - **Android and macOS desktop apps:** call `start()`.
     - **Browsers, Telegram Mini Apps, and Chrome extensions:** the SDK starts as soon as it's initialized with your key.
     - **Server:** the worker starts with the container or process.
-    - **Agent:** ZeroGPU Edge starts as a background service and starts again at every boot.
+    - **Agent:** herogpu Edge starts as a background service and starts again at every boot.
 
     From then on the device serves inference tasks from the network. You never feed it tasks or poll it.
   </Step>
 
   <Step title="Confirm the device is online and earning">
-    Check **My Apps** and **Analytics** in the [Edge Operator Portal](https://edge.zerogpu.ai). Apps and fleets serving traffic show as **Active/Earning**. [Verify devices](/edge/verify) covers every platform's checks, and [Earnings and payouts](/edge/earnings) explains what you're paid.
+    Check **My Apps** and **Analytics** in the [Edge Operator Portal](https://edge.herogpu.com). Apps and fleets serving traffic show as **Active/Earning**. [Verify devices](/edge/verify) covers every platform's checks, and [Earnings and payouts](/edge/earnings) explains what you're paid.
 
     A connected device only receives work when the network needs it, so it may sit ready for a while before its first task.
   </Step>

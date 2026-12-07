@@ -1,13 +1,13 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "ZeroGPU API",
+    "title": "Herogpu API",
     "version": "1.0",
-    "description": "REST API for ZeroGPU model inference: `POST /v1/responses` and `POST /v1/chat/completions` (model-dependent).\nAuthenticate every request with the `x-api-key` header or, OpenAI-compatible, `Authorization: Bearer <key>`. The `x-project-id` header is optional.\nDocumentation: https://docs.zerogpu.ai\n\n**Per-model playgrounds** are listed on [Model playgrounds](/api-reference/models) with request examples for each model's use cases.\nThese endpoint pages show a generic shape only."
+    "description": "REST API for herogpu model inference: `POST /v1/responses` and `POST /v1/chat/completions` (model-dependent).\nAuthenticate every request with the `x-api-key` header or, OpenAI-compatible, `Authorization: Bearer <key>`. The `x-project-id` header is optional.\nDocumentation: https://docs.herogpu.com\n\n**Per-model playgrounds** are listed on [Model playgrounds](/api-reference/models) with request examples for each model's use cases.\nThese endpoint pages show a generic shape only."
   },
   "servers": [
     {
-      "url": "https://api.zerogpu.ai/v1",
+      "url": "https://api.herogpu.com/v1",
       "description": "Production"
     }
   ],
@@ -625,7 +625,7 @@
               },
               "example": {
                 "model": "all-minilm-l6-v2",
-                "input": "ZeroGPU runs high-volume inference tasks on small models at the edge."
+                "input": "herogpu runs high-volume inference tasks on small models at the edge."
               }
             }
           }
@@ -1018,12 +1018,12 @@
         "type": "apiKey",
         "in": "header",
         "name": "x-api-key",
-        "description": "Your ZeroGPU API key. Create one in the dashboard under API keys. Send it on every request."
+        "description": "Your herogpu API key. Create one in the dashboard under API keys. Send it on every request."
       },
       "BearerAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "OpenAI-compatible: send your ZeroGPU API key as `Authorization: Bearer <key>`."
+        "description": "OpenAI-compatible: send your herogpu API key as `Authorization: Bearer <key>`."
       }
     },
     "schemas": {
