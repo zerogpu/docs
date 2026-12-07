@@ -112,8 +112,8 @@ These nine herogpu models are in the registry. Prices are USD per 1M tokens, and
 
 | Model string | Context | Max output | Input | Output | Reasoning |
 |---|---:|---:|---:|---:|---|
-| `zerogpu/deepseek-v4.1-flash` | 1,048,576 | 65,536 | $0.30 | $1.20 | Toggle (off by default), effort |
-| `zerogpu/glm-5.3-flash` | 1,048,576 | 32,768 | $0.10 | $0.35 | Effort, always on |
+| `zerogpu/deepseek-v4.1-flash` | 1,048,576 | 65,536 | $0.10 | $0.50 | Toggle (off by default), effort |
+| `zerogpu/glm-5.3-flash` | 1,048,576 | 32,768 | $0.10 | $0.30 | Effort, always on |
 | `zerogpu/gpt-4.1-mini` | 1,047,576 | 32,768 | $0.40 | $1.60 | No |
 | `zerogpu/gpt-5.4-nano` | 400,000 | 128,000 | $0.20 | $1.25 | Effort |
 | `zerogpu/gpt-5.6-luna` | 272,000 | 128,000 | $0.20 | $1.20 | Effort |
@@ -193,8 +193,6 @@ Herogpu serves more chat models than models.dev lists. To use one, give Mastra t
 | `gpt-6-luna` | 272,000 | 128,000 | $0.10 | $0.50 | Yes | Text and image input, adjustable reasoning. |
 | `gpt-oss-20b` | 131,072 | not listed | $0.02 | $0.10 | Yes | Lighter, cheaper sibling of `gpt-oss-120b`; always reasons. |
 | `llama-3.2-3b-instruct-fast` | 131,072 | 8,192 | $0.05 | $0.30 | No | Low-cost summarization. |
-| `LFM2.5-1.2B-Instruct` | 32,768 | 8,192 | $0.02 | $0.05 | No | Edge chat model. |
-| `LFM2.5-1.2B-Thinking` | 32,768 | 8,192 | $0.02 | $0.05 | No | Edge reasoning model. |
 
 | Field | Required | Default | Description |
 |---|---|---|---|
@@ -217,7 +215,7 @@ export const summarizer = new Agent({
   id: 'summarizer',
   name: 'Summarizer',
   instructions: 'Summarize the text in two sentences.',
-  model: zerogpu('LFM2.5-1.2B-Instruct'),
+  model: zerogpu('llama-3.2-3b-instruct-fast'),
 });
 
 const result = await summarizer.generate(
@@ -230,7 +228,7 @@ console.log(result.text);
 Trail Shop's spring sale runs Monday through Sunday, with 20% off tents, packs, and boots. Members also get free shipping on every order.
 ```
 
-Response: the agent calls `LFM2.5-1.2B-Instruct` at herogpu's rates. Give the Llama 3.2 and LFM2.5 models agents without tools: they're built for fast chat and summarization and reject tool definitions. Prices are from the [model catalog](/docs/model-catalog) in November 2026. When models.dev adds one of these models, switch back to the plain `zerogpu/<model-id>` string.
+Response: the agent calls `llama-3.2-3b-instruct-fast` at herogpu's rates. Give the Llama 3.2 model agents without tools: it's built for fast chat and summarization and rejects tool definitions. Prices are from the [model catalog](/docs/model-catalog) in November 2026. When models.dev adds one of these models, switch back to the plain `zerogpu/<model-id>` string.
 
 ### `agent.generate()`
 
@@ -659,7 +657,7 @@ const reply = intent.object.intent === 'gear'
 
 **A fallback chain on one key.** List two or three herogpu models in a [fallback array](#model-fallbacks). They share `ZEROGPU_API_KEY` and the same tool definitions, so a failover changes nothing for your tools or your billing setup.
 
-**Price a run before you scale it.** Multiply `result.totalUsage` by the per-1M prices in the [model table](#how-mastra-finds-herogpu). A tool-calling turn that sends about 6,000 input tokens and gets 200 back on DeepSeek V4.1 Flash costs about `6,000 x $0.30/1M + 200 x $1.20/1M = $0.0020`, which is why the cookbook's two answers together cost well under a cent.
+**Price a run before you scale it.** Multiply `result.totalUsage` by the per-1M prices in the [model table](#how-mastra-finds-herogpu). A tool-calling turn that sends about 6,000 input tokens and gets 200 back on DeepSeek V4.1 Flash costs about `6,000 x $0.10/1M + 200 x $0.50/1M = $0.0007`, which is why the cookbook's two answers together cost well under a cent.
 
 ### At a glance
 
@@ -696,9 +694,9 @@ const reply = intent.object.intent === 'gear'
 
 **The agent answers without calling its tools, or recommends products the tool didn't return.** Say in the instructions which tool to call and when, and to recommend only what the tools return. Model choice matters too: in our tests DeepSeek V4.1 Flash called both tools on every run. If the agent stops right after a tool call with no answer, raise `maxSteps`.
 
-**`model not found` for a model that isn't in the registry.** The router only knows the nine listed models. For others, use the [`providerId` and `modelId` form with `url`](#unlisted-herogpu-models), and send the exact, case-sensitive ID, such as `LFM2.5-1.2B-Instruct`.
+**`model not found` for a model that isn't in the registry.** The router only knows the nine listed models. For others, use the [`providerId` and `modelId` form with `url`](#unlisted-herogpu-models), and send the exact, case-sensitive ID, such as `gemma-4-31b-it`.
 
-**An LFM2.5 or Llama 3.2 agent fails as soon as it has tools.** These models don't accept tool definitions. Give them agents without `tools`, and keep tool-calling agents on a registry model.
+**A Llama 3.2 agent fails as soon as it has tools.** This model doesn't accept tool definitions. Give it agents without `tools`, and keep tool-calling agents on a registry model.
 
 **Production doesn't see a model that development does.** Development refreshes the registry from models.dev every hour, while production uses the registry bundled with your installed `@mastra/core`. Upgrade `@mastra/core`, or set `MASTRA_AUTO_REFRESH_PROVIDERS=true` in production.
 
