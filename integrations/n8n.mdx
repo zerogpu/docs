@@ -277,7 +277,7 @@ The node runs once per input item and returns one item per input. Every snippet 
 
 #### Generate Speech
 
-Turns English text into spoken audio in a built-in voice, or in a voice cloned from a short clip. Calls `POST /v1/audio/speech`. Default model: `chatterbox-nano`. Models in the list: `chatterbox-nano` (\$0.01 per minute, rounded up to the whole minute with a one-minute minimum) and `chatterbox` (\$0.015 per minute, billed to the second).
+Turns English text into spoken audio in a built-in voice, or in a voice cloned from a short clip. Calls `POST /v1/audio/speech`. Default model: `chatterbox-nano`. Models in the list: `chatterbox-nano` (\$0.01 per minute) and `chatterbox` (\$0.015 per minute), both billed to the second.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -306,7 +306,7 @@ Response: the audio is in the `data` binary field as `speech.mp3` (open the node
 
 #### Transcribe Audio
 
-Turns speech in an audio file into text. Calls `POST /v1/audio/transcriptions`. Default model: `whisper-tiny` (\$0.02 per minute, rounded up to the whole minute with a one-minute minimum).
+Turns speech in an audio file into text. Calls `POST /v1/audio/transcriptions`. Default model: `whisper-tiny` (\$0.02 per minute, billed to the second).
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -736,7 +736,7 @@ Response: each time the agent calls `Redact_PII`, the tool returns the same `tex
 
 **Match your embeddings end to end.** Pick one embedding model and use it on every vector store node that touches the same index, both the one that inserts and the one that searches. Chunk documents to fit the model (256 tokens for `all-minilm-l6-v2`), create external indexes with 384 dimensions, and give the retrieval tool a description that lists what the documents cover, so the agent knows when to search.
 
-**Voice in, voice out.** Chain **Transcribe Audio** on an incoming voicemail, an AI Agent on the transcript, and **Generate Speech** on the agent's reply. Audio is billed per minute with a one-minute minimum on `whisper-tiny` and `chatterbox-nano`, so a short voicemail and reply cost about three cents (\$0.02 to transcribe and \$0.01 to speak), and the text steps in between add a fraction of a cent.
+**Voice in, voice out.** Chain **Transcribe Audio** on an incoming voicemail, an AI Agent on the transcript, and **Generate Speech** on the agent's reply. Audio is billed per second, so a 20-second voicemail costs about \$0.007 to transcribe, a short spoken reply well under a cent, and the text steps in between a fraction of a cent.
 
 **Warm up before a demo, and retry in production.** A model that has sat idle can take about 30 seconds to answer its first call. Run the workflow once a few minutes before a live demo, and turn on **Retry On Fail** on ZeroGPU nodes and tools so a `Model is not loaded` or `Upstream inference failed` error retries instead of stopping the run.
 

@@ -123,6 +123,11 @@
                       "api-reference/models/gpt-5-6-luna",
                       "api-reference/models/gpt-6-luna",
                       "api-reference/models/gpt-4-1-mini",
+                      "api-reference/models/deberta-v3-small",
+                      "api-reference/models/gliner2-5-base-v1",
+                      "api-reference/models/gliner2-5-multi-v1",
+                      "api-reference/models/gliner2-5-decide-v1",
+                      "api-reference/models/d1-2",
                       "api-reference/models/llama-3-1-8b-instruct-fast",
                       "api-reference/models/llama-3-2-3b-instruct-fast",
                       "api-reference/models/llama-guard-4-12b",
@@ -348,6 +353,10 @@
     }
   },
   "redirects": [
+    {
+      "source": "/api-reference/models/d1-1",
+      "destination": "/api-reference/models/d1-2"
+    },
     {
       "source": "/docs/edge-providers",
       "destination": "/edge"
@@ -630,26 +639,6 @@
     },
     {
       "source": "/api-reference/models/zlm-v1-multi-iab-classify",
-      "destination": "/docs/text-classification"
-    },
-    {
-      "source": "/api-reference/models/d1-1",
-      "destination": "/docs/text-classification"
-    },
-    {
-      "source": "/api-reference/models/deberta-v3-small",
-      "destination": "/docs/text-classification"
-    },
-    {
-      "source": "/api-reference/models/gliner2-5-base-v1",
-      "destination": "/docs/text-classification"
-    },
-    {
-      "source": "/api-reference/models/gliner2-5-multi-v1",
-      "destination": "/docs/text-classification"
-    },
-    {
-      "source": "/api-reference/models/gliner2-5-decide-v1",
       "destination": "/docs/text-classification"
     },
     {
