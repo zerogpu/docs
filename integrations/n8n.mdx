@@ -191,8 +191,8 @@ An AI Agent sends its tools with every request, so it needs a model that accepts
 
 | Model | Input | Output | Works with agent tools |
 |---|---:|---:|---|
-| `deepseek-v4.1-flash` | \$0.30 | \$1.20 | Yes. The default, used in all three cookbooks. |
-| `glm-5.3-flash` | \$0.10 | \$0.35 | Yes |
+| `deepseek-v4.1-flash` | \$0.10 | \$0.50 | Yes. The default, used in all three cookbooks. |
+| `glm-5.3-flash` | \$0.10 | \$0.30 | Yes |
 | `gpt-4.1-mini` | \$0.40 | \$1.60 | Yes |
 | `gpt-5.4-nano` | \$0.20 | \$1.25 | Yes |
 | `gpt-5.6-luna` | \$0.20 | \$1.20 | Yes |
@@ -203,7 +203,6 @@ An AI Agent sends its tools with every request, so it needs a model that accepts
 | `qwen3.6-35b-a3b` | \$0.20 | \$1.50 | Yes |
 | `gpt-oss-20b` | \$0.02 | \$0.10 | No. Use it in a Basic LLM Chain. |
 | `llama-3.2-3b-instruct-fast` | \$0.05 | \$0.30 | No. Use it in a Basic LLM Chain. |
-| `LFM2.5-1.2B-Instruct`, `LFM2.5-1.2B-Thinking` | \$0.02 | \$0.05 | No. Use them in a Basic LLM Chain. |
 
 The list is live, so it can also include models that aren't in this table, such as pinned snapshots. A model that can't call tools stops an agent with `Tool calling is not supported for model`. Models the catalog marks that way are labelled **(no tool calling)** in the list.
 
@@ -225,7 +224,7 @@ This agent runs on GPT-6 Luna with a low reasoning effort and a cap on reply len
 }
 ```
 
-Response: the agent's reply appears in the chat, and the agent node outputs it as `output`. The **Logs** panel shows each ZeroGPU Chat Model call with its duration and token counts, which is everything you need to price a run. In the [ShopBot cookbook](/cookbook/n8n-shopbot-order-support), a three-message conversation used about 2,800 input and 250 output tokens on DeepSeek V4.1 Flash, about \$0.0012.
+Response: the agent's reply appears in the chat, and the agent node outputs it as `output`. The **Logs** panel shows each ZeroGPU Chat Model call with its duration and token counts, which is everything you need to price a run. In the [ShopBot cookbook](/cookbook/n8n-shopbot-order-support), a three-message conversation used about 2,800 input and 250 output tokens on DeepSeek V4.1 Flash, about \$0.0004.
 
 ### ZeroGPU Embeddings
 
@@ -407,7 +406,7 @@ Response: the chosen label per category under `classification`. Labels come back
 
 #### Classify Domain
 
-Maps a bare domain name to IAB categories, topics, keywords, and intent, with no page fetch. Calls `POST /v1/chat/completions`. Default model: `zlm-v1-iab-domain-classifier` (\$0.02 input, \$0.05 output per 1M tokens).
+Maps a bare domain name to IAB categories, topics, keywords, and intent, with no page fetch. Calls `POST /v1/chat/completions`. Default model: `zlm-v1-iab-domain-classifier` (\$0.02 per 1M input tokens; output is not billed).
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -439,7 +438,7 @@ Response: scored `content` categories in the IAB 1.0 and 2.2 taxonomies, plus `t
 
 #### Classify IAB Category
 
-Maps text to IAB content and audience categories. Calls `POST /v1/chat/completions`. Default model: `zlm-v1-iab-classify-edge` (\$0.02 input, \$0.05 output per 1M tokens). Models in the list: `zlm-v1-iab-classify-edge` and `zlm-v2-iab-classify-edge-enriched` (\$0.05 input, \$0.15 output), which adds IAB IDs and tiers, topics, keywords, and intent.
+Maps text to IAB content and audience categories. Calls `POST /v1/chat/completions`. Default model: `zlm-v1-iab-classify-edge` (\$0.04 per 1M input tokens; output is not billed). Models in the list: `zlm-v1-iab-classify-edge` and `zlm-v2-iab-classify-edge-enriched` (\$0.05 input, \$0.15 output), which adds IAB IDs and tiers, topics, keywords, and intent.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|
@@ -626,7 +625,7 @@ Response: the redacted text under `text`, and what was found under `entities`. A
 
 #### Moderate Text
 
-Checks text for harassment, hate, violence, self-harm, sexual content, and illicit content. Calls `POST /v1/moderations`. Default model: `zlm-v1-moderation-edge` (\$0.10 input, \$0.15 output per 1M tokens). Models in the list: `zlm-v1-moderation-edge` and `llama-guard-4-12b`.
+Checks text for harassment, hate, violence, self-harm, sexual content, and illicit content. Calls `POST /v1/moderations`. Default model: `zlm-v1-moderation-edge` (\$0.04 per 1M input tokens; output is not billed). Models in the list: `zlm-v1-moderation-edge` and `llama-guard-4-12b`.
 
 | Parameter | Required | Default | Description |
 |---|---|---|---|

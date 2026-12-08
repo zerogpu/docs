@@ -58,11 +58,11 @@ Herogpu is a distributed inference network that routes AI workloads to idle comp
 
 | Task | Recommended Models | Cost | Speed |
 |------|-------------------|------|-------|
-| **Text Generation** | `gpt-6-luna`, `glm-5.3-flash`, `deepseek-v4.1-flash` | $0.10–$0.30/1M input | Fast |
+| **Text Generation** | `gpt-6-luna`, `glm-5.3-flash`, `deepseek-v4.1-flash` | $0.10/1M input | Fast |
 | **Classification** | `deberta-v3-small`, `gliner2.5-base-v1`, `zlm-v1-iab-classify-edge` | $0.01–$0.05/1M input | Very fast |
 | **Extraction** | `gliner2.5-base-v1`, `gliner2.5-multi-v1` | $0.02–$0.05/1M input | Very fast |
 | **Routing/Decisions** | `d1.2` (System One endpoint) | $0.04/1M input | Fastest |
-| **Moderation** | `zlm-v1-moderation-edge` | $0.10/1M input | Very fast |
+| **Moderation** | `zlm-v1-moderation-edge` | $0.04/1M input | Very fast |
 | **Embeddings** | `all-minilm-l6-v2`, `bge-small-en-v1.5` | $0.004/1M input | Very fast |
 | **Speech-to-Text** | `whisper-tiny` | $0.02/min audio | Fast |
 | **Text-to-Speech** | `chatterbox-nano`, `chatterbox` | $0.01–$0.015/min output | Fast |

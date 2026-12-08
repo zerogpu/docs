@@ -50,7 +50,7 @@
                 "summary": {
                   "summary": "Summarization request",
                   "value": {
-                    "model": "LFM2.5-1.2B-Instruct",
+                    "model": "llama-3.2-3b-instruct-fast",
                     "messages": [
                       {
                         "role": "user",
@@ -138,7 +138,7 @@
                 "basic": {
                   "summary": "Basic responses request",
                   "value": {
-                    "model": "LFM2.5-1.2B-Instruct",
+                    "model": "llama-3.2-3b-instruct-fast",
                     "instructions": "You are a concise assistant.",
                     "input": "Summarize the following article: ..."
                   }
@@ -850,7 +850,7 @@
     },
     "headers": {
       "ZcUsage": {
-        "description": "Usage report settled with ZeroClick, present on `200` responses. Encodes\nthe actual usage metered against the request's ZeroClick service slug\n(the kebab-cased model id served, e.g. `lfm2-5-1-2b-instruct`; for a retired\nid, its successor's): `input_tokens`\nand `output_tokens` for chat completions, responses and moderations,\n`input_tokens` only for embeddings, and `audio_seconds` for the audio\nendpoints.\n",
+        "description": "Usage report settled with ZeroClick, present on `200` responses. Encodes\nthe actual usage metered against the request's ZeroClick service slug\n(the kebab-cased model id served, e.g. `llama-3-2-3b-instruct-fast`; for a retired\nid, its successor's): `input_tokens`\nand `output_tokens` for chat completions, responses and moderations,\n`input_tokens` only for embeddings, and `audio_seconds` for the audio\nendpoints.\n",
         "schema": {
           "type": "string"
         }
@@ -939,7 +939,7 @@
             },
             "example": {
               "error": {
-                "message": "Input exceeds max_tokens (4096) for model: LFM2.5-1.2B-Instruct",
+                "message": "Input exceeds max_tokens (131072) for model: llama-3.2-3b-instruct-fast",
                 "type": "invalid_request_error",
                 "param": "messages",
                 "code": "context_length_exceeded"
@@ -998,7 +998,7 @@
             },
             "example": {
               "error": {
-                "message": "Rate limit reached for LFM2.5-1.2B-Instruct in organization org_123 on requests per min (RPM): Limit 60, Used 60, Requested 1. Please try again in 1s.",
+                "message": "Rate limit reached for llama-3.2-3b-instruct-fast in organization org_123 on requests per min (RPM): Limit 60, Used 60, Requested 1. Please try again in 1s.",
                 "type": "rate_limit_error",
                 "param": null,
                 "code": "requests_per_minute_exceeded"
@@ -1079,10 +1079,8 @@
           "model": {
             "type": "string",
             "description": "Model id; routes the request via model metadata. Kebab-cased into a ZeroClick service slug for metering. The same models are served on `/zeroclick/v1/chat/completions` and `/zeroclick/v1/responses`; embedding, moderation and audio models are routable only on their own endpoints. A retired id (`deepseek-v4-flash`, `glm-5.2`, `gliner2-base-v1`) is still accepted, and is served and metered as its successor.",
-            "example": "LFM2.5-1.2B-Instruct",
+            "example": "llama-3.2-3b-instruct-fast",
             "enum": [
-              "LFM2.5-1.2B-Instruct",
-              "LFM2.5-1.2B-Thinking",
               "qwen3.6-35b-a3b",
               "qwen3-30b-a3b-fp8",
               "deepseek-v4.1-flash",
@@ -1237,11 +1235,9 @@
         "properties": {
           "model": {
             "type": "string",
-            "example": "LFM2.5-1.2B-Instruct",
+            "example": "llama-3.2-3b-instruct-fast",
             "description": "Model id; routes the request via model metadata. Kebab-cased into a ZeroClick service slug for metering. The same models are served on `/zeroclick/v1/chat/completions` and `/zeroclick/v1/responses`; embedding, moderation and audio models are routable only on their own endpoints. A retired id (`deepseek-v4-flash`, `glm-5.2`, `gliner2-base-v1`) is still accepted, and is served and metered as its successor.",
             "enum": [
-              "LFM2.5-1.2B-Instruct",
-              "LFM2.5-1.2B-Thinking",
               "qwen3.6-35b-a3b",
               "qwen3-30b-a3b-fp8",
               "deepseek-v4.1-flash",
