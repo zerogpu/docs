@@ -113,7 +113,7 @@
         ],
         "operationId": "zeroclickCreateResponse",
         "summary": "Create a response (ZeroClick-authenticated)",
-        "description": "OpenAI-style Responses endpoint, authenticated by verifying the\n`zc-signature` HMAC over the raw request bytes. The request is routed by\n`model` using model metadata, and the same orchestration as\n`/v1/responses` runs behind it.\n\nOn success, actual token usage is settled with ZeroClick and reported\nvia the `zc-usage` response header.\n",
+        "description": "OpenAI-style Responses endpoint, authenticated by verifying the\n`zc-signature` HMAC over the raw request bytes. The request is routed by\n`model` using model metadata, and the same orchestration as\n`/v1/responses` runs behind it.\n\nOn success, actual token usage is settled with ZeroClick and reported\nvia the `zc-usage` response header.\n\nTargeted inference: the optional `x-edge-operator-id`, `x-device-id`, `x-geo` and\n`x-ip-address` headers restrict the request to matching edge devices. Every\nheader sent applies (they are combined with AND). Country and IP targeting never\nfall back to the cloud. A targeted request is charged the orchestration fee.\nRequests without these headers are unchanged.\n",
         "security": [
           {
             "ZeroClickSignature": []
@@ -125,6 +125,18 @@
           },
           {
             "$ref": "#/components/parameters/ZcAgentId"
+          },
+          {
+            "$ref": "#/components/parameters/XEdgeOperatorId"
+          },
+          {
+            "$ref": "#/components/parameters/XDeviceId"
+          },
+          {
+            "$ref": "#/components/parameters/XGeo"
+          },
+          {
+            "$ref": "#/components/parameters/XIpAddress"
           }
         ],
         "requestBody": {
@@ -170,13 +182,19 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/ResponsesBadRequest"
+            "$ref": "#/components/responses/ResponsesTargetingBadRequest"
           },
           "401": {
             "$ref": "#/components/responses/ZeroClickUnauthorized"
           },
           "402": {
             "$ref": "#/components/responses/PaymentRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResponsesTargetingForbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/ResponsesNoTargetedDevice"
           },
           "420": {
             "$ref": "#/components/responses/ResponsesContextLengthExceeded"
@@ -846,6 +864,47 @@
           "type": "string",
           "example": "agt_1"
         }
+      },
+      "XEdgeOperatorId": {
+        "name": "x-edge-operator-id",
+        "in": "header",
+        "required": false,
+        "description": "Targeted inference: run only on devices that belong to this edge operator. A lowercase id (letters, digits and hyphens, up to 64 characters). Cannot be combined with `x-device-id`. Requires the ZeroClick account's targeted-inference entitlement with this header granted; without it the header is ignored.",
+        "schema": {
+          "type": "string",
+          "example": "be15d161-1d4f-4b33-93e1-ce4228508e56"
+        }
+      },
+      "XDeviceId": {
+        "name": "x-device-id",
+        "in": "header",
+        "required": false,
+        "description": "Targeted inference: run only on this device. Cannot be combined with `x-edge-operator-id`; next to `x-geo` or `x-ip-address` it must also satisfy them. Requires the ZeroClick account's targeted-inference entitlement with this header granted; without it the header is ignored.",
+        "schema": {
+          "type": "string",
+          "example": "b2f4dc1a-0000-4000-8000-000000007a5a"
+        }
+      },
+      "XGeo": {
+        "name": "x-geo",
+        "in": "header",
+        "required": false,
+        "description": "Targeted inference: run only on devices connected from this country. An ISO 3166-1 alpha-2 code, case-insensitive (`us` is read as `US`). A malformed value is a 400; sending it without the country-targeting entitlement is a 403. Never answered from the cloud: no matching device is a 404.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2}$",
+          "example": "US"
+        }
+      },
+      "XIpAddress": {
+        "name": "x-ip-address",
+        "in": "header",
+        "required": false,
+        "description": "Targeted inference: run only on devices connected from this public IP address. IPv4 matches exactly; IPv6 matches the address's /64 prefix, so a device's rotating privacy address still matches. A malformed value is a 400; sending it without the IP-targeting entitlement is a 403. Never answered from the cloud: no matching device is a 404.",
+        "schema": {
+          "type": "string",
+          "example": "203.0.113.7"
+        }
       }
     },
     "headers": {
@@ -1062,6 +1121,66 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/ResponsesResponse"
+            }
+          }
+        }
+      },
+      "ResponsesTargetingForbidden": {
+        "description": "`x-geo` or `x-ip-address` was sent, but the ZeroClick account is not entitled to country or IP targeting. Nothing ran and nothing is billed. The Responses error `code` is `invalid_request_error`; `message` names the header.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResponsesResponse"
+            },
+            "example": {
+              "object": "response",
+              "status": "failed",
+              "model": "zlm-v1-iab-classify-edge",
+              "output": [],
+              "error": {
+                "code": "invalid_request_error",
+                "message": "x-geo targeting is not enabled for this organization"
+              }
+            }
+          }
+        }
+      },
+      "ResponsesNoTargetedDevice": {
+        "description": "A targeted request no matching edge device could serve. Targeted by `x-geo` or `x-ip-address`, it is never answered from the cloud. `message` ends with the reason in parentheses: `geo.no_devices`, `ip.no_devices`, `operator.no_devices`, `geo.all_busy`, `ip.all_busy`, `device.offline`, `device.not_found`, `device.geo_mismatch` or `device.ip_mismatch`. Not billed.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResponsesResponse"
+            },
+            "example": {
+              "object": "response",
+              "status": "failed",
+              "model": "zlm-v1-iab-classify-edge",
+              "output": [],
+              "error": {
+                "code": "device_inference_unavailable",
+                "message": "No targeted device could serve the request (geo.no_devices)"
+              }
+            }
+          }
+        }
+      },
+      "ResponsesTargetingBadRequest": {
+        "description": "Invalid request \u2014 malformed JSON, or a missing/invalid required field such as `model` or `input`. Errors use the Responses error envelope. Also returned for targeting headers that cannot be routed: a malformed `x-geo` or `x-ip-address`, `x-device-id` sent with `x-edge-operator-id`, or `x-geo` / `x-ip-address` for a model that never runs on an edge device. For these the Responses error `code` is `invalid_request_error` and `message` names the header.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResponsesResponse"
+            },
+            "example": {
+              "object": "response",
+              "status": "failed",
+              "model": "zlm-v1-iab-classify-edge",
+              "output": [],
+              "error": {
+                "code": "invalid_request_error",
+                "message": "x-geo must be an ISO 3166-1 alpha-2 country code, such as US"
+              }
             }
           }
         }

@@ -13,3 +13,54 @@ This is the [Responses](/api-reference/responses) endpoint behind **ZeroClick**,
 - **Metering** — actual token usage is settled with ZeroClick and reported via the `zc-usage` response header. Stripe metering is bypassed; ZeroClick is the sole biller.
 
 The `input` and `output` shapes vary by model; open a [model page](/api-reference/models) for a prefilled playground. Handle errors the same way as [API error codes](/docs/production-patterns#handle-status-codes-explicitly).
+
+## Targeted inference
+
+Four optional headers restrict a request to matching edge devices. They work exactly as they do on `/v1/responses`.
+
+| Header | Value | Runs only on |
+| --- | --- | --- |
+| `x-edge-operator-id` | Edge operator id (lowercase) | Devices that belong to this edge operator |
+| `x-device-id` | Device id | This one device |
+| `x-geo` | ISO 3166-1 alpha-2 country code, such as `US`, `CA` or `GB`. Lowercase is accepted. | Devices connected from this country |
+| `x-ip-address` | IPv4 or IPv6 address. IPv4 matches exactly; IPv6 matches its /64 prefix. | Devices connected from this public IP address |
+
+- **Entitlement** — targeted inference is enabled per ZeroClick account by herogpu staff, and it applies to every agent on that account. Country and IP targeting are enabled separately. Sending `x-geo` or `x-ip-address` without the entitlement is a `403`. An `x-edge-operator-id` or `x-device-id` the account is not granted is ignored.
+- **Combining headers** — every header you send applies (they are combined with AND). `x-device-id` cannot be sent with `x-edge-operator-id` (`400`). Next to `x-geo` or `x-ip-address`, the pinned device must also match them.
+- **No cloud fallback for country and IP** — a request with `x-geo` or `x-ip-address` runs only on a matching device. If none can serve it, the request fails with `404` and nothing is billed. A model that never runs on an edge device returns `400`.
+- **Validation** — a malformed `x-geo` or `x-ip-address` is a `400` that names the header.
+- **Where it ran** — the `x-inference-type` response header reports where inference executed, as on every request.
+- **Billing** — a targeted request is charged the targeted-inference orchestration fee on top of its token usage.
+
+Requests without these headers are unchanged.
+
+### Example
+
+ZeroClick signs and forwards the request; the targeting headers travel with it unchanged.
+
+```bash
+curl https://api.herogpu.com/zeroclick/v1/responses \
+  -H "content-type: application/json" \
+  -H "zc-signature: t=1765152000,kid=<key id>,v1=<hmac>" \
+  -H "zc-request-id: zcreq_1" \
+  -H "zc-agent-id: agt_1" \
+  -H "x-geo: US" \
+  -d '{"model": "zlm-v1-iab-classify-edge", "input": "Best trail running shoes for wet weather"}'
+```
+
+### When no device matches
+
+```json
+{
+  "object": "response",
+  "status": "failed",
+  "model": "zlm-v1-iab-classify-edge",
+  "output": [],
+  "error": {
+    "code": "device_inference_unavailable",
+    "message": "No targeted device could serve the request (geo.no_devices)"
+  }
+}
+```
+
+The reason in parentheses is one of `geo.no_devices`, `ip.no_devices`, `operator.no_devices`, `geo.all_busy`, `ip.all_busy`, `device.offline`, `device.not_found`, `device.geo_mismatch` or `device.ip_mismatch`. Targeting errors that are answered before routing (`400`, `403`) carry `code: "invalid_request_error"` with the header named in `message`.
