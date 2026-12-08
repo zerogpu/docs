@@ -868,7 +868,7 @@
         }
       },
       "XAudioDurationSeconds": {
-        "description": "Audio length in seconds: the uploaded audio for a transcription or translation, the generated audio for speech. ZeroClick is billed `max(1, ceil(x-audio-duration-seconds))` audio seconds.",
+        "description": "Audio seconds: the uploaded audio's length for a transcription or translation, the generated audio's billed seconds (rounded up to a whole second) for speech. ZeroClick is billed `max(1, ceil(x-audio-duration-seconds))` audio seconds.",
         "schema": {
           "type": "number"
         }
