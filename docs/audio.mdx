@@ -13,7 +13,7 @@ Herogpu serves three open-weight audio models on OpenAI-compatible endpoints: `w
 | <a href="/api-reference/models/chatterbox-nano" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6000a0456a2a91af974298cf/qmxSbcVBCwUtVez918IkQ.png" alt="chatterbox-nano" width="22" height="22" noZoom /> <code>chatterbox-nano</code></a> | $0.01 | Text-to-Speech |
 | <a href="/api-reference/models/chatterbox" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6000a0456a2a91af974298cf/qmxSbcVBCwUtVez918IkQ.png" alt="chatterbox" width="22" height="22" noZoom /> <code>chatterbox</code></a> | $0.015 | Text-to-Speech |
 
-Audio is billed per second at the per-minute rates above, rounded up to the next whole second per request: uploaded audio for `whisper-tiny`, generated audio for `chatterbox-nano` and `chatterbox`. The audio's length is returned in the `x-audio-duration-seconds` header.
+Audio is billed per second at the per-minute rates above, rounded up to the next whole second per request: uploaded audio for `whisper-tiny`, generated audio for `chatterbox-nano` and `chatterbox`. The `x-audio-duration-seconds` header returns the billed seconds for `chatterbox-nano` and `chatterbox` (a 3.24 s clip returns `4`), and the uploaded audio's length for `whisper-tiny`.
 
 ## Model cards
 
@@ -135,7 +135,7 @@ Response from a test run of the SDK request above:
 ```text Response
 HTTP/2 200
 content-type: audio/mpeg
-x-audio-duration-seconds: 1.76
+x-audio-duration-seconds: 2
 
 <binary MP3 audio>
 ```

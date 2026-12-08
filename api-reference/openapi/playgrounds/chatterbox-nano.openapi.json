@@ -67,7 +67,7 @@
             "description": "The audio file, with a content type matching `response_format`.",
             "headers": {
               "x-audio-duration-seconds": {
-                "description": "Audio length in seconds: the uploaded audio for a transcription, the generated audio for speech.",
+                "description": "Billed seconds of generated audio: its length rounded up to the next whole second, so a 3.24 s clip returns `4`.",
                 "schema": {
                   "type": "number"
                 }
