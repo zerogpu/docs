@@ -1,0 +1,794 @@
+---
+title: "📊 Build a Keyless Data Analyst in a Fly.io Sprite on herogpu"
+sidebarTitle: "Build a Keyless Data Analyst in a Fly.io Sprite on herogpu"
+description: "Ask a SaaS company's subscription data questions in plain English: GPT-6 Luna on herogpu writes the pandas script, a Fly.io Sprite runs it, and the Sprites connector keeps the API key off the machine."
+integration: sprites
+tag: "Fly.io Sprites"
+---
+
+import { AgentRecipe } from "/snippets/agent-recipe.jsx";
+
+<AgentRecipe
+  goal="Build a data analyst in a Fly.io Sprite: GPT-6 Luna on herogpu writes a pandas and matplotlib script for each plain-English question, the Sprite runs it on local CSV files, and every model call goes through the Sprites connector so no API key is stored in the Sprite."
+  stack="A Fly.io Sprite, the herogpu Sprites connector, Python 3 with pandas and matplotlib, and GPT-6 Luna."
+  verify="Ask the analyst four questions about the Pinewire data, open the HTML report it builds, and show me that no herogpu key exists anywhere in the Sprite."
+/>
+
+This notebook demonstrates how to give a small company its own data analyst without handing anyone the API key or the raw data. You create a Fly.io Sprite, a persistent and hardware-isolated Linux VM, put a year of subscription data in it, and run a short Python program that answers questions in plain English. For each question, GPT-6 Luna on herogpu writes a pandas script, the Sprite runs it on the data, and the answer, the chart, and the exact script that produced them go into a private report. Every model call goes through the Sprites connector, whose gateway attaches your herogpu key on the way out, so the key never touches the Sprite. The model never sees the data either: it gets the column names, three sample rows per file, and whatever its own script prints. By combining Fly.io Sprites with herogpu, this notebook walks you through a practical pattern for letting a model do real analysis on data you'd rather not upload anywhere, for a fraction of a cent per question.
+
+The company is Pinewire, a fictional uptime-monitoring SaaS with Starter, Pro, and Business plans. Its founder has the questions every founder has: did the August price increase cost us customers, was the Product Hunt launch worth it, which plan keeps customers longest, and how fast is revenue growing.
+
+For the connector reference, see the [Fly.io Sprites integration guide](/integrations/sprites).
+
+In this notebook, you'll explore:
+
+- **Fly.io Sprites**: Persistent, hardware-isolated Linux sandboxes built for AI agents and the code they write. A Sprite keeps its disk between sessions, sleeps when idle, wakes on the next command, and can checkpoint and restore its filesystem. Its connectors call third-party APIs through a gateway that holds the credential, so code in the Sprite never sees it. Here the Sprite holds the data, runs the model's scripts, and serves the report.
+- **Herogpu**: A compute-efficient inference provider for apps and agents. We run purpose-built small and nano language models across an edge network for the high-volume tasks you run constantly - classification, extraction, moderation, routing, summarization - at ~10x lower latency and 50%+ lower cost than frontier-model workflows. Auto-scaling, with zero GPU infrastructure to manage. Plug in and you're live.
+- **GPT-6 Luna**: OpenAI's most efficient GPT-6 model, served on herogpu at $0.10 per 1M input tokens and $0.50 per 1M output tokens with a 272K-token context window. It writes the analysis scripts and turns their output into answers.
+
+This setup not only demonstrates a practical application of AI-written analysis, but also provides a flexible framework that can be adapted to other real-world scenarios where a model should do the work on a real machine while the data and the credentials stay put.
+
+## 🎥 Watch the Video Guide
+
+Video walkthrough coming soon.
+
+## 📦 Installation
+
+You'll work from two places: your own terminal, where the `sprite` CLI manages the Sprite, and a shell inside the Sprite, where the analyst runs.
+
+Install the Sprites CLI on your machine and sign in:
+
+```bash
+curl -fsSL https://sprites.dev/install.sh | sh
+sprite login
+```
+
+`sprite login` opens your browser. If it doesn't, it prints a link to open instead. Run `sprite --help` to confirm the install.
+
+Everything else is installed inside the Sprite in a later step. Sprites run Ubuntu with Python 3 and curl preinstalled, so the only things you'll add there are pandas and matplotlib.
+
+<Note>
+	If you belong to more than one Sprites organization, add `-o <org>` to every
+	`sprite` command in this notebook so the Sprite is created in the same
+	organization as the connection.
+</Note>
+
+## 🔑 Setting Up API Keys
+
+You'll need a herogpu API key, and you'll give it to Sprites, not to the Sprite.
+
+You can go to [here](https://platform.herogpu.com/dashboard) to get an API key from herogpu. The key starts with `zgpu-api-`.
+
+Then save it as a Sprites connection:
+
+1. In the Sprites dashboard, open your organization, then **Connectors**, then **Add connection**.
+2. Choose **Herogpu** and paste your key. Sprites checks it with a free, read-only call before saving it. See [How key validation works](/integrations/sprites#how-key-validation-works).
+3. Under **Access Configuration**, set **Name Prefix** to `analyst-`. Only Sprites whose names start with `analyst-` can use this connection. A new connection allows no Sprites until you set this.
+4. Open the connection and copy its gateway URL. It looks like `https://api.sprites.dev/v1/gateway/zerogpu/<connection_id>`.
+
+<Note>
+	This is the last time you'll handle the key. From here on, everything in the
+	Sprite refers to the gateway URL, which is useless outside a Sprite your
+	access policy allows.
+</Note>
+
+## 📊 Writing the Two Scripts
+
+The project is two Python files that you write on your own machine and copy into the Sprite. Create a folder for them:
+
+```bash
+mkdir pinewire && cd pinewire
+```
+
+### The data: `generate_data.py`
+
+`generate_data.py` writes twelve months of Pinewire's subscription history, December 2025 to November 2026, into two CSV files. It uses a fixed random seed, so you'll get exactly the same data as this notebook. A few real stories are built in for the analyst to find:
+
+- **A Pro price increase.** Pro went from $79 to $99 a month on August 1, and cancellations spiked for two months.
+- **A Product Hunt launch.** March brought 160 extra signups, mostly on Starter, and they churned three times faster than usual for their first three months.
+- **Referrals.** Referred customers lean toward Pro and Business and churn at less than half the usual rate.
+
+| File | One row per | Columns |
+|---|---|---|
+| `data/accounts.csv` | account | `account_id`, `company_name`, `signup_date`, `acquisition_channel`, `country`, `team_size` |
+| `data/subscription_events.csv` | subscription change | `event_date`, `account_id`, `event_type` (`new`, `upgrade`, `downgrade`, `price_change`, `cancel`), `plan`, `mrr_after`, `mrr_change`, `cancel_reason` |
+
+<Accordion title="generate_data.py">
+
+```python generate_data.py
+"""Generate 12 months of sample subscription data for Pinewire, an uptime-monitoring SaaS."""
+import csv
+import os
+import random
+from datetime import date
+
+random.seed(2026)
+
+MONTHS = [date(2025, 12, 1)] + [date(2026, m, 1) for m in range(1, 12)]
+PRO_PRICE_CHANGE = date(2026, 8, 1)
+PRODUCT_HUNT_MONTH = date(2026, 3, 1)
+PRICE = {"Starter": 29, "Pro": 79, "Business": 299}
+MONTHLY_CHURN = {"Starter": 0.06, "Pro": 0.025, "Business": 0.008}
+CANCEL_REASONS = {
+    "Starter": (["too expensive", "switched to a free tool", "project ended", "missing features"], [35, 30, 20, 15]),
+    "Pro": (["missing features", "switched to a competitor", "project ended", "too expensive"], [35, 25, 25, 15]),
+    "Business": (["switched to a competitor", "consolidating vendors", "missing features"], [40, 35, 25]),
+}
+PREFIXES = ["North", "Blue", "Bright", "Iron", "Cloud", "Stack", "Signal", "Harbor", "Quartz", "Maple",
+            "Atlas", "Ember", "Orbit", "Cedar", "Lumen", "Delta", "Pixel", "Kite", "Nimbus", "Vector"]
+SUFFIXES = ["Labs", "Systems", "Works", "Cloud", "Analytics", "Health", "Logistics", "Media", "Pay", "AI"]
+
+
+def day_in(month):
+    return month.replace(day=random.randint(1, 28))
+
+
+accounts, events, active = [], [], {}
+next_id = 1
+
+for month in MONTHS:
+    signups = int(55 * 1.04 ** MONTHS.index(month))
+    channel_mix = [("organic search", 40), ("referral", 20), ("google ads", 25), ("content", 15)]
+    batch = [random.choices(*zip(*channel_mix))[0] for _ in range(signups)]
+    if month == PRODUCT_HUNT_MONTH:
+        batch += ["product hunt"] * 160
+
+    for channel in batch:
+        account_id = f"acct_{next_id:04d}"
+        next_id += 1
+        signed_up = day_in(month)
+        plan_weights = [35, 45, 20] if channel == "referral" else [70, 25, 5] if channel == "product hunt" else [55, 35, 10]
+        plan = random.choices(["Starter", "Pro", "Business"], plan_weights)[0]
+        mrr = PRICE[plan] if not (plan == "Pro" and month >= PRO_PRICE_CHANGE) else 99
+        accounts.append({
+            "account_id": account_id,
+            "company_name": f"{random.choice(PREFIXES)}{random.choice(SUFFIXES)} {random.randint(2, 99)}",
+            "signup_date": signed_up.isoformat(),
+            "acquisition_channel": channel,
+            "country": random.choices(["US", "UK", "DE", "CA", "IN", "AU"], [50, 14, 10, 9, 10, 7])[0],
+            "team_size": random.choices(["1-10", "11-50", "51-200", "200+"], [50, 30, 15, 5])[0],
+        })
+        events.append({"event_date": signed_up.isoformat(), "account_id": account_id, "event_type": "new",
+                       "plan": plan, "mrr_after": mrr, "mrr_change": mrr, "cancel_reason": ""})
+        active[account_id] = {"plan": plan, "mrr": mrr, "channel": channel, "start": month}
+
+    if month == PRO_PRICE_CHANGE:
+        for account_id, sub in active.items():
+            if sub["plan"] == "Pro" and sub["mrr"] == 79:
+                sub["mrr"] = 99
+                events.append({"event_date": month.isoformat(), "account_id": account_id, "event_type": "price_change",
+                               "plan": "Pro", "mrr_after": 99, "mrr_change": 20, "cancel_reason": ""})
+
+    for account_id, sub in list(active.items()):
+        if sub["start"] == month:
+            continue
+        age = MONTHS.index(month) - MONTHS.index(sub["start"])
+        churn = MONTHLY_CHURN[sub["plan"]]
+        if sub["channel"] == "product hunt" and age <= 3:
+            churn *= 3
+        if sub["channel"] == "referral":
+            churn *= 0.4
+        price_shock = sub["plan"] == "Pro" and month in (PRO_PRICE_CHANGE, date(2026, 9, 1))
+        if price_shock:
+            churn += 0.07
+        when = day_in(month).isoformat()
+        if random.random() < churn:
+            reason = "price increase" if price_shock and random.random() < 0.75 else random.choices(*CANCEL_REASONS[sub["plan"]])[0]
+            events.append({"event_date": when, "account_id": account_id, "event_type": "cancel", "plan": sub["plan"],
+                           "mrr_after": 0, "mrr_change": -sub["mrr"], "cancel_reason": reason})
+            del active[account_id]
+            continue
+        upgrade = {"Starter": 0.05 if age <= 3 else 0.01, "Pro": 0.012}.get(sub["plan"], 0)
+        if random.random() < upgrade:
+            new_plan = "Pro" if sub["plan"] == "Starter" else "Business"
+            new_mrr = 99 if new_plan == "Pro" and month >= PRO_PRICE_CHANGE else PRICE[new_plan]
+            events.append({"event_date": when, "account_id": account_id, "event_type": "upgrade", "plan": new_plan,
+                           "mrr_after": new_mrr, "mrr_change": new_mrr - sub["mrr"], "cancel_reason": ""})
+            sub.update(plan=new_plan, mrr=new_mrr)
+        elif sub["plan"] == "Pro" and random.random() < 0.01:
+            events.append({"event_date": when, "account_id": account_id, "event_type": "downgrade", "plan": "Starter",
+                           "mrr_after": 29, "mrr_change": 29 - sub["mrr"], "cancel_reason": ""})
+            sub.update(plan="Starter", mrr=29)
+
+events.sort(key=lambda e: (e["event_date"], e["account_id"]))
+os.makedirs("data", exist_ok=True)
+for name, rows in (("accounts.csv", accounts), ("subscription_events.csv", events)):
+    with open(f"data/{name}", "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+print(f"wrote {len(accounts)} accounts and {len(events)} subscription events to data/")
+```
+
+</Accordion>
+
+### The analyst: `analyst.py`
+
+`analyst.py` answers each question in four steps:
+
+1. **Describe the data.** It reads the column names and three sample rows from each CSV. That's the only raw data the model ever sees.
+2. **Ask for a script.** It sends that description and the question to GPT-6 Luna through the gateway, with a system prompt that asks for one pandas script that prints a short answer and saves one chart.
+3. **Run it in the Sprite.** It runs the script with a 120-second limit. If the script crashes, prints nothing, or saves no chart, the error goes back to the model for a corrected script, up to three attempts.
+4. **Write the answer.** A second call turns what the script printed into two to four sentences for the founder, using only numbers from that output.
+
+Every answer is saved with its chart, script, output, token counts, and cost, and the program rebuilds an HTML report at `notebook/index.html`.
+
+The whole herogpu integration is one HTTP request to the gateway URL, with no key in it:
+
+```python
+GATEWAY = os.environ["HEROGPU_GATEWAY"]
+MODEL = os.environ.get("ANALYST_MODEL", "gpt-6-luna")
+
+def chat(messages, usage):
+    request = urllib.request.Request(
+        f"{GATEWAY}/v1/chat/completions",
+        data=json.dumps({"model": MODEL, "messages": messages}).encode(),
+        headers={"Content-Type": "application/json", "User-Agent": "pinewire-analyst/1.0"},
+    )
+    ...
+```
+
+Most of the work is in the system prompt. It pins the model to the local CSV files, a single chart, and a house chart style that the program applies through `MATPLOTLIBRC`, so every chart looks the same no matter what code the model writes. It also asks the model to sanity-check its own numbers before printing them:
+
+```text
+- Before printing, sanity-check your own numbers: if a group you compare is empty or a period
+  has zero rows, your filter or date handling is wrong, so fix it instead of reporting it.
+  The data covers December 2025 to November 2026.
+```
+
+That rule is there because an early run compared post-increase months against a "before" period its own date filter had left empty, and reported the result anyway.
+
+<Accordion title="analyst.py">
+
+```python analyst.py
+#!/usr/bin/env python3
+"""Ask Pinewire's subscription data questions in plain English.
+
+GPT-6 Luna on herogpu writes a pandas script, this Sprite runs it on the data,
+and each answer is added to a private report at notebook/index.html.
+"""
+import argparse
+import csv
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+GATEWAY = os.environ["HEROGPU_GATEWAY"]
+MODEL = os.environ.get("ANALYST_MODEL", "gpt-6-luna")
+PRICE_PER_MILLION = {"gpt-6-luna": (0.10, 0.50), "deepseek-v4.1-flash": (0.10, 0.50), "gpt-oss-120b": (0.15, 0.60)}
+MAX_ATTEMPTS = 3
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+NOTEBOOK = ROOT / "notebook"
+
+SYSTEM_PROMPT = """You are the data analyst for Pinewire, a small SaaS company that sells uptime monitoring.
+You answer questions by writing one Python script that runs on the company's data.
+
+Rules:
+- Read the CSV files from the data/ folder with pandas. Never modify them.
+- Print only what is needed to answer: short tables or numbers, under 40 lines.
+- Always make exactly one chart with matplotlib that shows the answer, and save it to the
+  path in the CHART_PATH environment variable. Do not call plt.show().
+- A house chart style is already configured: do not set colors, fonts, styles or figure size.
+  Give the chart a short title that says what it shows, label the axes, label only the one or
+  two values the answer is about, and use bar width 0.6 for bar charts.
+- Before printing, sanity-check your own numbers: if a group you compare is empty or a period
+  has zero rows, your filter or date handling is wrong, so fix it instead of reporting it.
+  The data covers December 2025 to November 2026.
+- Use only pandas, matplotlib and the standard library. Do not access the network.
+- Reply with a single ```python code block and nothing else."""
+
+# Applied to every AI-written chart through MATPLOTLIBRC, so charts look consistent
+# no matter what code the model writes.
+CHART_STYLE = """
+figure.figsize: 8, 4.2
+figure.dpi: 110
+savefig.dpi: 200
+savefig.bbox: tight
+savefig.pad_inches: 0.25
+figure.facecolor: white
+savefig.facecolor: white
+font.family: sans-serif
+font.sans-serif: Inter, Helvetica Neue, Helvetica, Arial, DejaVu Sans
+font.size: 10.5
+text.color: 191919
+axes.labelcolor: 666666
+axes.edgecolor: e5e5e5
+axes.linewidth: 1
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: False
+axes.grid: False
+axes.axisbelow: True
+axes.titlesize: 13
+axes.titleweight: 600
+axes.titlelocation: left
+axes.titlepad: 14
+axes.labelsize: 10
+axes.labelpad: 8
+axes.prop_cycle: cycler('color', ['257de0', 'f47230', '00b894', 'f2a600', 'ee7fac', '008a17', '6a4ce2', 'ec4647'])
+grid.color: eeeeee
+grid.linewidth: 1
+xtick.color: 666666
+ytick.color: 666666
+xtick.major.size: 0
+ytick.major.size: 0
+lines.linewidth: 2
+lines.markersize: 7
+lines.solid_capstyle: round
+patch.edgecolor: white
+patch.linewidth: 1.5
+patch.force_edgecolor: True
+legend.frameon: False
+legend.fontsize: 9.5
+"""
+
+
+def describe_data():
+    """Column names and three sample rows per file: the only raw rows the model ever sees."""
+    parts = []
+    for path in sorted(DATA.glob("*.csv")):
+        with path.open() as f:
+            rows = list(csv.reader(f))
+        sample = "\n".join(",".join(row) for row in rows[:4])
+        parts.append(f"data/{path.name} ({len(rows) - 1} rows):\n{sample}")
+    return "\n\n".join(parts)
+
+
+def chat(messages, usage):
+    request = urllib.request.Request(
+        f"{GATEWAY}/v1/chat/completions",
+        data=json.dumps({"model": MODEL, "messages": messages}).encode(),
+        headers={"Content-Type": "application/json", "User-Agent": "pinewire-analyst/1.0"},
+    )
+    # The Sprites gateway intermittently answers 404 "could not verify sprite identity"
+    # for a Sprite it accepted a moment earlier, so that one error is retried.
+    for attempt in range(1, 7):
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                body = json.load(response)
+            break
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode(errors="replace")[:500]
+            if error.code == 404 and "verify sprite identity" in detail and attempt < 6:
+                time.sleep(attempt)
+                continue
+            sys.exit(f"herogpu call through the gateway failed: HTTP {error.code}\n{detail}")
+    usage["input"] += body.get("usage", {}).get("prompt_tokens", 0)
+    usage["output"] += body.get("usage", {}).get("completion_tokens", 0)
+    return body["choices"][0]["message"]["content"]
+
+
+def extract_code(reply):
+    match = re.search(r"```(?:python)?\s*\n(.*?)```", reply, re.DOTALL)
+    return (match.group(1) if match else reply).strip()
+
+
+def run_script(code, script_path, chart_path):
+    script_path.write_text(code)
+    chart_path.unlink(missing_ok=True)
+    style = NOTEBOOK / "matplotlibrc"
+    style.write_text(CHART_STYLE)
+    env = {**os.environ, "CHART_PATH": str(chart_path), "MPLBACKEND": "Agg", "MATPLOTLIBRC": str(style)}
+    try:
+        result = subprocess.run(
+            [sys.executable, str(script_path)], cwd=ROOT, env=env, capture_output=True, text=True, timeout=120
+        )
+    except subprocess.TimeoutExpired:
+        return False, "", "The script ran for more than 120 seconds and was stopped."
+    output = result.stdout.strip()
+    if result.returncode != 0:
+        return False, output, result.stderr.strip()
+    if not output:
+        return False, output, "The script printed nothing."
+    if not chart_path.exists():
+        return False, output, "The script ran, but it saved no chart to CHART_PATH. Every answer needs one chart."
+    return True, output, ""
+
+
+def ask(question):
+    asked_at = datetime.now(timezone.utc)
+    slug = asked_at.strftime("%Y%m%d-%H%M%S-") + re.sub(r"[^a-z0-9]+", "-", question.lower()).strip("-")[:40]
+    (NOTEBOOK / "scripts").mkdir(parents=True, exist_ok=True)
+    (NOTEBOOK / "charts").mkdir(parents=True, exist_ok=True)
+    script_path = NOTEBOOK / "scripts" / f"{slug}.py"
+    chart_path = NOTEBOOK / "charts" / f"{slug}.png"
+    usage = {"input": 0, "output": 0}
+
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": f"The data:\n\n{describe_data()}\n\nQuestion: {question}"},
+    ]
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        reply = chat(messages, usage)
+        code = extract_code(reply)
+        ok, output, error = run_script(code, script_path, chart_path)
+        if ok:
+            break
+        print(f"  attempt {attempt} failed, sending the error back to the model", file=sys.stderr)
+        messages += [
+            {"role": "assistant", "content": reply},
+            {"role": "user", "content": f"The script failed:\n{error[-2000:]}\n\nReply with the whole corrected script."},
+        ]
+    else:
+        sys.exit(f"Gave up after {MAX_ATTEMPTS} attempts. Last error:\n{error}")
+
+    answer = chat(
+        [{"role": "user", "content": (
+            f"Question: {question}\n\nAn analysis script printed:\n{output}\n\n"
+            "Answer the question for Pinewire's founder in 2 to 4 sentences. "
+            "Use only numbers that appear in the output above, and write money in dollars, like $4,665."
+        )}],
+        usage,
+    ).strip()
+
+    input_price, output_price = PRICE_PER_MILLION.get(MODEL, (0, 0))
+    entry = {
+        "asked_at": asked_at.isoformat(timespec="seconds"),
+        "question": question,
+        "answer": answer,
+        "output": output,
+        "code": code,
+        "chart": f"charts/{chart_path.name}" if chart_path.exists() else None,
+        "attempts": attempt,
+        "model": MODEL,
+        "input_tokens": usage["input"],
+        "output_tokens": usage["output"],
+        "cost_usd": round((usage["input"] * input_price + usage["output"] * output_price) / 1_000_000, 6),
+    }
+    with (NOTEBOOK / "entries.jsonl").open("a") as f:
+        f.write(json.dumps(entry) + "\n")
+    render_notebook()
+    return entry
+
+
+PAGE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinewire · Analyst notebook</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f6f4; --surface: #ffffff; --border: #e7e5e4; --muted-bg: #f5f5f4;
+  --text: #191919; --text-2: #666666; --text-3: #8a8a8a; --accent: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #111111; --surface: #191919; --border: #2c2c2c;
+          --muted-bg: #222222; --text: #efefef; --text-2: #9c9c9c; --text-3: #7a7a7a; --accent: #338ced; }
+  figure img { background: #ffffff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+       font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 40px 20px 80px; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.logo { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: #fff;
+        display: grid; place-items: center; font-weight: 700; font-size: 18px; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+.sub { color: var(--text-2); font-size: 14px; margin: 2px 0 0; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+.tile .label { color: var(--text-2); font-size: 13px; }
+.tile .value { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; margin-top: 4px;
+               font-variant-numeric: tabular-nums; }
+.tile .hint { color: var(--text-3); font-size: 12px; margin-top: 2px; }
+article { background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+          padding: 24px; margin-bottom: 18px; }
+.q { display: flex; gap: 10px; align-items: baseline; }
+.q span { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+h2 { font-size: 18px; line-height: 1.35; margin: 0; letter-spacing: -0.01em; }
+.answer { font-size: 16.5px; margin: 14px 0 0; }
+figure { margin: 18px 0 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 12.5px; color: var(--text-3); padding: 9px 14px; border-top: 1px solid var(--border); background: var(--surface); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { font-size: 12.5px; color: var(--text-2); background: var(--muted-bg); border: 1px solid var(--border);
+        border-radius: 999px; padding: 3px 10px; font-variant-numeric: tabular-nums; }
+.chip.retry { color: var(--text); }
+details { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+summary { cursor: pointer; color: var(--text-2); font-size: 14px; }
+summary:hover { color: var(--text); }
+.code-label { font-size: 12px; color: var(--text-3); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: .05em; }
+pre { margin: 0; background: var(--muted-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      overflow-x: auto; font: 12.5px/1.55 ui-monospace, "SF Mono", Menlo, monospace; }
+footer { color: var(--text-3); font-size: 13px; text-align: center; margin-top: 36px; }
+.empty { text-align: center; color: var(--text-2); padding: 60px 0; }
+@media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, 1fr); } article { padding: 18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">P</div>
+    <div>
+      <h1>Pinewire analyst notebook</h1>
+      <p class="sub">Answers computed inside a Fly.io Sprite · written by {model} on herogpu</p>
+    </div>
+  </header>
+  <section class="tiles">
+    <div class="tile"><div class="label">Questions answered</div><div class="value">{count}</div><div class="hint">{first_try} on the first try</div></div>
+    <div class="tile"><div class="label">Total cost</div><div class="value">${total}</div><div class="hint">every question so far</div></div>
+    <div class="tile"><div class="label">Cost per question</div><div class="value">${average}</div><div class="hint">average</div></div>
+    <div class="tile"><div class="label">Tokens</div><div class="value">{tokens}</div><div class="hint">{tokens_in} in · {tokens_out} out</div></div>
+  </section>
+  {cards}
+  <footer>Raw data never leaves this Sprite. The model sees column names, three sample rows and the script's output.</footer>
+</div>
+</body>
+</html>
+"""
+
+CARD = """<article>
+  <div class="q"><span>Q{number}</span><h2>{question}</h2></div>
+  <p class="answer">{answer}</p>
+  {chart}
+  <div class="meta">
+    <span class="chip">{asked_at}</span>
+    <span class="chip">{model}</span>
+    <span class="chip{retry_class}">{attempts}</span>
+    <span class="chip">{tokens_in} in · {tokens_out} out</span>
+    <span class="chip">${cost}</span>
+  </div>
+  <details>
+    <summary>Show the script and its output</summary>
+    <div class="code-label">Script written by the model</div>
+    <pre>{code}</pre>
+    <div class="code-label">What it printed</div>
+    <pre>{output}</pre>
+  </details>
+</article>"""
+
+
+def fill(template, **values):
+    for key, value in values.items():
+        template = template.replace("{" + key + "}", str(value))
+    return template
+
+
+def compact(n):
+    return f"{n / 1000:.1f}K" if n >= 1000 else str(n)
+
+
+def render_notebook():
+    entries = [json.loads(line) for line in (NOTEBOOK / "entries.jsonl").read_text().splitlines()]
+    cards = []
+    for number, e in reversed(list(enumerate(entries, start=1))):
+        chart = f'<figure><img src="{html.escape(e["chart"])}" alt="Chart for: {html.escape(e["question"])}"><figcaption>Chart code written by {html.escape(e["model"])} on herogpu · drawn in this Sprite</figcaption></figure>' if e["chart"] else ""
+        asked = datetime.fromisoformat(e["asked_at"]).strftime("%b %d, %H:%M UTC")
+        cards.append(fill(CARD,
+            number=number, question=html.escape(e["question"]), answer=html.escape(e["answer"]), chart=chart,
+            asked_at=asked, model=html.escape(e["model"]),
+            attempts="first try" if e["attempts"] == 1 else f'{e["attempts"]} tries',
+            retry_class="" if e["attempts"] == 1 else " retry",
+            tokens_in=f'{e["input_tokens"]:,}', tokens_out=f'{e["output_tokens"]:,}', cost=f'{e["cost_usd"]:.4f}',
+            code=html.escape(e["code"]), output=html.escape(e["output"]),
+        ))
+    total = sum(e["cost_usd"] for e in entries)
+    tokens_in = sum(e["input_tokens"] for e in entries)
+    tokens_out = sum(e["output_tokens"] for e in entries)
+    (NOTEBOOK / "index.html").write_text(fill(PAGE,
+        model=html.escape(entries[-1]["model"]) if entries else MODEL,
+        count=len(entries), first_try=sum(e["attempts"] == 1 for e in entries),
+        total=f"{total:.4f}", average=f"{total / len(entries) if entries else 0:.4f}",
+        tokens=compact(tokens_in + tokens_out), tokens_in=compact(tokens_in), tokens_out=compact(tokens_out),
+        cards="\n".join(cards) or '<p class="empty">No questions yet.</p>',
+    ))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("questions", nargs="*", help="one or more questions in plain English")
+    parser.add_argument("-f", "--file", help="a file with one question per line")
+    parser.add_argument("--render", action="store_true", help="rebuild notebook/index.html without asking anything")
+    args = parser.parse_args()
+    if args.render:
+        render_notebook()
+        return
+    questions = list(args.questions)
+    if args.file:
+        questions += [q.strip() for q in Path(args.file).read_text().splitlines() if q.strip()]
+    if not questions:
+        parser.error("ask at least one question")
+    for question in questions:
+        entry = ask(question)
+        print(f"\nQ: {entry['question']}\nA: {entry['answer']}")
+        if entry["chart"]:
+            print(f"   chart: notebook/{entry['chart']}")
+        print(f"   {entry['attempts']} attempt(s) · {entry['input_tokens']} in / {entry['output_tokens']} out · ${entry['cost_usd']:.4f}")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+</Accordion>
+
+## 🖥️ Creating the Analyst's Sprite
+
+Create a Sprite whose name matches the access policy, and copy both scripts into it from the `pinewire` folder on your machine:
+
+```bash
+sprite create analyst-pinewire --skip-console
+
+COPYFILE_DISABLE=1 tar --no-xattrs -czf - generate_data.py analyst.py \
+  | sprite exec --stdin -s analyst-pinewire -- \
+    sh -c 'mkdir -p ~/pinewire && tar -xzf - -C ~/pinewire'
+```
+
+`COPYFILE_DISABLE=1` and `--no-xattrs` stop macOS from adding its metadata files to the archive. Then open a shell in the Sprite:
+
+```bash
+sprite console -s analyst-pinewire
+```
+
+Every command from here until the report runs inside this console unless it says otherwise. Generate the data and install pandas and matplotlib in a virtual environment:
+
+```bash
+cd ~/pinewire && python3 generate_data.py
+python3 -m venv .venv && .venv/bin/pip install -q pandas matplotlib
+```
+
+```
+wrote 981 accounts and 1533 subscription events to data/
+```
+
+Store the gateway URL from the previous step. A Sprite's shell is zsh, so it goes in `~/.zshrc`:
+
+```bash
+echo 'export HEROGPU_GATEWAY="https://api.sprites.dev/v1/gateway/zerogpu/<connection_id>"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+Check that the Sprite can reach GPT-6 Luna through the gateway with no key at all:
+
+```bash
+curl -s "$HEROGPU_GATEWAY/v1/chat/completions" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-6-luna","messages":[{"role":"user","content":"Reply with exactly: SPRITE OK"}]}'
+```
+
+The reply is a standard chat completion whose message content is `SPRITE OK`. The request carried no `Authorization` or `x-api-key` header. The gateway recognized the Sprite, checked it against the `analyst-` policy, attached your key, and forwarded the call to herogpu.
+
+## 🔍 Proving There's No Key on the Machine
+
+Before the analyst runs anything, check what a script in this Sprite could find:
+
+```bash
+env | grep -iE "zgpu|herogpu|zerogpu"
+grep -rIlE "zgpu-api-[A-Za-z0-9_-]{16,}" ~ 2>/dev/null | wc -l
+```
+
+```
+HEROGPU_GATEWAY=https://api.sprites.dev/v1/gateway/zerogpu/<connection_id>
+0
+```
+
+The environment holds only the gateway URL, and no file in the home directory contains a herogpu key. That matters here because the analyst runs code a model wrote: even a script that went looking for credentials would find nothing to send anywhere. The gateway URL fails from anywhere except a running Sprite your access policy allows.
+
+## 💬 Asking the Analyst Questions
+
+Ask the founder's four questions in one run:
+
+```bash
+.venv/bin/python analyst.py \
+  "How did Pro cancellations change after the August price increase?" \
+  "Was the Product Hunt launch in March worth it? Compare churn by acquisition channel." \
+  "Which plan retains customers best?" \
+  "How has MRR grown month by month?"
+```
+
+For each question, the analyst prints the answer, the chart it saved, how many attempts the script took, and the tokens and cost of that question:
+
+{/* CAPTURE: real terminal output of this command from a Sprite run */}
+
+Here's what GPT-6 Luna found in one run:
+
+| Question | Answer |
+|---|---|
+| Product Hunt launch | Product Hunt brought in 160 signups, but 89 churned, a 55.6% rate and the highest of any channel. Referral was lowest at 15.4%, followed by Google Ads at 25.0%, content at 38.5%, and organic search at 39.1%. Churn alone can't tell us whether the launch was worth it; we'd also need revenue and acquisition costs. |
+| Plan retention | Business retains customers best: 93.7% (119 of 127) had positive MRR in their latest recorded event. Pro was at 76.1%, and Starter was at 67.9%, grouped by first paid plan. |
+| MRR growth | MRR rose every month, from $4,665 in 2025-12 to $76,324 in 2026-11. The largest monthly increase was $14,175 in 2026-03 (107.4%), and growth was 10.4% in 2026-11. |
+
+Each answer comes with the script and output behind it, so you can check the work. The price-increase question is the one to check: the data shows Pro cancellations going from 6 in July to 22 in August and 24 in September, then back to 5 and 7, with 39 of the 46 August and September cancellations citing the price increase. If the answer you get doesn't match, open its script in the report and see which months it compared.
+
+## 📈 Opening the Report
+
+The report is a static HTML page in `~/pinewire/notebook`. Serve it from the Sprite:
+
+```bash
+python3 -m http.server 8080 -d ~/pinewire/notebook
+```
+
+Then, from **your own terminal**, forward a local port to the Sprite:
+
+```bash
+sprite proxy 8080 -s analyst-pinewire
+```
+
+Open [http://localhost:8080](http://localhost:8080). The tiles at the top show the questions answered, the total and average cost, and the tokens used:
+
+<Frame>
+  <img src="/images/cookbook/sprites-pinewire-analyst/report-overview.png" alt="The Pinewire analyst notebook: 4 questions, all on the first try, $0.0058 total, $0.0015 per question, 13.6K tokens" />
+</Frame>
+
+Every answer has its chart, drawn inside the Sprite from code GPT-6 Luna wrote:
+
+<Frame>
+  <img src="/images/cookbook/sprites-pinewire-analyst/report-product-hunt-chart.png" alt="Churn by acquisition channel for the March 2026 cohort, with Product Hunt highest at 55.6%" />
+</Frame>
+
+Under each chart, **Show the script and its output** opens the exact script the model wrote and what it printed. The report is private: `sprite proxy` reaches it only from your machine, and Sprite URLs are private by default.
+
+## ⏪ Checkpointing the Analyst
+
+Press **Ctrl + C** in both terminals. Then, from **your own terminal**, save the Sprite as it is now, with the data, the virtual environment, and the report:
+
+```bash
+sprite checkpoint create -s analyst-pinewire --comment "analyst ready"
+sprite checkpoint list -s analyst-pinewire
+```
+
+If a later experiment goes wrong, `sprite restore -s analyst-pinewire <checkpoint_id>` puts the whole filesystem back. The Sprite sleeps when you leave it and keeps its disk, so next time you only need `sprite console -s analyst-pinewire` and another question.
+
+## 💰 What It Cost
+
+GPT-6 Luna is listed at $0.10 per 1M input tokens and $0.50 per 1M output tokens. The analyst prices each question from the token counts herogpu returns, and every call also appears in your [herogpu dashboard](https://platform.herogpu.com/dashboard) under the key you saved in Sprites.
+
+For the four questions above:
+
+| | Value |
+|---|---:|
+| Questions answered | 4, all on the first try |
+| Input tokens | 2.5K |
+| Output tokens | 11.2K |
+| Total cost | $0.0058 |
+| Cost per question | $0.0015 |
+
+Output tokens make up most of the cost, because each question needs a whole script plus a written answer, and the input stays small because the model sees a description of the data rather than the data itself. The Sprite bills for CPU and memory only while it's running. Between sessions it sleeps, keeping its disk.
+
+## 🛠️ Troubleshooting
+
+**`could not verify sprite identity`.** The gateway didn't recognize the calling Sprite. If the Sprite was just created or has been asleep, open its console and try again. The gateway can also return this error intermittently for a Sprite it accepted a moment earlier, so `analyst.py` retries it up to six times; a one-off `curl` can simply be run again.
+
+**404 on every gateway call.** The connection ID in `HEROGPU_GATEWAY` no longer exists, usually because the connection was deleted and added again. Copy the new gateway URL from the dashboard, replace the line in `~/.zshrc`, and run `source ~/.zshrc`.
+
+**403 from the gateway.** The Sprite isn't allowed by the connection's access policy (its name must start with `analyst-`), or the Sprite is in a different organization from the connection, or the key in the connection was revoked.
+
+**402 Payment Required.** Your herogpu balance is exhausted. Add credit or turn on autopay in the [dashboard](https://platform.herogpu.com/dashboard).
+
+**`Gave up after 3 attempts`.** The model couldn't produce a script that ran and saved a chart. The last error is printed below the message. Rephrasing the question more concretely, for example naming the plan, channel, or months, usually fixes it.
+
+**`sprite proxy` says the port is in use.** Something on your machine already uses port 8080. Forward a different local port, `sprite proxy 8090:8080 -s analyst-pinewire`, and open `http://localhost:8090`.
+
+**The no-key check prints a number other than 0.** List the matching files with `grep -rIlE "zgpu-api-[A-Za-z0-9_-]{16,}" ~`. A real key in a file on the Sprite should be deleted and the key rotated in the herogpu dashboard, then saved again in the connection.
+
+## Conclusion
+
+A data analyst needs a real machine, the data, and a model, and none of those require handing out your API key or uploading your data. Fly.io Sprites give the analyst an isolated VM that keeps the data and the report on its own disk, with a checkpoint you can roll back to, and the Sprites connector gives it herogpu's models without ever placing the key on that VM. With GPT-6 Luna writing the scripts, four real questions about a year of subscription data cost less than a cent, and every answer arrived with the script that produced it.
+
+<CardGroup cols={2}>
+	<Card title="Fly.io Sprites guide" icon="cloud" href="/integrations/sprites">
+		Connect herogpu, set access policies, and see every forwarded route.
+	</Card>
+	<Card title="GPT-6 Luna" icon="brain" href="/api-reference/models/gpt-6-luna">
+		Pricing, context window, and a playground for the model behind the analyst.
+	</Card>
+	<Card title="Model catalog" icon="layers" href="/docs/model-catalog">
+		Every model, its task, context window, and price.
+	</Card>
+	<Card title="Discord" icon="discord" href="https://discord.gg/Ad5KZvAyky">
+		Ask questions and share what you built.
+	</Card>
+</CardGroup>
