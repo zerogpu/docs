@@ -3,7 +3,7 @@ title: "Text Generation"
 description: "Edge generative models for conversation and reasoning."
 ---
 
-Text generation models produce new text from an input prompt. Herogpu offers open-weight heavyweights — DeepSeek's deepseek-v4.1-flash and its pinned deepseek-v4.1-flash-1017 snapshot, OpenAI's gpt-oss-120b and gpt-oss-20b, Alibaba's qwen3-30b-a3b-fp8 and multimodal qwen3.6-35b-a3b, and Z.ai's glm-5.3-flash — for reasoning and tool use, OpenAI's gpt-5.4-nano, gpt-5.6-luna, gpt-6-luna, and gpt-4.1-mini for cost-efficient high-volume work, Meta's llama-3.1-8b-instruct-fast and llama-3.2-3b-instruct-fast for high-volume summarization, Meta's llama-guard-4-12b for safety classification, herogpu's zlm-v1-tool-decisions for picking an agent's tools and generating their arguments, Google DeepMind's gemma-4-31b-it and gemma-4-26b-a4b-it for multimodal, long-context assistant work, and Baidu's unlimited-ocr for turning PDFs and scanned documents into Markdown. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions) — except `qwen3-30b-a3b-fp8`, `llama-3.2-3b-instruct-fast`, `gpt-oss-20b`, `gemma-4-31b-it`, and `gemma-4-26b-a4b-it`, which are Chat Completions only.
+Text generation models produce new text from an input prompt. Herogpu offers open-weight heavyweights — DeepSeek's deepseek-v4.1-flash and its pinned deepseek-v4.1-flash-1017 snapshot, OpenAI's gpt-oss-120b and gpt-oss-20b, Alibaba's qwen3-30b-a3b-fp8 and multimodal qwen3.6-35b-a3b, and Z.ai's glm-5.3-flash — for reasoning and tool use, OpenAI's gpt-5.4-nano, gpt-5.6-luna, gpt-6-luna, and gpt-4.1-mini for cost-efficient high-volume work, Meta's llama-3.1-8b-instruct-fast and llama-3.2-3b-instruct-fast for high-volume summarization, Meta's llama-guard-4-12b for safety classification, herogpu's zlm-v1-tool-decisions for picking an agent's tools and generating their arguments, Google DeepMind's gemma-4-31b-it and gemma-4-26b-a4b-it for multimodal, long-context assistant work, Xiaomi's mimo-v2.6-flash, Thinking Machines Lab's inkling-2-mini, and PrismML's ternary-bonsai-2-27b for long-context multimodal generation and reasoning, and Baidu's unlimited-ocr for turning PDFs and scanned documents into Markdown. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions) — except `qwen3-30b-a3b-fp8`, `llama-3.2-3b-instruct-fast`, `gpt-oss-20b`, `gemma-4-31b-it`, and `gemma-4-26b-a4b-it`, which are Chat Completions only.
 
 | Model | Input /1M | Output /1M | Cached input /1M | Max tokens |
 | --- | ---: | ---: | ---: | ---: |
@@ -21,9 +21,12 @@ Text generation models produce new text from an input prompt. Herogpu offers ope
 | <a href="/api-reference/models/llama-3-2-3b-instruct-fast" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/llama-3.2-3b-instruct/meta.png" alt="llama-3.2-3b-instruct-fast" width="22" height="22" noZoom /> <code>llama-3.2-3b-instruct-fast</code></a> | $0.05 | $0.30 | $0.025 | 131,072 |
 | <a href="/api-reference/models/llama-guard-4-12b" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/llama-3.2-3b-instruct/meta.png" alt="llama-guard-4-12b" width="22" height="22" noZoom /> <code>llama-guard-4-12b</code></a> | $0.18 | $0.18 | — | 163,840 |
 | <a href="/api-reference/models/qwen3-6-35b-a3b" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6215ca5692c0ecfba9186921/hrRM50-6XcdWgg2AKpENG.jpeg" alt="qwen3.6-35b-a3b" width="22" height="22" noZoom /> <code>qwen3.6-35b-a3b</code></a> | $0.20 | $1.50 | $0.20 | 16,384 |
-| <a href="/api-reference/models/gemma-4-31b-it" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><code>gemma-4-31b-it</code></a> | $0.30 | $0.60 | $0.10 | 262,144 |
-| <a href="/api-reference/models/gemma-4-26b-a4b-it" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><code>gemma-4-26b-a4b-it</code></a> | $0.12 | $0.50 | $0.05 | 262,144 |
-| <a href="/api-reference/models/zlm-v1-tool-decisions" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><code>zlm-v1-tool-decisions</code></a> | $0.04 | Not billed | — | 24,576 |
+| <a href="/api-reference/models/gemma-4-31b-it" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" alt="gemma-4-31b-it" width="22" height="22" noZoom /> <code>gemma-4-31b-it</code></a> | $0.20 | $0.40 | $0.10 | 262,144 |
+| <a href="/api-reference/models/gemma-4-26b-a4b-it" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" alt="gemma-4-26b-a4b-it" width="22" height="22" noZoom /> <code>gemma-4-26b-a4b-it</code></a> | $0.10 | $0.40 | $0.05 | 262,144 |
+| <a href="/api-reference/models/mimo-v2-6-flash" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/680cb7d1233834890a64acee/5w_4aLfF-7MAyaIPOV498.jpeg" alt="mimo-v2.6-flash" width="22" height="22" noZoom /> <code>mimo-v2.6-flash</code></a> | $0.10 | $0.28 | $0.0028 | 1,048,576 |
+| <a href="/api-reference/models/inkling-2-mini" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/680a76de1b8d08640089fab0/r60-JyW_pv4llgjEyDYj9.png" alt="inkling-2-mini" width="22" height="22" noZoom /> <code>inkling-2-mini</code></a> | $0.05 | $0.25 | $0.02 | 1,048,576 |
+| <a href="/api-reference/models/ternary-bonsai-2-27b" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6920b71747acb07530915d41/mEaEo0tgAYZn-NB6S-nuP.png" alt="ternary-bonsai-2-27b" width="22" height="22" noZoom /> <code>ternary-bonsai-2-27b</code></a> | $0.10 | $0.60 | $0.04 | 262,144 |
+| <a href="/api-reference/models/zlm-v1-tool-decisions" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/herogpu/herogpu-rounded-cream-512.png" alt="zlm-v1-tool-decisions" width="22" height="22" noZoom /> <code>zlm-v1-tool-decisions</code></a> | $0.04 | Not billed | — | 24,576 |
 | <a href="/api-reference/models/unlimited-ocr" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64f187a2cc1c03340ac30498/TYYUxK8xD1AxExFMWqbZD.png" alt="unlimited-ocr" width="22" height="22" noZoom /> <code>unlimited-ocr</code></a> | Per page | Per page | — | — |
 
 ## gpt-oss-120b
@@ -730,6 +733,125 @@ curl https://api.herogpu.com/v1/chat/completions \
 ```
 
 The model returns its answer as the `message.content` field of the assistant message, with `usage` token counts alongside it.
+
+## mimo-v2.6-flash
+
+> Xiaomi's MiMo-V2.6-Flash is a 309B-parameter open-source foundation model that takes text and image input and returns text, served on herogpu for general text generation. Its 1,048,576-token (1M) context window suits everyday chat and Q&A, long-document analysis, agentic tool use, and fast high-volume inference.
+
+**References:** [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
+
+<CodeGroup>
+
+```bash Responses API
+curl https://api.herogpu.com/v1/responses \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "input": "In two sentences, explain why the sky looks blue during the day and red at sunset.",
+  "model": "mimo-v2.6-flash"
+}'
+```
+
+```bash Chat Completions
+curl https://api.herogpu.com/v1/chat/completions \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "model": "mimo-v2.6-flash",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a concise, helpful assistant."
+    },
+    {
+      "role": "user",
+      "content": "Give me three practical tips for staying focused while working from home, one sentence each."
+    }
+  ]
+}'
+```
+
+</CodeGroup>
+
+The model returns its answer as the assistant message — an `output_text` item in Responses, the `message.content` field in Chat Completions — with `usage` token counts alongside it.
+
+## inkling-2-mini
+
+> Thinking Machines Lab's Inkling 2 Mini is an open-weight multimodal looped transformer with 3.4B active parameters out of 26.4B total (MoE), served on herogpu for general text generation. Its 1,048,576-token (1M) context window suits agentic tool use, long-document analysis, image understanding, and high-volume chat.
+
+**References:** [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
+
+<CodeGroup>
+
+```bash Responses API
+curl https://api.herogpu.com/v1/responses \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "input": "Write a short, friendly reply to a customer asking how to reset their password.",
+  "model": "inkling-2-mini"
+}'
+```
+
+```bash Chat Completions
+curl https://api.herogpu.com/v1/chat/completions \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "model": "inkling-2-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You route customer support tickets. Answer with the category (billing, technical or account) and a one-line reason."
+    },
+    {
+      "role": "user",
+      "content": "Ticket: 'I was charged twice for my October subscription and only see one active plan in my dashboard.'"
+    }
+  ]
+}'
+```
+
+</CodeGroup>
+
+The model returns its answer as the assistant message — an `output_text` item in Responses, the `message.content` field in Chat Completions — with `usage` token counts alongside it.
+
+## ternary-bonsai-2-27b
+
+> PrismML's Ternary Bonsai 2 27B is a 27B-parameter reasoning model derived from Qwen3.8-27B, served on herogpu as an int4 build for general text generation. It supports coding, mathematics, tool calling, and image understanding across a 262,144-token context window, which suits long-document reasoning, vision and document understanding, and cost-efficient batch inference.
+
+**References:** [Terms](https://zerogpu.ai/terms) • [Privacy](https://zerogpu.ai/privacy-policy)
+
+<CodeGroup>
+
+```bash Responses API
+curl https://api.herogpu.com/v1/responses \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "input": "Write a Python function that returns True if a string is a palindrome, ignoring case and spaces.",
+  "model": "ternary-bonsai-2-27b"
+}'
+```
+
+```bash Chat Completions
+curl https://api.herogpu.com/v1/chat/completions \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "model": "ternary-bonsai-2-27b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "A train leaves at 9:40 and arrives at 13:05 the same day. How long is the trip? Answer in one sentence."
+    }
+  ]
+}'
+```
+
+</CodeGroup>
+
+The model returns its answer as the assistant message — an `output_text` item in Responses, the `message.content` field in Chat Completions — with `usage` token counts alongside it.
 
 ## zlm-v1-tool-decisions
 
