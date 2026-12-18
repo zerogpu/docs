@@ -12,6 +12,10 @@ Herogpu is a compute-efficient inference provider for apps and agents. We run pu
 
 The herogpu connector gives any Sprite you allow access to herogpu's OpenAI-compatible Chat Completions and Responses APIs, covering both open-weight models and herogpu's specialized small language models (ZLMs). You save your herogpu API key in Sprites once; agents and scripts in the Sprite then call herogpu through the Sprites gateway without ever seeing the key. By the end of this guide you will have connected your key and run a chat completion, a ZLM classification, and a Responses API call from inside a Sprite.
 
+## Cookbook
+
+For a runnable, real-world example, see [Build a Sales Analyst Using Fly.io Sprites and Herogpu Connector](/cookbook/sprites-pinewire-analyst). GPT-6 Luna writes a pandas script for each plain-English question about a year of subscription data, the Sprite runs it, and every model call goes through this connector, so no herogpu key exists anywhere on the machine.
+
 ## Quickstart
 
 ### Prerequisites
