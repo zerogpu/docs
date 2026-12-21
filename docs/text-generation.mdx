@@ -3,7 +3,7 @@ title: "Text Generation"
 description: "Edge generative models for conversation and reasoning."
 ---
 
-Text generation models produce new text from an input prompt. Herogpu offers open-weight heavyweights — DeepSeek's deepseek-v4.1-flash and its pinned deepseek-v4.1-flash-1017 snapshot, OpenAI's gpt-oss-120b and gpt-oss-20b, Alibaba's qwen3-30b-a3b-fp8 and multimodal qwen3.6-35b-a3b, and Z.ai's glm-5.3-flash — for reasoning and tool use, OpenAI's gpt-5.4-nano, gpt-5.6-luna, gpt-6-luna, and gpt-4.1-mini for cost-efficient high-volume work, Meta's llama-3.1-8b-instruct-fast and llama-3.2-3b-instruct-fast for high-volume summarization, Meta's llama-guard-4-12b for safety classification, herogpu's zlm-v1-tool-decisions for picking an agent's tools and generating their arguments, Google DeepMind's gemma-4-31b-it and gemma-4-26b-a4b-it for multimodal, long-context assistant work, Xiaomi's mimo-v2.6-flash, Thinking Machines Lab's inkling-2-mini, and PrismML's ternary-bonsai-2-27b for long-context chat, reasoning, and agentic tool use, and Baidu's unlimited-ocr for turning PDFs and scanned documents into Markdown. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions) — except `qwen3-30b-a3b-fp8`, `llama-3.2-3b-instruct-fast`, `gpt-oss-20b`, `gemma-4-31b-it`, and `gemma-4-26b-a4b-it`, which are Chat Completions only.
+Text generation models produce new text from an input prompt. Herogpu offers open-weight heavyweights — DeepSeek's deepseek-v4.1-flash and its pinned deepseek-v4.1-flash-1017 and deepseek-v4.1-flash-1214 snapshots, OpenAI's gpt-oss-120b and gpt-oss-20b, Alibaba's qwen3-30b-a3b-fp8 and multimodal qwen3.6-35b-a3b, and Z.ai's glm-5.3-flash — for reasoning and tool use, OpenAI's gpt-5.4-nano, gpt-5.6-luna, gpt-6-luna, and gpt-4.1-mini for cost-efficient high-volume work, Meta's llama-3.1-8b-instruct-fast and llama-3.2-3b-instruct-fast for high-volume summarization, Meta's llama-guard-4-12b for safety classification, herogpu's zlm-v1-tool-decisions for picking an agent's tools and generating their arguments, Google DeepMind's gemma-4-31b-it and gemma-4-26b-a4b-it for multimodal, long-context assistant work, Xiaomi's mimo-v2.6-flash, Thinking Machines Lab's inkling-2-mini, and PrismML's ternary-bonsai-2-27b for long-context chat, reasoning, and agentic tool use, and Baidu's unlimited-ocr for turning PDFs and scanned documents into Markdown. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions) — except `qwen3-30b-a3b-fp8`, `llama-3.2-3b-instruct-fast`, `gpt-oss-20b`, `gemma-4-31b-it`, and `gemma-4-26b-a4b-it`, which are Chat Completions only.
 
 | Model | Input /1M | Output /1M | Cached input /1M | Max tokens |
 | --- | ---: | ---: | ---: | ---: |
@@ -11,6 +11,7 @@ Text generation models produce new text from an input prompt. Herogpu offers ope
 | <a href="/api-reference/models/qwen3-30b-a3b-fp8" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/qwen3-30b-a3b-fp8/qwen3-30b-a3b-fp8.png" alt="qwen3-30b-a3b-fp8" width="22" height="22" noZoom /> <code>qwen3-30b-a3b-fp8</code></a> | $0.10 | $0.45 | $0.05 | 32,768 |
 | <a href="/api-reference/models/deepseek-v4-1-flash" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/deepseek-ai/deepseek-color.png" alt="deepseek-v4.1-flash" width="22" height="22" noZoom /> <code>deepseek-v4.1-flash</code></a> | $0.10 | $0.50 | $0.006 | 1,048,576 |
 | <a href="/api-reference/models/deepseek-v4-1-flash-1017" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/deepseek-ai/deepseek-color.png" alt="deepseek-v4.1-flash-1017" width="22" height="22" noZoom /> <code>deepseek-v4.1-flash-1017</code></a> | $0.10 | $0.50 | $0.006 | 1,048,576 |
+| <a href="/api-reference/models/deepseek-v4-1-flash-1214" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/deepseek-ai/deepseek-color.png" alt="deepseek-v4.1-flash-1214" width="22" height="22" noZoom /> <code>deepseek-v4.1-flash-1214</code></a> | $0.10 | $0.50 | $0.006 | 1,048,576 |
 | <a href="/api-reference/models/glm-5-3-flash" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62dc173789b4cf157d36ebee/i_pxzM2ZDo3Ub-BEgIkE9.png" alt="glm-5.3-flash" width="22" height="22" noZoom /> <code>glm-5.3-flash</code></a> | $0.10 | $0.30 | $0.03 | 1,048,576 |
 | <a href="/api-reference/models/gpt-5-4-nano" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/gpt-oss-120b/gpt-oss-120b.png" alt="gpt-5.4-nano" width="22" height="22" noZoom /> <code>gpt-5.4-nano</code></a> | $0.20 | $1.25 | $0.02 | 400,000 |
 | <a href="/api-reference/models/gpt-5-6-luna" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://models-favicon.zerogpu.ai/gpt-oss-120b/gpt-oss-120b.png" alt="gpt-5.6-luna" width="22" height="22" noZoom /> <code>gpt-5.6-luna</code></a> | $0.20 | $1.20 | $0.20 | 272,000 |
@@ -263,6 +264,47 @@ curl https://api.herogpu.com/v1/chat/completions \
   -H "x-api-key: YOUR_API_KEY" \
   -d '{
   "model": "deepseek-v4.1-flash-1017",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You extract structured data from emails. Reply with JSON only."
+    },
+    {
+      "role": "user",
+      "content": "Extract the customer name, order number, issue and requested action from this email as JSON: '"'"'Hi, this is Priya Raman. My order #48213 arrived yesterday but the blender jar was cracked. I'"'"'d like a replacement jar shipped, not a refund. Thanks!'"'"'"
+    }
+  ]
+}'
+```
+
+</CodeGroup>
+
+The model returns its answer as the assistant message — an `output_text` item in Responses, the `message.content` field in Chat Completions — with `usage` token counts alongside it.
+
+## deepseek-v4.1-flash-1214
+
+> DeepSeek's DeepSeek-V4.1-Flash-1214 is DeepSeek's December 14 update of `deepseek-v4.1-flash` for coding agents and computer use, served on herogpu as an FP8 build pinned so outputs stay stable from one release to the next. It keeps the same 1,048,576-token (1M) context window as V4.1 Flash.
+
+**References:** [Model docs](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) • [Terms](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) • [Privacy](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+
+<CodeGroup>
+
+```bash Responses API
+curl https://api.herogpu.com/v1/responses \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "input": "Explain the difference between latency and throughput in two sentences, with a real-world analogy.",
+  "model": "deepseek-v4.1-flash-1214"
+}'
+```
+
+```bash Chat Completions
+curl https://api.herogpu.com/v1/chat/completions \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "model": "deepseek-v4.1-flash-1214",
   "messages": [
     {
       "role": "system",
