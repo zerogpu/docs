@@ -3,7 +3,7 @@ title: "Text Generation"
 description: "Edge generative models for conversation and reasoning."
 ---
 
-Text generation models produce new text from an input prompt. Herogpu offers open-weight heavyweights — DeepSeek's deepseek-v4.1-flash and its pinned deepseek-v4.1-flash-1017 and deepseek-v4.1-flash-1214 snapshots, OpenAI's gpt-oss-120b and gpt-oss-20b, Alibaba's qwen3-30b-a3b-fp8 and multimodal qwen3.6-35b-a3b, and Z.ai's glm-5.3-flash — for reasoning and tool use, OpenAI's gpt-5.4-nano, gpt-5.6-luna, gpt-6-luna, and gpt-4.1-mini for cost-efficient high-volume work, Meta's llama-3.1-8b-instruct-fast and llama-3.2-3b-instruct-fast for high-volume summarization, Meta's llama-guard-4-12b for safety classification, herogpu's zlm-v1-tool-decisions for picking an agent's tools and generating their arguments, Google DeepMind's gemma-4-31b-it and gemma-4-26b-a4b-it for multimodal, long-context assistant work, Xiaomi's mimo-v2.6-flash, Thinking Machines Lab's inkling-2-mini, and PrismML's ternary-bonsai-2-27b for long-context chat, reasoning, and agentic tool use, and Baidu's unlimited-ocr for turning PDFs and scanned documents into Markdown. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions) — except `qwen3-30b-a3b-fp8`, `llama-3.2-3b-instruct-fast`, `gpt-oss-20b`, `gemma-4-31b-it`, and `gemma-4-26b-a4b-it`, which are Chat Completions only.
+Text generation models produce new text from an input prompt. Herogpu offers open-weight heavyweights — DeepSeek's deepseek-v4.1-flash and its pinned deepseek-v4.1-flash-1017 and deepseek-v4.1-flash-1214 snapshots, OpenAI's gpt-oss-120b and gpt-oss-20b, Alibaba's qwen3-30b-a3b-fp8 and multimodal qwen3.6-35b-a3b, and Z.ai's glm-5.3-flash — for reasoning and tool use, OpenAI's gpt-5.4-nano, gpt-5.6-luna, gpt-6-luna, and gpt-4.1-mini for cost-efficient high-volume work, Meta's llama-3.1-8b-instruct-fast and llama-3.2-3b-instruct-fast for high-volume summarization, Meta's llama-guard-4-12b for safety classification, herogpu's zlm-v1-tool-decisions for picking an agent's tools and generating their arguments, Google DeepMind's gemma-4-31b-it and gemma-4-26b-a4b-it for multimodal, long-context assistant work, Xiaomi's mimo-v2.6-flash, Thinking Machines Lab's inkling-2-mini, and PrismML's ternary-bonsai-2-27b for long-context chat, reasoning, and agentic tool use, Amazon's ergo-1.0 for long-context agentic and software work, and Baidu's unlimited-ocr for turning PDFs and scanned documents into Markdown. Each request is shown for both the [Responses API](/api-reference/responses) and the OpenAI-compatible [Chat Completions API](/api-reference/chat-completions) — except `qwen3-30b-a3b-fp8`, `llama-3.2-3b-instruct-fast`, `gpt-oss-20b`, `gemma-4-31b-it`, `gemma-4-26b-a4b-it`, and `ergo-1.0`, which are Chat Completions only.
 
 | Model | Input /1M | Output /1M | Cached input /1M | Max tokens |
 | --- | ---: | ---: | ---: | ---: |
@@ -26,6 +26,7 @@ Text generation models produce new text from an input prompt. Herogpu offers ope
 | <a href="/api-reference/models/gemma-4-26b-a4b-it" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" alt="gemma-4-26b-a4b-it" width="22" height="22" noZoom /> <code>gemma-4-26b-a4b-it</code></a> | $0.10 | $0.40 | $0.05 | 262,144 |
 | <a href="/api-reference/models/mimo-v2-6-flash" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/680cb7d1233834890a64acee/5w_4aLfF-7MAyaIPOV498.jpeg" alt="mimo-v2.6-flash" width="22" height="22" noZoom /> <code>mimo-v2.6-flash</code></a> | $0.10 | $0.28 | $0.0028 | 1,048,576 |
 | <a href="/api-reference/models/inkling-2-mini" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/680a76de1b8d08640089fab0/r60-JyW_pv4llgjEyDYj9.png" alt="inkling-2-mini" width="22" height="22" noZoom /> <code>inkling-2-mini</code></a> | $0.05 | $0.25 | $0.02 | 1,048,576 |
+| <a href="/api-reference/models/ergo-1-0" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6b0499821ee4b24da8484002/1yhAN4vvChe0HS-sOOg2X.png" alt="ergo-1.0" width="22" height="22" noZoom /> <code>ergo-1.0</code></a> | $1.00 | $3.00 | $0.03 | 1,048,576 |
 | <a href="/api-reference/models/ternary-bonsai-2-27b" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6920b71747acb07530915d41/mEaEo0tgAYZn-NB6S-nuP.png" alt="ternary-bonsai-2-27b" width="22" height="22" noZoom /> <code>ternary-bonsai-2-27b</code></a> | $0.10 | $0.60 | $0.04 | 262,144 |
 | <a href="/api-reference/models/zlm-v1-tool-decisions" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><code>zlm-v1-tool-decisions</code></a> | $0.04 | Not billed | — | 24,576 |
 | <a href="/api-reference/models/unlimited-ocr" style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none",color:"inherit",wordBreak:"break-word",borderBottom:"none"}}><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64f187a2cc1c03340ac30498/TYYUxK8xD1AxExFMWqbZD.png" alt="unlimited-ocr" width="22" height="22" noZoom /> <code>unlimited-ocr</code></a> | Per page | Per page | — | — |
@@ -857,6 +858,34 @@ curl https://api.herogpu.com/v1/chat/completions \
 </CodeGroup>
 
 The model returns its answer as the assistant message — an `output_text` item in Responses, the `message.content` field in Chat Completions — with `usage` token counts alongside it.
+
+## ergo-1.0
+
+<Note>
+	`ergo-1.0` is routable on `POST /v1/chat/completions` only. It is not currently
+	available on `/v1/responses`.
+</Note>
+
+> Amazon's Ergo 1.0 is an open-weight Mixture-of-Experts model with 1.1T total parameters (55B active), served on herogpu for agentic and software work. It runs on zero-data-retention providers only, across a 1,048,576-token context window.
+
+**References:** [Privacy](https://huggingface.co/Amazon-FMR/Ergo-bf16)
+
+```bash Chat Completions
+curl https://api.herogpu.com/v1/chat/completions \
+  -H "content-type: application/json" \
+  -H "x-api-key: YOUR_API_KEY" \
+  -d '{
+  "model": "ergo-1.0",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hello!"
+    }
+  ]
+}'
+```
+
+The model returns its answer as the `message.content` field of the assistant message, with `usage` token counts alongside it.
 
 ## ternary-bonsai-2-27b
 
