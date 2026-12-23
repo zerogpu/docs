@@ -163,6 +163,21 @@ def cached_rate(pricing):
     return float(v) if v else None
 
 
+PER_REQUEST_CELL = "Per request"
+
+
+def per_request_price(pricing):
+    """Price per 1,000 requests for a model billed per request, else None.
+
+    `pricing.billing_mode == "per_request"` bills a flat `per_request` (USD per successful
+    request) and none of the token prices, which the payload still carries. The docs
+    quote it per 1,000 requests, the unit it is sold in ("$0.02 / 1K requests").
+    """
+    if pricing.get("billing_mode") != "per_request" or pricing.get("per_request") is None:
+        return None
+    return float(f"{float(pricing['per_request']) * 1000:.12g}")
+
+
 def number(cell):
     if cell is None:
         return None
@@ -234,6 +249,7 @@ def scope_lines(doc, mid):
 
 PILL_TOKENS = re.compile(r"([\d,]+)\s+(context window|max tokens)")
 PILL_PRICE = re.compile(r"\\?\$([\d.]+)\s*/\s*1M\s+(input|output|cached input)")
+PILL_REQUEST_PRICE = re.compile(r"\\?\$([\d.]+)\s*/\s*1K\s+requests")
 PROSE_TOKENS = re.compile(r"\b([\d,]{4,}|\d+(?:\.\d+)?[KM])[-\s]token")
 
 
@@ -247,11 +263,17 @@ def check_prose(doc, mid, m):
     stale = []
     pricing = m.get("pricing") or {}
     max_tokens = m.get("maxTokens")
-    prices = {
-        "input": pricing.get("input_per_1m_tokens"),
-        "output": pricing.get("output_per_1m_tokens"),
-        "cached input": cached_rate(pricing),
-    }
+    per_1k_requests = per_request_price(pricing)
+    # A per-request model's token prices are not billed, so no token pill may quote them.
+    prices = (
+        {}
+        if per_1k_requests is not None
+        else {
+            "input": pricing.get("input_per_1m_tokens"),
+            "output": pricing.get("output_per_1m_tokens"),
+            "cached input": cached_rate(pricing),
+        }
+    )
     for n in sorted(scope_lines(doc, mid)):
         line = doc.lines[n]
         if line.strip().startswith("|"):  # table rows are handled by check_table
@@ -262,10 +284,23 @@ def check_prose(doc, mid, m):
             if max_tokens and val != max_tokens:
                 stale.append(f"{where}: pill says '{raw} {phrase}' — API says {max_tokens:,}")
         for raw, kind in PILL_PRICE.findall(line):
+            if per_1k_requests is not None:
+                stale.append(
+                    f"{where}: pill says '${raw} / 1M {kind}' — the model is billed per request "
+                    f"({fmt_money(per_1k_requests)} / 1K requests)"
+                )
+                continue
             api = prices.get(kind)  # None when the payload carries no rate for this kind
             if api is not None and abs(float(raw) - api) > 1e-9:
                 stale.append(
                     f"{where}: pill says '${raw} / 1M {kind}' — API says {fmt_money(api)}"
+                )
+        for raw in PILL_REQUEST_PRICE.findall(line):
+            if per_1k_requests is None:
+                stale.append(f"{where}: pill says '${raw} / 1K requests' — the model is billed per token")
+            elif abs(float(raw) - per_1k_requests) > 1e-9:
+                stale.append(
+                    f"{where}: pill says '${raw} / 1K requests' — API says {fmt_money(per_1k_requests)}"
                 )
         for raw in PROSE_TOKENS.findall(line):
             if max_tokens and raw not in human_forms(max_tokens):
@@ -334,10 +369,41 @@ def orphan_locations(root, mid, slug):
 # ------------------------------------------------------------------- drift per table
 
 
+def check_per_request_table(doc, row, m, task_label, apply_fix):
+    """A per-request model's row: its token columns read `Per request` (like `Per page`
+    for unlimited-ocr), since its token prices are not billed; max tokens and task are
+    checked as for any row. The price itself lives in the card pill and the note."""
+    drift, fixed = [], []
+    for header in ("Input", "Output"):
+        if row.index_of(header) is None:
+            continue
+        cell = (col(row, header) or "").strip()
+        if cell == PER_REQUEST_CELL:
+            continue
+        drift.append(f"{doc.rel}: {header.lower()} '{cell}' in docs vs '{PER_REQUEST_CELL}' (billed per request)")
+        if apply_fix and set_cell(doc, row, header, PER_REQUEST_CELL):
+            fixed.append(f"{doc.rel}:{row.line + 1}: {header.lower()} {cell} -> {PER_REQUEST_CELL}")
+    max_doc, max_api = number(col(row, "Max tokens")), m.get("maxTokens")
+    if max_doc is not None and max_api is not None and max_doc != max_api:
+        drift.append(f"{doc.rel}: max tokens {max_doc:,} in docs vs {max_api:,} in API")
+        if apply_fix and set_cell(doc, row, "Max tokens", f"{max_api:,}"):
+            fixed.append(f"{doc.rel}:{row.line + 1}: max tokens {max_doc:,} -> {max_api:,}")
+    if task_label and row.index_of("Task") is not None:
+        task_doc = (col(row, "Task") or "").strip()
+        if task_doc and task_doc != task_label:
+            drift.append(f"{doc.rel}: task {task_doc} in docs vs {task_label} in API")
+            if apply_fix and set_cell(doc, row, "Task", task_label):
+                fixed.append(f"{doc.rel}:{row.line + 1}: task {task_doc} -> {task_label}")
+    return drift, fixed
+
+
+
 def check_table(doc, row, m, task_label, apply_fix):
     """Compare one table row against the API. Returns (drift, fixed)."""
     drift, fixed = [], []
     pricing = m.get("pricing") or {}
+    if per_request_price(pricing) is not None:
+        return check_per_request_table(doc, row, m, task_label, apply_fix)
     checks = [
         ("Input", money(col(row, "Input")), pricing.get("input_per_1m_tokens"), "money"),
         ("Output", money(col(row, "Output")), pricing.get("output_per_1m_tokens"), "money"),
@@ -576,8 +642,12 @@ def main():
         print(f"## {mid}  [{status}]")
         print(
             f"   task={task_api}  maxTokens={m.get('maxTokens')}  "
-            f"in=${pricing.get('input_per_1m_tokens')}  out=${pricing.get('output_per_1m_tokens')}  "
-            f"params={m.get('parameters')}"
+            + (
+                f"per_request=${per_request_price(pricing)}/1K  "
+                if per_request_price(pricing) is not None
+                else f"in=${pricing.get('input_per_1m_tokens')}  out=${pricing.get('output_per_1m_tokens')}  "
+            )
+            + f"params={m.get('parameters')}"
         )
         for label, items in (
             ("MISSING", missing),
