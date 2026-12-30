@@ -8,6 +8,13 @@ New releases of the [downloadable agent](/edge/agent) and every [SDK](/edge/plat
 
 {/* release-notes:entries — .github/workflows/edge-release-notes.yml adds new entries below this line */}
 
+<Update label="2026-12-30" description="Server / npm worker 0.7.1" tags={["Server / npm"]}>
+  - Release notes: stop posting to Slack from this workflow
+  - Worker 0.7.1 requires a Node version with post-quantum TLS
+
+  `@herogpu/worker` 0.7.1 is available on [npm](https://www.npmjs.com/package/@herogpu/worker) and [Docker Hub](https://hub.docker.com/r/zerogpu/worker). Install it with `npm install @herogpu/worker`. The earlier name, `@zerogpu/worker`, still works and carries the same build.
+</Update>
+
 <Update label="2026-12-16" description="Android SDK 0.7.0" tags={["Android"]}>
   - Android device id from ANDROID_ID or MediaDrm when nothing is saved
 
